@@ -1,0 +1,10 @@
+agent,task,repeat,passed,timed_out,calls,failed_calls,uncached_input,cache_write,cache_read,prompt_tokens,output,cache_hit_rate,cost_usd,seconds,log
+agno,t1_bugfix,1,True,False,13,0,28,78144,490612,568784,3915,0.8626,0.016634,40.9,logs/agno/cache-auto/t1_bugfix-r1/calls.jsonl
+agno,t1_bugfix,2,True,False,19,0,40,35628,308311,343979,5027,0.8963,0.010054,52.1,logs/agno/cache-auto/t1_bugfix-r2/calls.jsonl
+agno,t1_bugfix,3,True,False,23,0,48,15054,208356,223458,6426,0.9324,0.007183,58.3,logs/agno/cache-auto/t1_bugfix-r3/calls.jsonl
+agno,t2_feature,1,True,False,16,0,34,10950,104956,115940,6266,0.9053,0.005555,50.4,logs/agno/cache-auto/t2_feature-r1/calls.jsonl
+agno,t2_feature,2,True,False,18,0,38,10598,133331,143967,5118,0.9261,0.005221,43.6,logs/agno/cache-auto/t2_feature-r2/calls.jsonl
+agno,t2_feature,3,True,False,17,0,36,8836,107877,116749,4892,0.924,0.004633,47.9,logs/agno/cache-auto/t2_feature-r3/calls.jsonl
+agno,t3_explain,1,True,False,6,0,14,22834,50581,73429,10678,0.6888,0.0087,52.7,logs/agno/cache-auto/t3_explain-r1/calls.jsonl
+agno,t3_explain,2,True,False,7,0,16,17560,62084,79660,6329,0.7794,0.005982,39.2,logs/agno/cache-auto/t3_explain-r2/calls.jsonl
+agno,t3_explain,3,True,False,9,0,20,16916,93200,110136,7457,0.8462,0.006777,45.5,logs/agno/cache-auto/t3_explain-r3/calls.jsonl

@@ -1,0 +1,10 @@
+{
+  "run": "agno/cache-flags/t2_feature-r3",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 42.1,
+  "agent_version": "3.2.1",
+  "agent_commit": ""
+}

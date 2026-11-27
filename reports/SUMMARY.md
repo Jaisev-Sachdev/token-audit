@@ -96,6 +96,22 @@ Caveats for this section:
 - Haiku 4.5 cache prices use the general rule (write 1.25×, read 0.1× of input); see the note in `proxy/prices.json`.
 - Logged spend for the release history: $5.51. That includes $1.10 for two trial runs of Cline on Haiku 4.5 (`logs/cline/h45-*`), which took 20 and 24 calls and are why the Cline series stayed on Haiku 5.5. Total logged spend for the whole project: $9.66 (`logs/spend.json`).
 
+## A fourth agent: agno (27 Nov)
+
+After the main study I screened 20 agent frameworks for how they handle Anthropic cache markers and
+measured the one that stood out, agno 3.2.1, on the same three tasks. Full report: `reports/agno.md`.
+
+| Model | Setup | Passed | Cache hit rate | Cost of 9 runs | Price per million prompt tokens |
+|---|---|---|---|---|---|
+| Sonnet 5.5 | Defaults | 9 of 9 | 0.0% | $1.7617 | $2.0000 |
+| Sonnet 5.5 | agno's caching options + automatic caching | 9 of 9 | 89.4% | $0.7402 (−58.0%) | $0.3545 |
+| Haiku 5.5 | Defaults | 9 of 9 | 0.0% | $0.1567 | $0.1000 |
+| Haiku 5.5 | agno's caching options + automatic caching | 9 of 9 | 87.8% | $0.0707 (−54.9%) | $0.0240 |
+
+agno's own options cache the system prompt and tool definitions only (13.3% hit rate on Haiku);
+the conversation history is never marked. I found no existing upstream issue about this.
+The headline figures at the top of this summary cover the original three agents only.
+
 ## Limits of these numbers
 
 - Three small tasks on one small Python repo, 3 repeats each. Ranges are in the per-agent reports.
@@ -111,7 +127,7 @@ Caveats for this section:
 |---|---|
 | Per-run numbers | `reports/*_runs.csv` (each row names its log file) |
 | Raw logs | `logs/<agent>/<label>/<task>-r<n>/calls.jsonl` and `requests/` |
-| Per-agent reports | `reports/smolagents.md`, `reports/cline.md`, `reports/openhands.md` |
+| Per-agent reports | `reports/smolagents.md`, `reports/cline.md`, `reports/openhands.md`, `reports/agno.md` |
 | Release history | `reports/history.csv`, `reports/history.png` |
 | Hands-on tests of other tools | `reports/competitors/` |
 | Comments posted upstream | `drafts/` |

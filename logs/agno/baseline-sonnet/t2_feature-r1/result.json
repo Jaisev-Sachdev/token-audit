@@ -1,0 +1,10 @@
+{
+  "run": "agno/baseline-sonnet/t2_feature-r1",
+  "model": "claude-sonnet-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 59.5,
+  "agent_version": "3.2.1",
+  "agent_commit": ""
+}

@@ -1,0 +1,10 @@
+{
+  "run": "agno/baseline/t1_bugfix-r3",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 41.8,
+  "agent_version": "3.2.1",
+  "agent_commit": ""
+}

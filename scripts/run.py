@@ -1,7 +1,7 @@
 """Run one agent on one task and record the result. The proxy must already be running.
 
 Usage: python scripts/run.py <agent> <task> <label> <repeat number> [model]
-  agent: smolagents | openhands | cline
+  agent: smolagents | openhands | cline | agno
   task:  t1_bugfix | t2_feature | t3_explain
   label: e.g. baseline, or the name of a fix branch
 Logs go to logs/<agent>/<label>/<task>-r<repeat>/. Runs must be one at a time,
@@ -29,6 +29,7 @@ AGENT_REPOS = {
     "openhands": ROOT / "repos" / "software-agent-sdk",
     "cline": ROOT / "repos" / "cline",
 }
+AGENT_VERSIONS = {"agno": "3.2.1"}  # agents installed from PyPI, not run from a cloned repo
 
 agent, task, label, repeat = sys.argv[1:5]
 model = sys.argv[5] if len(sys.argv) > 5 else "claude-haiku-5-5"
@@ -48,6 +49,8 @@ env.pop("ANTHROPIC_API_KEY", None)  # agents must only ever see the local proxy 
 
 if agent == "smolagents":
     cmd = [str(ROOT / ".venv-smol" / "Scripts" / "python.exe"), str(ROOT / "agents" / "run_smolagents.py"), str(prompt_file)]
+elif agent == "agno":
+    cmd = [str(ROOT / ".venv-agno" / "Scripts" / "python.exe"), str(ROOT / "agents" / "run_agno.py"), str(prompt_file)]
 elif agent == "openhands":
     # AUDIT_OH_PYTHON points at an environment holding a specific published release (see history.py).
     python = os.environ.get("AUDIT_OH_PYTHON", str(ROOT / ".venv-oh" / "Scripts" / "python.exe"))
@@ -87,8 +90,8 @@ result = {
     "exit_code": exit_code,
     "timed_out": timed_out,
     "seconds": round(time.time() - started, 1),
-    "agent_version": os.environ.get("AUDIT_AGENT_VERSION", "source"),
-    "agent_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=AGENT_REPOS[agent], capture_output=True, text=True).stdout.strip(),
+    "agent_version": os.environ.get("AUDIT_AGENT_VERSION", AGENT_VERSIONS.get(agent, "source")),
+    "agent_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=AGENT_REPOS[agent], capture_output=True, text=True).stdout.strip() if agent in AGENT_REPOS else "",
 }
 (log_dir / "result.json").write_text(json.dumps(result, indent=2))
 print(json.dumps(result))

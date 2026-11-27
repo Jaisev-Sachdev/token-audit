@@ -1,0 +1,219 @@
+INFO    Running shell command: ['powershell', '-Command', '$i=0; Get-Content src/humanize/time.py | ForEach-Object { $i++; if ($i -ge 68 -and $i -le 262) { "$i`t$_" } }']
+INFO    Running shell command: ['powershell', '-Command', '$i=0; Get-Content src/humanize/time.py | ForEach-Object { $i++; if ($i -ge 100 -and $i -le 165) { "$i`t$_" } }']
+INFO    Running shell command: ['powershell', '-Command', 'Select-String -Path src/humanize/time.py -Pattern \'def naturaldelta|def naturaltime|delta = naturaldelta\' | ForEach-Object { "$($_.LineNumber): $($_.Line)" }']
+INFO    Running shell command: ['powershell', '-Command', 'Select-String -Path src/humanize/time.py -Pattern \'def precisedelta|if delta == _\\("a moment\' | ForEach-Object { "$($_.LineNumber): $($_.Line)" }']
+INFO    Running shell command: ['powershell', '-Command', "(Get-Content NOTES.md -Raw).Replace('starting at line 387','defined at line 476') | Set-Content NOTES.md -NoNewline; Select-String -Path NOTES.md -Pattern 'line 476'; git status --short"]
+┌─ Message ───────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│ Without changing any code, write a file NOTES.md that explains how          │
+│ `naturaldelta` decides which time unit to use, including the roles of       │
+│ `minimum_unit` and `months`. Cite the relevant file and line numbers.       │
+│                                                                             │
+│ The repository is your current working directory; stay inside it. Run the   │
+│ tests from there with:                                                      │
+│ "C:\Users\user\token-audit\.venv-task\Scripts\python.exe" -m pytest -q     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Thinking (33.9s) ──────────────────────────────────────────────────────────┐
+│                                                                             │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Tool Calls ────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│ • search_content(query=def naturaldelta)                                    │
+│ • read_file(file_name=src/humanize/time.py, encoding=utf-8)                 │
+│ • run_shell_command(args=['powershell', '-Command', '$i=0; Get-Content      │
+│ src/humanize/time.py | ForEach-Object { $i++; if ($i -ge 68 -and $i -le     │
+│ 262) { "$i`t$_" } }'])                                                      │
+│ • run_shell_command(args=['powershell', '-Command', '$i=0; Get-Content      │
+│ src/humanize/time.py | ForEach-Object { $i++; if ($i -ge 100 -and $i -le    │
+│ 165) { "$i`t$_" } }'])                                                      │
+│ • run_shell_command(args=['powershell', '-Command', 'Select-String -Path    │
+│ src/humanize/time.py -Pattern \'def naturaldelta|def naturaltime|delta =    │
+│ naturaldelta\' | ForEach-Object { "$($_.LineNumber): $($_.Line)" }'])       │
+│ • save_file(file_name=NOTES.md, contents=# How `naturaldelta` chooses a     │
+│ time unit                                                                   │
+│                                                                             │
+│ All references are to `src/humanize/time.py`.                               │
+│                                                                             │
+│ `naturaldelta(value, months=True, minimum_unit="seconds")` is defined at    │
+│ lines 94-98.                                                                │
+│ It is a fixed ladder of `if`/`elif` branches (lines 172-257). It does not   │
+│ compute a                                                                   │
+│ "best" unit. The first branch that matches the size of the delta decides    │
+│ the unit.                                                                   │
+│                                                                             │
+│ ## 1. Input handling (lines 139-163)                                        │
+│                                                                             │
+│ * `minimum_unit` is validated first (lines 139-143). Only `seconds`,        │
+│ `milliseconds`                                                              │
+│   and `microseconds` are accepted. Any other valid `Unit` name, such as     │
+│ `"minutes"`,                                                                │
+│   raises `ValueError`. A name that is not a `Unit` at all raises `KeyError` │
+│ from                                                                        │
+│   the `Unit[...]` lookup on line 139.                                       │
+│ * A `timedelta` is used as is. Anything else is converted with `float()`    │
+│ and then                                                                    │
+│   `timedelta(seconds=...)` (lines 145-151).                                 │
+│   * Non-numeric input, `NaN` and `inf` are returned unchanged as            │
+│ `str(value)`                                                                │
+│     (lines 152-153, 161-162).                                               │
+│   * A finite value too large for `timedelta` re-raises `OverflowError`      │
+│ (line 163).                                                                 │
+│                                                                             │
+│ ## 2. Splitting the delta (lines 165-170)                                   │
+│                                                                             │
+│ * `use_months = months` (line 165). This is the only place `months` is      │
+│ read.                                                                       │
+│ * The delta is made absolute, so sign is ignored (line 167). Tense is added │
+│ by                                                                          │
+│   `naturaltime`, which calls `naturaldelta` at line 303.                    │
+│ * A year is 365 days and a month is 30.5 days:                              │
+│   * `years = delta.days // 365` (line 168)                                  │
+│   * `days = delta.days % 365` (line 169), the days left over after whole    │
+│ years                                                                       │
+│   * `num_months = round(days / 30.5)` (line 170), which is rounded, not     │
+│ floored                                                                     │
+│                                                                             │
+│ ## 3. The unit ladder                                                       │
+│                                                                             │
+│ The branches are tested in this order.                                      │
+│                                                                             │
+│ ### a) Less than one day: `years == 0 and days < 1` (line 172)              │
+│                                                                             │
+│ | Condition | Result | Lines |                                              │
+│ |---|---|---|                                                               │
+│ | `delta.seconds == 0` (a sub-second delta) | depends on `minimum_unit`,    │
+│ see section 4 | 173-188 |                                                   │
+│ | `delta.seconds == 1` | `"a second"` | 190-191 |                           │
+│ | `seconds < 60` | `"N seconds"` | 193-194 |                                │
+│ | `60 <= seconds < 3600` | minutes, `round(seconds / 60)`. 1 gives `"a      │
+│ minute"` and 60 gives `"an hour"` | 196-204 |                               │
+│ | `seconds >= 3600` | hours, `round(seconds / 3600)`. 1 gives `"an hour"`   │
+│ and 24 gives `"a day"` | 206-214 |                                          │
+│                                                                             │
+│ Because of the rounding, 59.5 minutes or more becomes `"an hour"`, and 23.5 │
+│ hours or                                                                    │
+│ more becomes `"a day"`.                                                     │
+│                                                                             │
+│ ### b) Less than one year: `years == 0` (line 216)                          │
+│                                                                             │
+│ * Exactly 1 day gives `"a day"` (lines 217-218).                            │
+│ * **`months=False`:** the result is always a day count (lines 220-221). It  │
+│ runs up                                                                     │
+│   to 364 days and never switches to months or years.                        │
+│ * **`months=True`:**                                                        │
+│   * `num_months == 0` gives days (lines 223-224). This covers roughly 2-15  │
+│ days,                                                                       │
+│     because `round(days / 30.5)` is 0 below 15.25 days.                     │
+│   * `num_months == 1` gives `"a month"` (lines 226-227).                    │
+│   * `num_months == 12` gives `"a year"` (lines 229-230). This happens at    │
+│ about                                                                       │
+│     350-364 days.                                                           │
+│   * Otherwise the result is `"N months"` (line 232).                        │
+│                                                                             │
+│ ### c) Between one and two years: `years == 1` (line 234)                   │
+│                                                                             │
+│ * `num_months == 0 and days == 0` gives `"a year"` (lines 235-236).         │
+│ * `num_months == 0` gives `"1 year, N days"` (lines 238-239).               │
+│ * **`months=True`** (line 241):                                             │
+│   * `num_months == 1` gives `"1 year, 1 month"` (lines 242-243).            │
+│   * `num_months == 12` rolls over to `"2 years"` (lines 245-247).           │
+│   * Otherwise the result is `"1 year, N months"` (lines 249-252).           │
+│ * **`months=False`:** the result is `"1 year, N days"` (line 254).          │
+│                                                                             │
+│ ### d) Two years or more (lines 256-257)                                    │
+│                                                                             │
+│ The remainder is dropped. The result is `round(delta.days / 365)` years,    │
+│ formatted                                                                   │
+│ with `intcomma`. `months` has no effect here.                               │
+│                                                                             │
+│ ## 4. Role of `minimum_unit`                                                │
+│                                                                             │
+│ `minimum_unit` only matters in the first sub-branch of the "less than a     │
+│ day" case,                                                                  │
+│ where `delta.seconds == 0` (line 173). That means the delta is under one    │
+│ second, or                                                                  │
+│ is a whole number of days. In the second case `days < 1` has already        │
+│ excluded it                                                                 │
+│ from this branch.                                                           │
+│                                                                             │
+│ * `"seconds"` (the default): the result is `"a moment"` (line 188).         │
+│ * `"milliseconds"`: the result is `"N milliseconds"`, computed from         │
+│   `delta.microseconds / 1000` (lines 180-187).                              │
+│ * `"microseconds"`:                                                         │
+│   * If `microseconds < 1000`, the result is `"N microseconds"` (lines       │
+│ 174-178).                                                                   │
+│   * If `1000 <= microseconds < 1_000_000`, the result is in milliseconds    │
+│     (lines 180-187).                                                        │
+│                                                                             │
+│ For any delta of one second or more (lines 190 onward), `min_unit` is never │
+│ consulted. `minimum_unit` therefore does not stop a larger delta from being │
+│ shown                                                                       │
+│ in a larger unit. It only controls how sub-second values are shown, and it  │
+│ can only                                                                    │
+│ be set to a unit at or below seconds.                                       │
+│                                                                             │
+│ `naturaltime` forwards both arguments (line 303). It then turns the `"a     │
+│ moment"`                                                                    │
+│ result into `"now"` (lines 305-306).                                        │
+│                                                                             │
+│ ## 5. Role of `months`                                                      │
+│                                                                             │
+│ `months` (documented at lines 107-108 as "months (based on 30.5 days) will  │
+│ be used                                                                     │
+│ for fuzziness between years") only affects deltas of one day or more and    │
+│ under two                                                                   │
+│ years:                                                                      │
+│                                                                             │
+│ * In the `years == 0` branch (lines 220-221), `months=False` suppresses `"N │
+│ months"`                                                                    │
+│   and `"a month"`, so a day count is shown.                                 │
+│ * In the `years == 1` branch (lines 241-254), `months=False` gives `"1      │
+│ year, N days"`                                                              │
+│   instead of `"1 year, N months"`.                                          │
+│ * It is ignored below one day, and for two years or more.                   │
+│                                                                             │
+│ ## Related: `precisedelta`                                                  │
+│                                                                             │
+│ `precisedelta` (starting at line 387) uses a different mechanism. It has a  │
+│ `suppress` list and a `Unit` enum, and its `minimum_unit` can be any unit.  │
+│ It is                                                                       │
+│ not covered by these notes.                                                 │
+│ )                                                                           │
+│ • run_shell_command(args=['powershell', '-Command', 'Select-String -Path    │
+│ src/humanize/time.py -Pattern \'def precisedelta|if delta == _\\("a         │
+│ moment\' | ForEach-Object { "$($_.LineNumber): $($_.Line)" }'])             │
+│ • run_shell_command(args=['powershell', '-Command', "(Get-Content NOTES.md  │
+│ -Raw).Replace('starting at line 387','defined at line 476') | Set-Content   │
+│ NOTES.md -NoNewline; Select-String -Path NOTES.md -Pattern 'line 476'; git  │
+│ status --short"])                                                           │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Response (33.9s) ──────────────────────────────────────────────────────────┐
+│                                                                             │
+│ Fixing the `precisedelta` line number I guessed.I wrote `NOTES.md` at the   │
+│ repo root, and it's the only change. I didn't run the test suite, since no  │
+│ code changed.                                                               │
+│                                                                             │
+│ It covers how `naturaldelta` picks a unit, with line numbers from           │
+│ `src/humanize/time.py`:                                                     │
+│                                                                             │
+│ - **Overall:** `naturaldelta` uses a fixed ladder of `if`/`elif` branches   │
+│ (lines 172–257). The first branch that matches the size of the delta        │
+│ decides the unit.                                                           │
+│ - **Splitting the delta:** a year is 365 days and a month is 30.5 days      │
+│ (lines 168–170).                                                            │
+│ - **`minimum_unit`:** it only matters for sub-second deltas (lines          │
+│ 173–188). Only `seconds`, `milliseconds` and `microseconds` are accepted    │
+│ (lines 139–143). Anything at or above one second ignores it.                │
+│ - **`months`:** it only changes results from one day up to two years (lines │
+│ 220–254). With `months=False`, the output stays in days (for example "1     │
+│ year, N days") instead of months. It has no effect below one day or from    │
+│ two years up.                                                               │
+│                                                                             │
+│ I also added a short note that `precisedelta` works differently and isn't   │
+│ covered.                                                                    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘

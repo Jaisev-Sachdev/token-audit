@@ -1,0 +1,10 @@
+{
+  "run": "agno/cache-auto-sonnet/t3_explain-r2",
+  "model": "claude-sonnet-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 38.5,
+  "agent_version": "3.2.1",
+  "agent_commit": ""
+}

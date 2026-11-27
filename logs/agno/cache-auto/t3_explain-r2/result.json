@@ -1,0 +1,10 @@
+{
+  "run": "agno/cache-auto/t3_explain-r2",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 39.2,
+  "agent_version": "3.2.1",
+  "agent_commit": ""
+}

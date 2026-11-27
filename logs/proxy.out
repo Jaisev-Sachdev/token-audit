@@ -4195,3 +4195,807 @@ INFO:     127.0.0.1:55822 - "POST /v1/messages HTTP/1.1" 200 OK
 INFO:     127.0.0.1:55822 - "POST /v1/messages HTTP/1.1" 200 OK
 INFO:     127.0.0.1:55822 - "POST /v1/messages HTTP/1.1" 200 OK
 INFO:     127.0.0.1:55822 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     Started server process [46564]
+INFO:     Waiting for application startup.
+
+   ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+   ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+   ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+   ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+   ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+   ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+
+
+#------------------------------------------------------------#
+#                                                            #
+#            'This product would be better if...'             #
+#        https://github.com/BerriAI/litellm/issues/new        #
+#                                                            #
+#------------------------------------------------------------#
+
+ Thank you for using LiteLLM! - Krrish & Ishaan
+
+
+
+Give Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new
+
+
+20:14:19 - LiteLLM Proxy:WARNING: login_throttle.py:126 - trusted_proxy_ranges is not set or not a valid list of ranges, so failed Admin UI sign-in attempts are limited per source address and username only. Set it to the address ranges of the proxies in front of LiteLLM, or to an empty list when clients connect directly, to also limit each source address across usernames.
+LiteLLM: Proxy initialized with Config, Set models:
+    claude-haiku-5-5
+    claude-sonnet-5-5
+    claude-haiku-4-5
+20:14:20 - LiteLLM Proxy:WARNING: proxy_server.py:2053 - gc.freeze pinned 846580 startup objects
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:4000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58521 - "GET /health/liveliness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58530 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     Started server process [3184]
+INFO:     Waiting for application startup.
+
+   ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+   ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+   ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+   ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+   ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+   ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+
+
+#------------------------------------------------------------#
+#                                                            #
+#         'The worst thing about this product is...'          #
+#        https://github.com/BerriAI/litellm/issues/new        #
+#                                                            #
+#------------------------------------------------------------#
+
+ Thank you for using LiteLLM! - Krrish & Ishaan
+
+
+
+Give Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new
+
+
+20:15:39 - LiteLLM Proxy:WARNING: login_throttle.py:126 - trusted_proxy_ranges is not set or not a valid list of ranges, so failed Admin UI sign-in attempts are limited per source address and username only. Set it to the address ranges of the proxies in front of LiteLLM, or to an empty list when clients connect directly, to also limit each source address across usernames.
+LiteLLM: Proxy initialized with Config, Set models:
+    claude-haiku-5-5
+    claude-sonnet-5-5
+    claude-haiku-4-5
+20:15:40 - LiteLLM Proxy:WARNING: proxy_server.py:2053 - gc.freeze pinned 846580 startup objects
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:4000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63762 - "GET /health/liveliness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63768 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58512 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55747 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55747 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55747 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55747 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55747 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55747 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55747 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55747 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55747 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55747 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     Started server process [18556]
+INFO:     Waiting for application startup.
+
+   ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+   ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+   ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+   ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+   ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+   ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+
+
+#------------------------------------------------------------#
+#                                                            #
+#            'The thing I wish you improved is...'            #
+#        https://github.com/BerriAI/litellm/issues/new        #
+#                                                            #
+#------------------------------------------------------------#
+
+ Thank you for using LiteLLM! - Krrish & Ishaan
+
+
+
+Give Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new
+
+
+20:23:47 - LiteLLM Proxy:WARNING: login_throttle.py:126 - trusted_proxy_ranges is not set or not a valid list of ranges, so failed Admin UI sign-in attempts are limited per source address and username only. Set it to the address ranges of the proxies in front of LiteLLM, or to an empty list when clients connect directly, to also limit each source address across usernames.
+LiteLLM: Proxy initialized with Config, Set models:
+    claude-haiku-5-5
+    claude-sonnet-5-5
+    claude-haiku-4-5
+20:23:48 - LiteLLM Proxy:WARNING: proxy_server.py:2053 - gc.freeze pinned 846580 startup objects
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:4000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59887 - "GET /health/liveliness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59895 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59679 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59679 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59679 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59679 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59679 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59679 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59679 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59679 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54302 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60419 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55672 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55672 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55672 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55672 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55672 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55672 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51399 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51399 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51399 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51399 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51399 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51399 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51399 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     Started server process [9012]
+INFO:     Waiting for application startup.
+
+   ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+   ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+   ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+   ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+   ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+   ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+
+
+#------------------------------------------------------------#
+#                                                            #
+#       'This feature doesn't meet my needs because...'       #
+#        https://github.com/BerriAI/litellm/issues/new        #
+#                                                            #
+#------------------------------------------------------------#
+
+ Thank you for using LiteLLM! - Krrish & Ishaan
+
+
+
+Give Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new
+
+
+20:32:23 - LiteLLM Proxy:WARNING: login_throttle.py:126 - trusted_proxy_ranges is not set or not a valid list of ranges, so failed Admin UI sign-in attempts are limited per source address and username only. Set it to the address ranges of the proxies in front of LiteLLM, or to an empty list when clients connect directly, to also limit each source address across usernames.
+LiteLLM: Proxy initialized with Config, Set models:
+    claude-haiku-5-5
+    claude-sonnet-5-5
+    claude-haiku-4-5
+20:32:23 - LiteLLM Proxy:WARNING: proxy_server.py:2053 - gc.freeze pinned 846580 startup objects
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:4000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60605 - "GET /health/liveliness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62987 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62987 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62987 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62987 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62987 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62987 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59315 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51229 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59364 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59364 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59364 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59364 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59364 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59364 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59364 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59364 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59364 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     Started server process [2904]
+INFO:     Waiting for application startup.
+
+   ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+   ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+   ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+   ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+   ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+   ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+
+
+#------------------------------------------------------------#
+#                                                            #
+#         'The worst thing about this product is...'          #
+#        https://github.com/BerriAI/litellm/issues/new        #
+#                                                            #
+#------------------------------------------------------------#
+
+ Thank you for using LiteLLM! - Krrish & Ishaan
+
+
+
+Give Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new
+
+
+20:40:30 - LiteLLM Proxy:WARNING: login_throttle.py:126 - trusted_proxy_ranges is not set or not a valid list of ranges, so failed Admin UI sign-in attempts are limited per source address and username only. Set it to the address ranges of the proxies in front of LiteLLM, or to an empty list when clients connect directly, to also limit each source address across usernames.
+LiteLLM: Proxy initialized with Config, Set models:
+    claude-haiku-5-5
+    claude-sonnet-5-5
+    claude-haiku-4-5
+20:40:30 - LiteLLM Proxy:WARNING: proxy_server.py:2053 - gc.freeze pinned 846580 startup objects
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:4000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56751 - "GET /health/liveliness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60964 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60964 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60964 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60964 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60964 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60964 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60964 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60964 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60964 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59866 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59866 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59866 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59866 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59866 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59866 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59866 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58335 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58335 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58335 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58335 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58335 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58335 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58335 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58335 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62764 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62764 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62764 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62764 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62764 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62764 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62764 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62764 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     Started server process [40540]
+INFO:     Waiting for application startup.
+
+   ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+   ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+   ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+   ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+   ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+   ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+
+
+#------------------------------------------------------------#
+#                                                            #
+#            'This product would be better if...'             #
+#        https://github.com/BerriAI/litellm/issues/new        #
+#                                                            #
+#------------------------------------------------------------#
+
+ Thank you for using LiteLLM! - Krrish & Ishaan
+
+
+
+Give Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new
+
+
+20:48:01 - LiteLLM Proxy:WARNING: login_throttle.py:126 - trusted_proxy_ranges is not set or not a valid list of ranges, so failed Admin UI sign-in attempts are limited per source address and username only. Set it to the address ranges of the proxies in front of LiteLLM, or to an empty list when clients connect directly, to also limit each source address across usernames.
+LiteLLM: Proxy initialized with Config, Set models:
+    claude-haiku-5-5
+    claude-sonnet-5-5
+    claude-haiku-4-5
+20:48:01 - LiteLLM Proxy:WARNING: proxy_server.py:2053 - gc.freeze pinned 846580 startup objects
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:4000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58347 - "GET /health/liveliness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54298 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54298 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54298 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54298 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54298 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54298 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54298 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54298 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51021 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51021 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51021 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51021 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51021 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51021 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51021 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51021 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51021 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51021 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51021 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53883 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53883 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53883 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53883 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53883 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53883 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53883 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53883 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57242 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55593 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55593 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55593 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55593 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55593 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55593 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55593 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55593 - "POST /v1/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55593 - "POST /v1/messages HTTP/1.1" 200 OK

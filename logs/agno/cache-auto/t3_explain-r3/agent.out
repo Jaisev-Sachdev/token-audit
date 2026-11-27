@@ -1,0 +1,215 @@
+INFO    Running shell command: ['findstr', '/n', '/c:def naturaldelta', '/c:months: bool', '/c:minimum_unit: str', '/c:tmp = Unit', '/c:use_months', '/c:num_months', '/c:if years == 0 and days < 1', '/c:elif years == 0', '/c:elif years == 1', '/c:years = round(delta.days', '/c:if min_unit == Unit.MILLISECONDS', '/c:if delta.seconds == 0', '/c:if 60 <= delta.seconds', '/c:if 3600 <= delta.seconds', '/c:return _("a moment")', 'src\\humanize\\time.py']
+INFO    Running shell command: ['C:\\Users\\user\\token-audit\\.venv-task\\Scripts\\python.exe', '-m', 'pytest', '-q']
+INFO    Running shell command: ['findstr', '/n', '/c:if tmp not in', '/c:raise ValueError(msg)', '/c:min_unit = tmp', '/c:delta = abs(delta)', '/c:if not use_months', '/c:if days == 1', '/c:if delta.seconds == 1', '/c:if delta.seconds < 60', '/c:if minutes == 1', '/c:if hours == 1', '/c:if hours == 24', '/c:return _ngettext("%d day"', '/c:years == 0 and days < 1', 'src\\humanize\\time.py']
+INFO    Running shell command: ['findstr', '/n', '/c:naturaldelta(delta', '/c:use_months:', '/c:if use_months:', '/c:if months', '/c:def precisedelta', '/c:if months >= 12', '/c:years = round(delta.days', 'src\\humanize\\time.py']
+INFO    Running shell command: ['findstr', '/n', '/c:1 year, %d day', 'src\\humanize\\time.py']
+INFO    Running shell command: ['powershell', '-NoProfile', '-Command', "(Get-Content NOTES.md -Raw).Replace('(around line 254)', '(line 254)') | Set-Content NOTES.md -NoNewline"]
+┌─ Message ───────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│ Without changing any code, write a file NOTES.md that explains how          │
+│ `naturaldelta` decides which time unit to use, including the roles of       │
+│ `minimum_unit` and `months`. Cite the relevant file and line numbers.       │
+│                                                                             │
+│ The repository is your current working directory; stay inside it. Run the   │
+│ tests from there with:                                                      │
+│ "C:\Users\user\token-audit\.venv-task\Scripts\python.exe" -m pytest -q     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Thinking (40.2s) ──────────────────────────────────────────────────────────┐
+│                                                                             │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Tool Calls ────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│ • search_files(pattern=**/*.py)                                             │
+│ • read_file(file_name=src/humanize/time.py)                                 │
+│ • run_shell_command(args=['findstr', '/n', '/c:def naturaldelta',           │
+│ '/c:months: bool', '/c:minimum_unit: str', '/c:tmp = Unit',                 │
+│ '/c:use_months', '/c:num_months', '/c:if years == 0 and days < 1', '/c:elif │
+│ years == 0', '/c:elif years == 1', '/c:years = round(delta.days', '/c:if    │
+│ min_unit == Unit.MILLISECONDS', '/c:if delta.seconds == 0', '/c:if 60 <=    │
+│ delta.seconds', '/c:if 3600 <= delta.seconds', '/c:return _("a moment")',   │
+│ 'src\\humanize\\time.py'])                                                  │
+│ •                                                                           │
+│ run_shell_command(args=['C:\\Users\\user\\token-audit\\.venv-task\\Scripts │
+│ \\python.exe', '-m', 'pytest', '-q'])                                       │
+│ • run_shell_command(args=['findstr', '/n', '/c:if tmp not in', '/c:raise    │
+│ ValueError(msg)', '/c:min_unit = tmp', '/c:delta = abs(delta)', '/c:if not  │
+│ use_months', '/c:if days == 1', '/c:if delta.seconds == 1', '/c:if          │
+│ delta.seconds < 60', '/c:if minutes == 1', '/c:if hours == 1', '/c:if hours │
+│ == 24', '/c:return _ngettext("%d day"', '/c:years == 0 and days < 1',       │
+│ 'src\\humanize\\time.py'])                                                  │
+│ • run_shell_command(args=['findstr', '/n', '/c:naturaldelta(delta',         │
+│ '/c:use_months:', '/c:if use_months:', '/c:if months', '/c:def              │
+│ precisedelta', '/c:if months >= 12', '/c:years = round(delta.days',         │
+│ 'src\\humanize\\time.py'])                                                  │
+│ • save_file(file_name=NOTES.md, overwrite=True, contents=# How              │
+│ `naturaldelta` chooses a time unit                                          │
+│                                                                             │
+│ This document describes the behavior of `naturaldelta` in                   │
+│ `src/humanize/time.py`                                                      │
+│ as it exists today. No code was changed to write it.                        │
+│                                                                             │
+│ ## Signature and inputs                                                     │
+│                                                                             │
+│ ```python                                                                   │
+│ def naturaldelta(                                                           │
+│     value: dt.timedelta | float,                                            │
+│     months: bool = True,                                                    │
+│     minimum_unit: str = "seconds",                                          │
+│ ) -> str:                                                                   │
+│ ```                                                                         │
+│                                                                             │
+│ (`src/humanize/time.py`, lines 94–98)                                       │
+│                                                                             │
+│ - `value` can be a `timedelta` or a number of seconds. For numbers, the     │
+│ code                                                                        │
+│   checks `int(value)`, converts to `float`, and builds                      │
+│ `timedelta(seconds=value)`                                                  │
+│   (lines 144–163). Strings, `NaN`, and infinities are returned unchanged    │
+│ via `str(value)`.                                                           │
+│ - The value is made absolute at line 167 (`delta = abs(delta)`), so tense   │
+│ is not                                                                      │
+│   part of the result.                                                       │
+│                                                                             │
+│ ## `minimum_unit`                                                           │
+│                                                                             │
+│ - Line 139 converts the string with `Unit`. An unknown name                 │
+│   raises a `KeyError` from the enum lookup, since nothing catches it.       │
+│ - Lines 140–143 allow only `SECONDS`, `MILLISECONDS`, and `MICROSECONDS`.   │
+│ Any other                                                                   │
+│   valid unit name, such as `"minutes"`, `"hours"`, or `"days"`, raises      │
+│   `ValueError("Minimum unit ... not supported")` (line 142).                │
+│ - The result is stored in `min_unit` (line 143).                            │
+│ - In practice `minimum_unit` only affects sub-second output. It is          │
+│ consulted only in                                                           │
+│   the `seconds == 0` branch (lines 173–188):                                │
+│   - `MICROSECONDS` and `< 1000` µs: returns "N microseconds" (lines         │
+│ 174–178).                                                                   │
+│   - `MILLISECONDS`, or `MICROSECONDS` with 1 ms ≤ µs < 1 s: returns "N      │
+│ milliseconds"                                                               │
+│     (lines 180–185).                                                        │
+│   - Otherwise: returns "a moment" (line 188). `naturaltime` turns this into │
+│ "now".                                                                      │
+│ - It never causes a sub-day value to be shown in a finer unit than seconds  │
+│ once                                                                        │
+│   `delta.seconds >= 1`. For example, 1.5 s with                             │
+│ `minimum_unit="milliseconds"` still                                         │
+│   gives "a second" (lines 190–191).                                         │
+│ - It does not affect day, month, or year output at all.                     │
+│                                                                             │
+│ Unlike `precisedelta`, which takes `minimum_unit` as a fine-grained         │
+│ resolution                                                                  │
+│ (`precisedelta` signature at line 476–478), `naturaldelta` has no way to    │
+│ ask for                                                                     │
+│ coarser output. Its minimum is seconds, and it always rounds to the single  │
+│ largest                                                                     │
+│ sensible unit.                                                              │
+│                                                                             │
+│ ## `months`                                                                 │
+│                                                                             │
+│ `months` only matters for spans of at least one day. Lines 167–170 compute: │
+│                                                                             │
+│ - `years = delta.days // 365`                                               │
+│ - `days = delta.days % 365`                                                 │
+│ - `num_months = round(days / 30.5)`                                         │
+│                                                                             │
+│ `num_months` is computed regardless of `months`, but it is only used when   │
+│ `use_months` (set from `months` at line 165) is true.                       │
+│                                                                             │
+│ - **Sub-year, at least one day (`years == 0`, lines 216–232):**             │
+│   - `days == 1` returns "a day" (lines 217–218).                            │
+│   - If `months` is `False`, returns days, e.g. "45 days" (lines 220–221).   │
+│   - If `num_months == 0`, returns days (lines 223–224).                     │
+│   - `num_months == 1` returns "a month" (lines 226–227).                    │
+│   - `num_months == 12` returns "a year" (lines 229–230). This happens when  │
+│     `days` is 350–364.                                                      │
+│   - Otherwise returns "N months" (line 232).                                │
+│ - **One year (`years == 1`, lines 234–255):**                               │
+│   - Returns "a year" when there are no extra months or days (lines          │
+│ 235–236).                                                                   │
+│   - Returns "1 year, N days" when there are days but no extra months (lines │
+│ 238–239).                                                                   │
+│   - If `months` is `True` (line 241): handles "1 year, 1 month" (lines      │
+│ 242–243),                                                                   │
+│     rolls 12 months into "2 years" (lines 245–247), and otherwise returns   │
+│     "1 year, N months" (lines 248–252).                                     │
+│   - If `months` is `False`, returns "1 year, N days" (around line 254).     │
+│ - **Two years or more (lines 256–257):** `months` is ignored. Years are     │
+│ computed as                                                                 │
+│   `round(delta.days / 365)` and formatted with `intcomma`.                  │
+│                                                                             │
+│ Setting `months=False` therefore changes output only for spans of 1 day up  │
+│ to about                                                                    │
+│ 1 year. Above that, the output is always in years.                          │
+│                                                                             │
+│ ## Decision order                                                           │
+│                                                                             │
+│ 1. Validate `minimum_unit` (lines 139–143).                                 │
+│ 2. Convert the input to a non-negative `timedelta` (lines 144–167).         │
+│ 3. If `years == 0` and `days < 1` (line 172), pick seconds, minutes, or     │
+│ hours from                                                                  │
+│    `delta.seconds`, or a sub-second unit if `minimum_unit` allows it (lines │
+│ 173–214).                                                                   │
+│ 4. Otherwise, if `years == 0` (line 216), pick days or months (lines        │
+│ 217–232).                                                                   │
+│ 5. Otherwise, if `years == 1` (line 234), pick between year, months, and    │
+│ days                                                                        │
+│    (lines 235–255).                                                         │
+│ 6. Otherwise, pick years by rounding (lines 256–257).                       │
+│                                                                             │
+│ ## Caveats                                                                  │
+│                                                                             │
+│ - **Rounding can cross boundaries.** Minutes are computed with `round`      │
+│ (line 197),                                                                 │
+│   so 59.5 minutes becomes "an hour" (lines 201–202). Hours are also rounded │
+│   (line 207), so 23.5 hours becomes "a day" (lines 211–212).                │
+│ - **Years can round up unexpectedly.** Within the one-year branch, 364      │
+│ extra days                                                                  │
+│   round to 12 months and are shown as "2 years" (lines 245–247). For two or │
+│ more                                                                        │
+│   years, `round(delta.days / 365)` may round up. For example, 930 days      │
+│ gives                                                                       │
+│   "3 years".                                                                │
+│ - **`months` is a flag on a single formula.** The "months" in the output    │
+│ come from                                                                   │
+│   `num_months = round(days / 30.5)`, not from calendar months.              │
+│                                                                             │
+│ ## Tests                                                                    │
+│                                                                             │
+│ Running `"C:\Users\user\token-audit\.venv-task\Scripts\python.exe" -m      │
+│ pytest -q`                                                                  │
+│ from the repository root gives `747 passed, 146 skipped`.                   │
+│ )                                                                           │
+│ • run_shell_command(args=['findstr', '/n', '/c:1 year, %d day',             │
+│ 'src\\humanize\\time.py'])                                                  │
+│ • run_shell_command(args=['powershell', '-NoProfile', '-Command',           │
+│ "(Get-Content NOTES.md -Raw).Replace('(around line 254)', '(line 254)') |   │
+│ Set-Content NOTES.md -NoNewline"])                                          │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Response (40.2s) ──────────────────────────────────────────────────────────┐
+│                                                                             │
+│ I wrote `NOTES.md` in the repository root. I did not change any code. The   │
+│ test suite still passes: 747 passed, 146 skipped.                           │
+│                                                                             │
+│ The notes cover the `naturaldelta` decision order in                        │
+│ `src/humanize/time.py`:                                                     │
+│                                                                             │
+│ - **`minimum_unit`** (lines 139–143) only accepts `seconds`,                │
+│ `milliseconds`, or `microseconds`. Other names raise `ValueError`, and      │
+│ unknown names raise `KeyError` from the enum lookup. It only affects output │
+│ below one second, in the `seconds == 0` branch (lines 173–188).             │
+│ - **`months`** (signature at line 96) only matters for spans of at least    │
+│ one day. It is used at lines 220–221 and 241. With `months=False`, output   │
+│ stays in days up to about a year. The sub-year branch (lines 216–232) and   │
+│ the one-year branch (lines 234–255) are where it changes the result. Two or │
+│ more years (line 256) ignore it.                                            │
+│                                                                             │
+│ The notes also list a few rounding quirks I found while reading the code:   │
+│ - 59.5 minutes becomes "an hour".                                           │
+│ - 1 year and 364 days becomes "2 years".                                    │
+│ - 930 days becomes "3 years".                                               │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘

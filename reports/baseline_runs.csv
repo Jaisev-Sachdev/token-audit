@@ -1,4 +1,13 @@
 agent,task,repeat,passed,timed_out,calls,failed_calls,uncached_input,cache_write,cache_read,prompt_tokens,output,cache_hit_rate,cost_usd,seconds,log
+agno,t1_bugfix,1,True,False,15,0,135428,0,0,135428,4980,0.0,0.016033,47.5,logs/agno/baseline/t1_bugfix-r1/calls.jsonl
+agno,t1_bugfix,2,True,False,11,0,110588,0,0,110588,3228,0.0,0.012673,41.9,logs/agno/baseline/t1_bugfix-r2/calls.jsonl
+agno,t1_bugfix,3,True,False,14,0,110720,0,0,110720,4167,0.0,0.013156,41.8,logs/agno/baseline/t1_bugfix-r3/calls.jsonl
+agno,t2_feature,1,True,False,13,0,81479,0,0,81479,5227,0.0,0.010761,40.2,logs/agno/baseline/t2_feature-r1/calls.jsonl
+agno,t2_feature,2,True,False,16,0,102303,0,0,102303,5523,0.0,0.012992,45.5,logs/agno/baseline/t2_feature-r2/calls.jsonl
+agno,t2_feature,3,True,False,14,0,106759,0,0,106759,6423,0.0,0.013887,44.5,logs/agno/baseline/t2_feature-r3/calls.jsonl
+agno,t3_explain,1,True,False,14,0,218436,0,0,218436,7586,0.0,0.025637,49.8,logs/agno/baseline/t3_explain-r1/calls.jsonl
+agno,t3_explain,2,True,False,10,0,159746,0,0,159746,13849,0.0,0.022899,66.1,logs/agno/baseline/t3_explain-r2/calls.jsonl
+agno,t3_explain,3,True,False,11,0,208254,0,0,208254,15773,0.0,0.028712,75.9,logs/agno/baseline/t3_explain-r3/calls.jsonl
 cline,t1_bugfix,1,True,False,4,0,30994,4998,14994,50986,1899,0.2941,0.004824,21.2,logs/cline/baseline/t1_bugfix-r1/calls.jsonl
 cline,t1_bugfix,2,True,False,4,0,31104,4998,14994,51096,1912,0.2934,0.004841,21.8,logs/cline/baseline/t1_bugfix-r2/calls.jsonl
 cline,t1_bugfix,3,True,False,4,0,31490,4998,14994,51482,1782,0.2912,0.004815,21.1,logs/cline/baseline/t1_bugfix-r3/calls.jsonl

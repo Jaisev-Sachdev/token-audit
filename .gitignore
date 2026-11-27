@@ -20,3 +20,5 @@ logs/CURRENT_RUN
 # outreach planning, not part of the measurements
 drafts/outreach.md
 drafts/free-audit-offer.md
+drafts/agno-issue.md
+.venv-agno/

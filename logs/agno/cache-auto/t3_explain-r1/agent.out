@@ -1,0 +1,207 @@
+INFO    Running shell command: ['C:\\Users\\user\\token-audit\\.venv-task\\Scripts\\python.exe', '-m', 'pytest', '-q']
+┌─ Message ───────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│ Without changing any code, write a file NOTES.md that explains how          │
+│ `naturaldelta` decides which time unit to use, including the roles of       │
+│ `minimum_unit` and `months`. Cite the relevant file and line numbers.       │
+│                                                                             │
+│ The repository is your current working directory; stay inside it. Run the   │
+│ tests from there with:                                                      │
+│ "C:\Users\user\token-audit\.venv-task\Scripts\python.exe" -m pytest -q     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Thinking (47.6s) ──────────────────────────────────────────────────────────┐
+│                                                                             │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Tool Calls ────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│ • search_files(pattern=**/*.py)                                             │
+│ • list_files()                                                              │
+│ • read_file(file_name=src/humanize/time.py)                                 │
+│ • search_content(query=naturaldelta)                                        │
+│ • read_file_chunk(file_name=src/humanize/time.py, start_line=24,            │
+│ end_line=40)                                                                │
+│ • read_file_chunk(file_name=src/humanize/time.py, start_line=86,            │
+│ end_line=190)                                                               │
+│ •                                                                           │
+│ run_shell_command(args=['C:\\Users\\user\\token-audit\\.venv-task\\Scripts │
+│ \\python.exe', '-m', 'pytest', '-q'], tail=20)                              │
+│ • read_file_chunk(file_name=src/humanize/time.py, start_line=191,           │
+│ end_line=262)                                                               │
+│ • save_file(file_name=NOTES.md, contents=# How `naturaldelta` chooses a     │
+│ time unit                                                                   │
+│                                                                             │
+│ Source: `src/humanize/time.py`. Line numbers refer to that file as it       │
+│ currently exists in this repository. No code was changed to write these     │
+│ notes.                                                                      │
+│                                                                             │
+│ ## Inputs                                                                   │
+│                                                                             │
+│ - `value` (line 94): a `datetime.timedelta`, or a number of seconds         │
+│ (converted at lines 144-162). Non-numeric values and non-finite floats      │
+│ (`inf`, `nan`) are returned as `str(value)` (lines 152, 161).               │
+│ - `months` (line 95): defaults to `True`.                                   │
+│ - `minimum_unit` (line 96): defaults to `"seconds"`.                        │
+│                                                                             │
+│ The absolute value of the delta is taken (line 166), so the sign never      │
+│ matters.                                                                    │
+│                                                                             │
+│ ## Step 1: validate `minimum_unit` (lines 138-143)                          │
+│                                                                             │
+│ - Line 138 looks up `Unit`. An unknown name (for example `"fortnights"`)    │
+│ raises `KeyError` here.                                                     │
+│ - Lines 139-141 accept only `SECONDS`, `MILLISECONDS`, and `MICROSECONDS`.  │
+│ Any other valid unit (for example `"minutes"`, `"hours"`, or `"days"`)      │
+│ raises `ValueError("Minimum unit ... not supported")`.                      │
+│                                                                             │
+│ ## Step 2: compute the buckets (lines 164-169)                              │
+│                                                                             │
+│ - `years = delta.days // 365` (line 167)                                    │
+│ - `days = delta.days % 365` (line 168)                                      │
+│ - `num_months = round(days / 30.5)` (line 169)                              │
+│                                                                             │
+│ `use_months = months` is set at line 164.                                   │
+│                                                                             │
+│ ## Step 3: choose the branch                                                │
+│                                                                             │
+│ The branch is picked by the size of the delta. `minimum_unit` and `months`  │
+│ do not choose the unit in general.                                          │
+│                                                                             │
+│ **A. Under one day: `years == 0 and days < 1`** (line 171). The unit        │
+│ depends on the seconds component.                                           │
+│                                                                             │
+│ | Condition | Output | Lines |                                              │
+│ |---|---|---|                                                               │
+│ | `seconds == 0` (sub-second) | Depends on `minimum_unit`; see below |      │
+│ 172-187 |                                                                   │
+│ | `seconds == 1` | "a second" | 189-190 |                                   │
+│ | `seconds < 60` | "N seconds" | 192-193 |                                  │
+│ | `60 <= seconds < 3600` | "N minutes", where `N = round(seconds/60)`; 1    │
+│ becomes "a minute" (197-198), 60 becomes "an hour" (200-201) | 195-203 |    │
+│ | `seconds >= 3600` | "N hours", where `N = round(seconds/3600)`; 1 becomes │
+│ "an hour" (207-208), 24 becomes "a day" (210-211) | 205-213 |               │
+│                                                                             │
+│ **B. One to 364 days: `years == 0`** (line 215).                            │
+│                                                                             │
+│ | Condition | Output | Lines |                                              │
+│ |---|---|---|                                                               │
+│ | `days == 1` | "a day" (regardless of `months`) | 216-217 |                │
+│ | `months` is `False` | "N days" | 219-220 |                                │
+│ | `num_months == 0` | "N days" | 222-223 |                                  │
+│ | `num_months == 1` | "a month" | 225-226 |                                 │
+│ | `num_months == 12` | "a year" | 228-229 |                                 │
+│ | otherwise | "N months" | 231 |                                            │
+│                                                                             │
+│ **C. Exactly one year: `years == 1`** (line 233).                           │
+│                                                                             │
+│ | Condition | Output | Lines |                                              │
+│ |---|---|---|                                                               │
+│ | `num_months == 0 and days == 0` | "a year" (regardless of `months`) |     │
+│ 234-235 |                                                                   │
+│ | `num_months == 0` | "1 year, N days" | 237-238 |                          │
+│ | `months` and `num_months == 1` | "1 year, 1 month" | 240-242 |            │
+│ | `months` and `num_months == 12` | years is incremented; "2 years" |       │
+│ 244-246 |                                                                   │
+│ | `months` otherwise | "1 year, N months" | 248-251 |                       │
+│ | `months` is `False` | "1 year, N days" | 253 |                            │
+│                                                                             │
+│ **D. Two or more years** (lines 255-256). The result is `round(delta.days / │
+│ 365)` years, formatted with `intcomma`. Months are never used here.         │
+│                                                                             │
+│ ## Role of `minimum_unit`                                                   │
+│                                                                             │
+│ `minimum_unit` only affects the sub-second case, where `delta.seconds == 0` │
+│ and `days < 1` (lines 172-187). It does not change how deltas of one second │
+│ or more are rendered.                                                       │
+│                                                                             │
+│ - `MICROSECONDS` and fewer than 1000 microseconds: "N microseconds" (lines  │
+│ 173-177).                                                                   │
+│ - `MILLISECONDS`, or `MICROSECONDS` with 1000 to 999,999 microseconds: "N   │
+│ milliseconds" (lines 179-186). The plural is chosen with                    │
+│ `int(milliseconds)`, but the value is formatted with `%d` on a float, so    │
+│ the fraction is truncated (for example, 1.5 ms displays as "1               │
+│ millisecond").                                                              │
+│ - Otherwise: "a moment" (line 187). The default `"seconds"` always lands    │
+│ here for sub-second deltas.                                                 │
+│                                                                             │
+│ Consequences:                                                               │
+│ - `minimum_unit` cannot raise resolution above one second. For example,     │
+│ `naturaldelta(2.5, minimum_unit="microseconds")` still gives "2 seconds",   │
+│ because the branch at lines 192-193 is used and the fractional part is      │
+│ discarded.                                                                  │
+│ - `minimum_unit` never chooses minutes, hours, or days. Those are fixed by  │
+│ the thresholds in Step 3.                                                   │
+│ - The docstring (line 108) says "The lowest unit that can be used", which   │
+│ is only literally true for the sub-second cases above.                      │
+│ - `naturaltime` passes `minimum_unit` through to `naturaldelta`, and it     │
+│ turns the "a moment" result into "now".                                     │
+│                                                                             │
+│ ## Role of `months`                                                         │
+│                                                                             │
+│ - The default is `True` (line 95). The docstring (lines 106-107) says       │
+│ months are based on 30.5 days.                                              │
+│ - `months` only affects branches B and C (lines 219-220, 225-231, 240-253). │
+│ - With `months=False`, deltas from 1 to 364 days are shown in days (lines   │
+│ 219-220), and deltas of one year plus some days show days instead of months │
+│ (line 253).                                                                 │
+│ - Some outputs do not depend on `months`: "a day" (lines 216-217), "a year" │
+│ for an exact year (lines 234-235), and the sub-day branch A.                │
+│ - Years of 2 or more (line 255-256) never use months.                       │
+│                                                                             │
+│ ## Summary of the decision order                                            │
+│                                                                             │
+│ 1. Validate `minimum_unit` (138-143).                                       │
+│ 2. Convert the input to a timedelta and take its absolute value (144-166).  │
+│ 3. Compute years, days, and `num_months` (167-169).                         │
+│ 4. If under a day, choose seconds, minutes, or hours by thresholds; for     │
+│ sub-second values, use `minimum_unit` (171-213).                            │
+│ 5. If under a year, choose days or months, using `months` (215-231).        │
+│ 6. If exactly one year, choose days or months, using `months` (233-253).    │
+│ 7. Otherwise, use whole years (255-256).                                    │
+│                                                                             │
+│ ## Verification                                                             │
+│                                                                             │
+│ The test suite was run with                                                 │
+│ `"C:\Users\user\token-audit\.venv-task\Scripts\python.exe" -m pytest -q`.  │
+│ Result: 747 passed, 146 skipped. Tests covering `months=False` live in      │
+│ `tests/test_time.py` (`test_naturaldelta_nomonths`).                        │
+│ )                                                                           │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Response (47.6s) ──────────────────────────────────────────────────────────┐
+│                                                                             │
+│ I'll start by finding the naturaldelta source in the repository.The source  │
+│ is in `src/humanize/time.py`. The read output has no line numbers, so I'll  │
+│ pull exact ranges for the `naturaldelta` body and the `Unit` enum, and run  │
+│ the test suite.The test suite passes (747 passed, 146 skipped). I still     │
+│ need exact line numbers for the rest of the `naturaldelta` branch logic.I   │
+│ have the line numbers I need. Now I'll write NOTES.md. The code is          │
+│ unchanged.I wrote `NOTES.md` in the repository root. I didn't change any    │
+│ code. The test run gave 747 passed and 146 skipped.                         │
+│                                                                             │
+│ The notes cover how `naturaldelta` picks its unit, with line references to  │
+│ `src/humanize/time.py`:                                                     │
+│                                                                             │
+│ - **Unit choice is by size, not by `minimum_unit`.** Under a day, it uses   │
+│ seconds, minutes, or hours based on fixed thresholds (lines 171-213). From  │
+│ one to 364 days it uses days or months (215-231). For exactly one year it   │
+│ uses "1 year, N days/months" forms (233-253). Two or more years always give │
+│ whole years (255-256).                                                      │
+│ - **`minimum_unit`** is validated at lines 138-143 and only accepts         │
+│ `seconds`, `milliseconds`, or `microseconds`. It only affects sub-second    │
+│ deltas (172-187). It cannot raise resolution above one second: `2.5` with   │
+│ `microseconds` still gives "2 seconds".                                     │
+│ - **`months`** (default `True`, line 95) only affects the one-to-364-day    │
+│ and exactly-one-year branches (219-220, 225-231, 240-253). With             │
+│ `months=False`, those spans are shown in days. It doesn't affect sub-day    │
+│ output or years of 2 or more.                                               │
+│                                                                             │
+│ The notes also flag two things I noticed while reading. An unknown unit     │
+│ name such as `"fortnights"` raises `KeyError` at line 138, not              │
+│ `ValueError`. The docstring's "lowest unit that can be used" is only        │
+│ literally true for the sub-second cases. I verified the `KeyError` claim by │
+│ reading the code, not by running it.                                        │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘

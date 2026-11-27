@@ -13,9 +13,12 @@ on the same 9 runs. OpenHands had nothing to fix.** Article: [ARTICLE.md](ARTICL
 |---|---|---|---|
 | smolagents (`474bb33`) | Sends no cache markers, so every prompt token is billed at full price on every call | $1.5248 → $0.5591 (−63.3%) | One LiteLLM option in the caller, no change to smolagents |
 | Cline (`cbc7d14`) | The cache marker stays on the first user message during a tool loop, so later turns are re-sent uncached | $0.9198 → $0.5409 (−41.2%) | Upstream PR [cline/cline#15340](https://github.com/cline/cline/pull/15340) (not my code) |
+| agno (3.2.1) | Caching is off by default, and its own caching options do not cover the conversation history | $1.7617 → $0.7402 (−58.0%) | One extra model option in the caller, no change to agno |
 | OpenHands (`1ab436f`) | None found | – | – |
 
-Both problems were already reported upstream. I added measurements to the existing issues:
+A fourth agent, agno, was measured afterwards on the same tasks; details in [reports/agno.md](reports/agno.md).
+
+The smolagents and Cline problems were already reported upstream. I added measurements to the existing issues:
 [huggingface/smolagents#1419](https://github.com/huggingface/smolagents/issues/1419#issuecomment-7212344700) and
 [cline/cline#15167](https://github.com/cline/cline/issues/15167#issuecomment-7212345089).
 

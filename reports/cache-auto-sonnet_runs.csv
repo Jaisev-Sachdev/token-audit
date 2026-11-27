@@ -1,0 +1,10 @@
+agent,task,repeat,passed,timed_out,calls,failed_calls,uncached_input,cache_write,cache_read,prompt_tokens,output,cache_hit_rate,cost_usd,seconds,log
+agno,t1_bugfix,1,True,False,18,0,38,14108,119567,133713,4177,0.8942,0.089073,69.4,logs/agno/cache-auto-sonnet/t1_bugfix-r1/calls.jsonl
+agno,t1_bugfix,2,True,False,11,0,24,8020,50108,58152,2068,0.8617,0.045789,42.7,logs/agno/cache-auto-sonnet/t1_bugfix-r2/calls.jsonl
+agno,t1_bugfix,3,True,False,18,0,38,19974,168060,188072,3758,0.8936,0.104397,67.6,logs/agno/cache-auto-sonnet/t1_bugfix-r3/calls.jsonl
+agno,t2_feature,1,True,False,13,0,28,9507,75582,85117,4224,0.888,0.073622,53.5,logs/agno/cache-auto-sonnet/t2_feature-r1/calls.jsonl
+agno,t2_feature,2,True,False,18,0,38,17873,166105,184016,4380,0.9027,0.105169,64.9,logs/agno/cache-auto-sonnet/t2_feature-r2/calls.jsonl
+agno,t2_feature,3,True,False,15,0,32,17672,148465,166169,4212,0.8935,0.10121,60.8,logs/agno/cache-auto-sonnet/t2_feature-r3/calls.jsonl
+agno,t3_explain,1,True,False,8,0,18,15280,68129,83427,4143,0.8166,0.086479,41.4,logs/agno/cache-auto-sonnet/t3_explain-r1/calls.jsonl
+agno,t3_explain,2,True,False,8,0,18,6065,81375,87458,4134,0.9304,0.064676,38.5,logs/agno/cache-auto-sonnet/t3_explain-r2/calls.jsonl
+agno,t3_explain,3,True,False,9,0,20,6538,93999,100557,4401,0.9348,0.069795,44.5,logs/agno/cache-auto-sonnet/t3_explain-r3/calls.jsonl

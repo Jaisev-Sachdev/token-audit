@@ -1,0 +1,10 @@
+{
+  "run": "agno/cache-auto/t1_bugfix-r1",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 40.9,
+  "agent_version": "3.2.1",
+  "agent_commit": ""
+}

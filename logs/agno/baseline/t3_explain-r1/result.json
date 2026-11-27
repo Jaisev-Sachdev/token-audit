@@ -1,0 +1,10 @@
+{
+  "run": "agno/baseline/t3_explain-r1",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 49.8,
+  "agent_version": "3.2.1",
+  "agent_commit": ""
+}
