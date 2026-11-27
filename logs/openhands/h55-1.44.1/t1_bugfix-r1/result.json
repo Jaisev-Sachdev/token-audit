@@ -1,0 +1,10 @@
+{
+  "run": "openhands/h55-1.44.1/t1_bugfix-r1",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 46.2,
+  "agent_version": "1.44.1",
+  "agent_commit": "1ab436f8a417e2d3ffd921a8c82134286b83b7ea"
+}

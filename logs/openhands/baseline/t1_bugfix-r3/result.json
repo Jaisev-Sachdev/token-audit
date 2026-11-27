@@ -1,0 +1,9 @@
+{
+  "run": "openhands/baseline/t1_bugfix-r3",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 42.2,
+  "agent_commit": "1ab436f8a417e2d3ffd921a8c82134286b83b7ea"
+}

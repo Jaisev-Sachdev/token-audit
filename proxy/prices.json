@@ -1,0 +1,35 @@
+{
+  "_source": "https://platform.claude.com/docs/en/about-claude/pricing, read 2026-11-26. US$ per million tokens. 5-minute cache write prices.",
+  "claude-haiku-5-5": {
+    "long_prompt_threshold": 100000,
+    "standard": {
+      "input": 0.1,
+      "cache_write": 0.125,
+      "cache_read": 0.01,
+      "output": 0.5
+    },
+    "long": {
+      "input": 0.5,
+      "cache_write": 0.625,
+      "cache_read": 0.05,
+      "output": 2.5
+    }
+  },
+  "claude-sonnet-5-5": {
+    "standard": {
+      "input": 2.0,
+      "cache_write": 2.5,
+      "cache_read": 0.1,
+      "output": 10.0
+    }
+  },
+  "claude-haiku-4-5": {
+    "_note": "Input and output are list prices ($1 / $5). Cache prices use the pricing page's general rule (write 1.25x, read 0.1x of input); the page could not be re-read on 2026-11-27 to confirm them for this model.",
+    "standard": {
+      "input": 1.0,
+      "cache_write": 1.25,
+      "cache_read": 0.1,
+      "output": 5.0
+    }
+  }
+}

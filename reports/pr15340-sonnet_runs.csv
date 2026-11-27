@@ -1,0 +1,10 @@
+agent,task,repeat,passed,timed_out,calls,failed_calls,uncached_input,cache_write,cache_read,prompt_tokens,output,cache_hit_rate,cost_usd,seconds,log
+cline,t1_bugfix,1,True,False,5,0,12,10878,28517,39407,924,0.7237,0.039311,20.4,logs/cline/pr15340-sonnet/t1_bugfix-r1/calls.jsonl
+cline,t1_bugfix,2,True,False,5,0,12,12034,32116,44162,925,0.7272,0.042571,22.4,logs/cline/pr15340-sonnet/t1_bugfix-r2/calls.jsonl
+cline,t1_bugfix,3,True,False,5,0,12,12014,32116,44142,1048,0.7276,0.043751,24.0,logs/cline/pr15340-sonnet/t1_bugfix-r3/calls.jsonl
+cline,t2_feature,1,True,False,7,0,16,11284,46377,57677,2398,0.8041,0.05686,33.8,logs/cline/pr15340-sonnet/t2_feature-r1/calls.jsonl
+cline,t2_feature,2,True,False,5,0,12,10286,24781,35079,2337,0.7064,0.051587,26.4,logs/cline/pr15340-sonnet/t2_feature-r2/calls.jsonl
+cline,t2_feature,3,True,False,6,0,14,12046,35054,47114,2755,0.744,0.061198,31.5,logs/cline/pr15340-sonnet/t2_feature-r3/calls.jsonl
+cline,t3_explain,1,True,False,6,0,14,15484,45172,60670,4379,0.7446,0.087045,41.9,logs/cline/pr15340-sonnet/t3_explain-r1/calls.jsonl
+cline,t3_explain,2,True,False,7,0,16,14172,53570,67758,3890,0.7906,0.079719,44.6,logs/cline/pr15340-sonnet/t3_explain-r2/calls.jsonl
+cline,t3_explain,3,True,False,5,0,12,15823,39153,54988,3536,0.712,0.078857,36.0,logs/cline/pr15340-sonnet/t3_explain-r3/calls.jsonl

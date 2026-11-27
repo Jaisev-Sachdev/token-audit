@@ -1,0 +1,4 @@
+agent,task,repeat,passed,timed_out,calls,failed_calls,uncached_input,cache_write,cache_read,prompt_tokens,output,cache_hit_rate,cost_usd,seconds,log
+cline,t1_bugfix,1,True,False,4,0,31579,4998,14994,51571,1942,0.2907,0.004904,23.6,logs/cline/pilot/t1_bugfix-r1/calls.jsonl
+openhands,t1_bugfix,1,True,False,5,0,12,19878,61493,81383,2494,0.7556,0.004348,36.2,logs/openhands/pilot/t1_bugfix-r1/calls.jsonl
+smolagents,t1_bugfix,1,True,False,16,0,267989,0,0,267989,13816,0.0,0.033707,126.1,logs/smolagents/pilot/t1_bugfix-r1/calls.jsonl

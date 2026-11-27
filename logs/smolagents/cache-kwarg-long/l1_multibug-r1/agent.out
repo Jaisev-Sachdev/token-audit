@@ -1,0 +1,2353 @@
+Caution: you set an authorization for all imports, meaning your agent can 
+decide to import any package it deems necessary. This might raise issues if the
+package is not installed in your environment.
+┌────────────────────────────────── New run ──────────────────────────────────┐
+│                                                                             │
+│ Many tests in this repository are failing, and there is more than one       │
+│ cause. Find every cause, fix the library code under src/ (do not edit the   │
+│ tests), and confirm the whole test suite passes.                            │
+│                                                                             │
+│ The repository is your current working directory; stay inside it. Run the   │
+│ tests from there with:                                                      │
+│ "C:\Users\user\token-audit\.venv-task\Scripts\python.exe" -m pytest -q     │
+│                                                                             │
+└─ LiteLLMModel - anthropic/claude-haiku-5-5 ─────────────────────────────────┘
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  import subprocess, os                                                        
+  print(os.getcwd())                                                           
+  for root, dirs, files in os.walk("."):                                       
+      if ".venv" in root or ".git" in root or "__pycache__" in root:           
+          continue                                                             
+      print(root, files)                                                       
+  r =                                                                          
+  subprocess.run([r"C:\Users\user\token-audit\.venv-task\Scripts\python.exe"  
+  , "-m", "pytest", "-q"], capture_output=True, text=True, cwd=os.getcwd())    
+  print(r.stdout[-6000:])                                                      
+  print(r.stderr[-2000:])                                                      
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+C:\Users\user\token-audit\workdirs\smolagents-cache-kwarg-long-l1_multibug-r1
+. ['.editorconfig', '.gitignore', '.pre-commit-config.yaml', 
+'.readthedocs.yaml', 'CHANGES.md', 'LICENSE.txt', 'pyproject.toml', 
+'README.md', 'uv.lock']
+.\.devcontainer ['devcontainer.json', 'on-create-command.sh']
+.\docs ['advanced.md', 'api.md', 'arguments.md', 'changes.md', 
+'click-concepts.md', 'command-line-reference.md', 'commands-and-groups.md', 
+'commands.md', 'complex.md', 'conf.py', 'contrib.md', 'contributing.md', 
+'design-opinions.md', 'documentation.md', 'entry-points.md', 'exceptions.md', 
+'extending-click.md', 'faqs.md', 'handling-files.md', 'index.md', 'license.md',
+'option-decorators.md', 'options.md', 'parameter-types.md', 'parameters.md', 
+'prompts.md', 'quickstart.md', 'setuptools.md', 'shell-completion.md', 
+'standalone-apps-briefcase.md', 'standalone-apps-nuitka.md', 
+'support-multiple-versions.md', 'testing.md', 'unicode-support.md', 
+'upgrade-guides.md', 'utils.md', 'virtualenv.md', 'why.md', 'wincmd.md']
+.\docs\_static ['click-icon.svg', 'click-logo.svg', 'click-name.svg']
+.\examples ['README']
+.\examples\aliases ['aliases.ini', 'aliases.py', 'pyproject.toml', 'README']
+.\examples\colors ['colors.py', 'pyproject.toml', 'README']
+.\examples\completion ['completion.py', 'pyproject.toml', 'README']
+.\examples\complex ['pyproject.toml', 'README']
+.\examples\complex\complex ['cli.py', '__init__.py']
+.\examples\complex\complex\commands ['cmd_init.py', 'cmd_status.py', 
+'__init__.py']
+.\examples\imagepipe ['.gitignore', 'example01.jpg', 'example02.jpg', 
+'imagepipe.py', 'pyproject.toml', 'README']
+.\examples\inout ['inout.py', 'pyproject.toml', 'README']
+.\examples\naval ['naval.py', 'pyproject.toml', 'README']
+.\examples\repo ['pyproject.toml', 'README', 'repo.py']
+.\examples\termui ['pyproject.toml', 'README', 'termui.py']
+.\examples\validation ['pyproject.toml', 'README', 'validation.py']
+.\src []
+.\src\click ['core.py', 'decorators.py', 'exceptions.py', 'formatting.py', 
+'globals.py', 'parser.py', 'py.typed', 'shell_completion.py', 'termui.py', 
+'testing.py', 'types.py', 'utils.py', '_compat.py', '_termui_impl.py', 
+'_textwrap.py', '_utils.py', '_winconsole.py', '__init__.py']
+.\tests ['conftest.py', 'test_abort_interrupt.py', 'test_arguments.py', 
+'test_basic.py', 'test_chain.py', 'test_commands.py', 
+'test_command_decorators.py', 'test_compat.py', 'test_context.py', 
+'test_custom_classes.py', 'test_defaults.py', 'test_formatting.py', 
+'test_imports.py', 'test_info_dict.py', 'test_normalization.py', 
+'test_options.py', 'test_parser.py', 'test_shell_completion.py', 
+'test_stream_lifecycle.py', 'test_termui.py', 'test_testing.py']
+.\tests\test_exceptions ['test_FileError.py', '__init__.py']
+.\tests\test_types ['test_Choice.py', 'test_convert_type.py', 'test_File.py', 
+'test_FloatRange.py', 'test_FuncParamType.py', 'test_IntRange.py', 
+'test_ParamType.py', 'test_Path.py', '__init__.py']
+.\tests\test_utils ['test_confirm.py', 'test_echo.py', 
+'test_echo_via_pager.py', 'test_format_filename.py', 'test_KeepOpenFile.py', 
+'test_LazyFile.py', 'test_make_default_short_help.py', 'test_open_file.py', 
+'test_prompt.py', 'test_sentinel.py', 'test_style.py', 
+'test__detect_program_name.py', 'test__expand_args.py', '__init__.py']
+.\tests\typing ['typing_aliased_group.py', 'typing_confirmation_option.py', 
+'typing_edit.py', 'typing_group_kw_options.py', 'typing_help_option.py', 
+'typing_options.py', 'typing_password_option.py', 'typing_path.py', 
+'typing_progressbar.py', 'typing_prompt.py', 'typing_simple_example.py', 
+'typing_version_option.py']
+^^^^^^^^^^^
+E       Failed: DID NOT RAISE BadParameter
+
+tests\test_types\test_IntRange.py:35: Failed
+________________________________ test_prompts _________________________________
+
+runner = <click.testing.CliRunner object at 0x0000029499BDDA20>
+
+    def test_prompts(runner):
+        @click.command()
+        def test():
+            if click.confirm("Foo"):
+                click.echo("yes!")
+            else:
+                click.echo("no :(")
+    
+        result = runner.invoke(test, input="y\n")
+        assert not result.exception
+>       assert result.output == "Foo [y/N]: y\nyes!\n"
+E       AssertionError: assert 'Foo [Y/n]: y\nyes!\n' == 'Foo [y/N]: y\nyes!\n'
+E         
+E         - Foo [y/N]: y
+E         ?      ^ ^
+E         + Foo [Y/n]: y
+E         ?      ^ ^
+E           yes!
+
+tests\test_utils\test_confirm.py:14: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_arguments.py::test_nargs_err - assert 0 == 2
+FAILED 
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0]
+FAILED tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, 
+--verbose]
+FAILED tests/test_options.py::test_help_spec[True-param_decls0-kwargs0--v, 
+--verbose]
+FAILED tests/test_options.py::test_counting - assert not SystemExit(2)
+FAILED tests/test_options.py::test_option_help_preserve_paragraphs - 
+Assertio...
+FAILED 
+tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  
+-h, --help  Show this message and exit.\n-True]
+FAILED 
+tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  
+-h, --help  Show this message and exit.\n-False]
+FAILED 
+tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args5-
+Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got 
+unexpected extra argument (.+)\\n-sentinel0]
+FAILED 
+tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args5-
+Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got 
+unexpected extra argument (.+)\\n-EnumSentinel.FALSY_SENTINEL]
+FAILED tests/test_shell_completion.py::test_flag_option_with_nargs_option - 
+c...
+FAILED tests/test_shell_completion.py::test_argument_nargs - 
+click.exceptions...
+FAILED 
+tests/test_termui.py::test_prompt_and_confirm_ansi_respects_color[no-color-conf
+irm]
+FAILED 
+tests/test_termui.py::test_prompt_and_confirm_ansi_respects_color[color-confirm
+]
+FAILED 
+tests/test_termui.py::test_prompt_and_confirm_ansi_respects_color[context-color
+-confirm]
+FAILED 
+tests/test_termui.py::test_prompt_and_confirm_ansi_respects_color[context-no-co
+lor-confirm]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params0-args0
+-[y/N]-y-True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params1-args1
+-[y/N]-n-False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params2-args2
+-[y/N]--False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params3-args3
+-[Y/n]--True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params4-args4
+-[Y/n]-y-True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params5-args5
+-[Y/n]-n-False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params6-args6
+-[y/N]--False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params7-args7
+-[y/N]-y-True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params8-args8
+-[y/N]-n-False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params11-args
+11-[Y/n]--True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params12-args
+12-[Y/n]-y-True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag/--no-flag-opt_params13-args
+13-[Y/n]-n-False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params45-args45-[y/N]--
+False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params46-args46-[y/N]-y
+-True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params47-args47-[y/N]-n
+-False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params48-args48-[y/N]--
+False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params49-args49-[y/N]-y
+-True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params50-args50-[y/N]-n
+-False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params57-args57-[Y/n]--
+True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params58-args58-[Y/n]-y
+-True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params59-args59-[Y/n]-n
+-False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params60-args60-[Y/n]--
+True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params61-args61-[Y/n]-y
+-True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params62-args62-[Y/n]-n
+-False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params63-args63-[y/N]--
+False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params64-args64-[y/N]-y
+-True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params65-args65-[y/N]-n
+-False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params66-args66-[y/N]--
+False]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params67-args67-[y/N]-y
+-True]
+FAILED 
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params68-args68-[y/N]-n
+-False]
+FAILED tests/test_types/test_FloatRange.py::test_range_fail[type0-0.5-x>0.5]
+FAILED tests/test_types/test_IntRange.py::test_range[type1-5-5] - 
+click.excep...
+FAILED tests/test_types/test_IntRange.py::test_range[type7-0-1] - 
+AssertionEr...
+FAILED tests/test_types/test_IntRange.py::test_range_fail[type3-0-0<x<=5] - 
+F...
+FAILED tests/test_utils/test_confirm.py::test_prompts - AssertionError: 
+asser...
+51 failed, 2433 passed, 102 skipped, 31000 deselected, 1 xfailed in 6.25s
+
+
+
+Out: None
+[Step 1: Duration 10.94 seconds| Input tokens: 3,047 | Output tokens: 293]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  import os, re                                                                
+  base = os.path.join(os.getcwd(), "src", "click")                             
+  def show(fname, pattern, ctx=6):                                             
+      lines = open(os.path.join(base, fname),                                  
+  encoding="utf-8").read().splitlines()                                        
+      for i, l in enumerate(lines):                                            
+          if re.search(pattern, l):                                            
+              print(f"--- {fname}:{i+1}")                                      
+              print("\n".join(f"{j+1}: {lines[j]}" for j in                    
+  range(max(0,i-ctx), min(len(lines), i+ctx+1))))                              
+  show("termui.py", r"def confirm")                                            
+  show("termui.py", r"default", 0)                                             
+ ───────────────────────────────────────────────────────────────────────────── 
+Code execution failed at line 'show("termui.py", r"def confirm")' due to: 
+InterpreterError: Forbidden function evaluation: 'open' is not among the 
+explicitly allowed tools or defined/imported in the preceding code
+[Step 2: Duration 2.23 seconds| Input tokens: 11,314 | Output tokens: 690]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 3 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  import os, re                                                                
+  from pathlib import Path                                                     
+                                                                               
+  base = Path(os.getcwd()) / "src" / "click"                                   
+                                                                               
+  def show(fname, pattern, ctx=6):                                             
+      lines = (base / fname).read_text(encoding="utf-8").splitlines()          
+      for i, l in enumerate(lines):                                            
+          if re.search(pattern, l):                                            
+              print(f"--- {fname}:{i+1}")                                      
+              print("\n".join(f"{j+1}: {lines[j]}" for j in range(max(0,       
+  i-ctx), min(len(lines), i+ctx+1))))                                          
+                                                                               
+  show("termui.py", r"def confirm", 2)                                         
+  show("termui.py", r"show_default", 0)                                        
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+--- termui.py:289
+287: 
+288: 
+289: def confirm(
+290:     text: str,
+291:     default: bool | None = False,
+--- termui.py:111
+111:     show_default: bool | str = False,
+--- termui.py:120
+120:     if show_default:
+--- termui.py:121
+121:         if isinstance(show_default, str):
+--- termui.py:122
+122:             default_preview = f" [({show_default})]"
+--- termui.py:147
+147:     show_default: bool | str = True,
+--- termui.py:162
+162:     show_default: bool | str = True,
+--- termui.py:176
+176:     show_default: bool | str = True,
+--- termui.py:199
+199:     :param show_default: shows or hides the default value in the prompt.
+--- termui.py:215
+215:         ``show_default`` can be a string to show a custom value instead
+--- termui.py:251
+251:         text, prompt_suffix, show_default, default, show_choices, type
+--- termui.py:294
+294:     show_default: bool = True,
+--- termui.py:308
+308:     :param show_default: shows or hides the default value in the prompt.
+--- termui.py:324
+324:         show_default,
+
+Out: None
+[Step 3: Duration 1.99 seconds| Input tokens: 20,258 | Output tokens: 1,065]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 4 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os                                                                    
+  lines = (Path(os.getcwd()) / "src" / "click" /                               
+  "termui.py").read_text(encoding="utf-8").splitlines()                        
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(288, 345)))              
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+289: def confirm(
+290:     text: str,
+291:     default: bool | None = False,
+292:     abort: bool = False,
+293:     prompt_suffix: str = ": ",
+294:     show_default: bool = True,
+295:     err: bool = False,
+296: ) -> bool:
+297:     """Prompts for confirmation (yes/no question).
+298: 
+299:     If the user aborts the input by sending a interrupt signal this
+300:     function will catch it and raise a :exc:`Abort` exception.
+301: 
+302:     :param text: the question to ask.
+303:     :param default: The default value to use when no input is given. If
+304:         ``None``, repeat until input is given.
+305:     :param abort: if this is set to `True` a negative answer aborts the
+306:                   exception by raising :exc:`Abort`.
+307:     :param prompt_suffix: a suffix that should be added to the prompt.
+308:     :param show_default: shows or hides the default value in the prompt.
+309:     :param err: if set to true the file defaults to ``stderr`` instead of
+310:                 ``stdout``, the same as with echo.
+311: 
+312:     .. versionchanged:: 8.3.1
+313:         A space is no longer appended to the prompt.
+314: 
+315:     .. versionchanged:: 8.0
+316:         Repeat until input is given if ``default`` is ``None``.
+317: 
+318:     .. versionadded:: 4.0
+319:         Added the ``err`` parameter.
+320:     """
+321:     prompt = _build_prompt(
+322:         text,
+323:         prompt_suffix,
+324:         show_default,
+325:         "y/n" if default is None else ("y/N" if default else "Y/n"),
+326:     )
+327: 
+328:     while True:
+329:         try:
+330:             value = _readline_prompt(visible_prompt_func, prompt, 
+err).lower().strip()
+331:         except (KeyboardInterrupt, EOFError):
+332:             raise Abort() from None
+333:         if value in ("y", "yes"):
+334:             rv = True
+335:         elif value in ("n", "no"):
+336:             rv = False
+337:         elif default is not None and value == "":
+338:             rv = default
+339:         else:
+340:             echo(_("Error: invalid input"), err=err)
+341:             continue
+342:         break
+343:     if abort and not rv:
+344:         raise Abort()
+345:     return rv
+
+Out: None
+[Step 4: Duration 2.75 seconds| Input tokens: 30,169 | Output tokens: 1,544]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 5 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os, subprocess                                                        
+  p = Path(os.getcwd()) / "src" / "click" / "termui.py"                        
+  src = p.read_text(encoding="utf-8")                                          
+  old = '"y/n" if default is None else ("y/N" if default else "Y/n"),'         
+  new = '"y/n" if default is None else ("Y/n" if default else "y/N"),'         
+  assert src.count(old) == 1                                                   
+  p.write_text(src.replace(old, new), encoding="utf-8")                        
+  r =                                                                          
+  subprocess.run([r"C:\Users\user\token-audit\.venv-task\Scripts\python.exe"  
+  , "-m", "pytest", "-q"], capture_output=True, text=True, cwd=os.getcwd())    
+  print(r.stdout[-3000:])                                                      
+  print(r.stderr[-1000:])                                                      
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+       (click.IntRange(max=5, max_open=True, clamp=True), "5", 4),
+        ],
+    )
+    def test_range(type, value, expect):
+>       assert type.convert(value, None, None) == expect
+E       AssertionError: assert 0 == 1
+E        +  where 0 = convert('0', None, None)
+E        +    where convert = <IntRange x>0 clamped>.convert
+
+tests\test_types\test_IntRange.py:21: AssertionError
+_______________________ test_range_fail[type3-0-0<x<=5] _______________________
+
+type = <IntRange 0<x<=5>, value = 0, expect = '0<x<=5'
+
+    @pytest.mark.parametrize(
+        ("type", "value", "expect"),
+        [
+            (click.IntRange(0, 5), "6", "6 is not in the range 0<=x<=5."),
+            (click.IntRange(5), "4", "4 is not in the range x>=5."),
+            (click.IntRange(max=5), "6", "6 is not in the range x<=5."),
+            (click.IntRange(0, 5, min_open=True), 0, "0<x<=5"),
+            (click.IntRange(0, 5, max_open=True), 5, "0<=x<5"),
+        ],
+    )
+    def test_range_fail(type, value, expect):
+>       with pytest.raises(click.BadParameter) as exc_info:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BadParameter
+
+tests\test_types\test_IntRange.py:35: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_arguments.py::test_nargs_err - assert 0 == 2
+FAILED 
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0]
+FAILED tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, 
+--verbose]
+FAILED tests/test_options.py::test_help_spec[True-param_decls0-kwargs0--v, 
+--verbose]
+FAILED tests/test_options.py::test_counting - assert not SystemExit(2)
+FAILED tests/test_options.py::test_option_help_preserve_paragraphs - 
+Assertio...
+FAILED 
+tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  
+-h, --help  Show this message and exit.\n-True]
+FAILED 
+tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  
+-h, --help  Show this message and exit.\n-False]
+FAILED 
+tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args5-
+Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got 
+unexpected extra argument (.+)\\n-sentinel0]
+FAILED 
+tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args5-
+Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got 
+unexpected extra argument (.+)\\n-EnumSentinel.FALSY_SENTINEL]
+FAILED tests/test_shell_completion.py::test_flag_option_with_nargs_option - 
+c...
+FAILED tests/test_shell_completion.py::test_argument_nargs - 
+click.exceptions...
+FAILED tests/test_types/test_FloatRange.py::test_range_fail[type0-0.5-x>0.5]
+FAILED tests/test_types/test_IntRange.py::test_range[type1-5-5] - 
+click.excep...
+FAILED tests/test_types/test_IntRange.py::test_range[type7-0-1] - 
+AssertionEr...
+FAILED tests/test_types/test_IntRange.py::test_range_fail[type3-0-0<x<=5] - 
+F...
+16 failed, 2468 passed, 102 skipped, 31000 deselected, 1 xfailed in 5.94s
+
+
+
+Out: None
+[Step 5: Duration 10.19 seconds| Input tokens: 41,194 | Output tokens: 2,027]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 6 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os                                                                    
+  lines = (Path(os.getcwd()) / "src" / "click" /                               
+  "types.py").read_text(encoding="utf-8").splitlines()                         
+  for i, l in enumerate(lines):                                                
+      if "class IntRange" in l or "class _NumberRangeBase" in l or "class      
+  FloatRange" in l or "class _NumberParamTypeBase" in l:                       
+          print(f"--- line {i+1}")                                             
+  start = next(i for i, l in enumerate(lines) if "class _NumberRangeBase" in   
+  l)                                                                           
+  end = next(i for i, l in enumerate(lines) if "class Path(" in l)             
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(start, end)))            
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+--- line 575
+--- line 603
+--- line 715
+--- line 747
+603: class _NumberRangeBase(
+604:     _NumberParamTypeBase[_ValueT_contra, _FloatValueT_co],
+605:     t.Generic[_ValueT_contra, _FloatValueT_co],
+606: ):
+607:     min: _FloatValueT_co | None
+608:     max: _FloatValueT_co | None
+609:     min_open: bool
+610:     max_open: bool
+611:     clamp: bool
+612: 
+613:     def __init__(
+614:         self,
+615:         min: _FloatValueT_co | None = None,
+616:         max: _FloatValueT_co | None = None,
+617:         min_open: bool = False,
+618:         max_open: bool = False,
+619:         clamp: bool = False,
+620:     ) -> None:
+621:         self.min = min
+622:         self.max = max
+623:         self.min_open = min_open
+624:         self.max_open = max_open
+625:         self.clamp = clamp
+626: 
+627:     def to_info_dict(self) -> NumberRangeInfoDict[_FloatValueT_co]:
+628:         return {
+629:             "min": self.min,
+630:             "max": self.max,
+631:             "min_open": self.min_open,
+632:             "max_open": self.max_open,
+633:             "clamp": self.clamp,
+634:             **super().to_info_dict(),
+635:         }
+636: 
+637:     def convert(
+638:         self, value: _ValueT_contra, param: Parameter | None, ctx: Context
+| None
+639:     ) -> _FloatValueT_co:
+640:         import operator
+641: 
+642:         rv = super().convert(value, param, ctx)
+643:         min = self.min
+644:         max = self.max
+645:         lt_min: bool = min is not None and (
+646:             operator.lt if self.min_open else operator.le
+647:         )(rv, min)
+648:         gt_max: bool = max is not None and (
+649:             operator.ge if self.max_open else operator.gt
+650:         )(rv, max)
+651: 
+652:         if self.clamp:
+653:             if min is not None and lt_min:
+654:                 return self._clamp(min, 1, self.min_open)
+655: 
+656:             if max is not None and gt_max:
+657:                 return self._clamp(max, -1, self.max_open)
+658: 
+659:         if lt_min or gt_max:
+660:             self.fail(
+661:                 _("{value} is not in the range {range}.").format(
+662:                     value=rv, range=self._describe_range()
+663:                 ),
+664:                 param,
+665:                 ctx,
+666:             )
+667: 
+668:         return rv
+669: 
+670:     @abc.abstractmethod
+671:     def _clamp(
+672:         # Covariant type variables cannot be used in input positions, so 
+we use a
+673:         # separate method-scoped type variable instead.
+674:         self: _NumberRangeBase[t.Any, _FloatValueT],
+675:         bound: _FloatValueT,
+676:         dir: t.Literal[1, -1],
+677:         open: bool,
+678:     ) -> _FloatValueT:
+679:         """Find the valid value to clamp to bound in the given
+680:         direction.
+681: 
+682:         :param bound: The boundary value.
+683:         :param dir: 1 or -1 indicating the direction to move.
+684:         :param open: If true, the range does not include the bound.
+685:         """
+686:         ...
+687: 
+688:     def _describe_range(self) -> str:
+689:         """Describe the range for use in help text."""
+690:         if self.min is None:
+691:             op = "<" if self.max_open else "<="
+692:             return f"x{op}{self.max}"
+693: 
+694:         if self.max is None:
+695:             op = ">" if self.min_open else ">="
+696:             return f"x{op}{self.min}"
+697: 
+698:         lop = "<" if self.min_open else "<="
+699:         rop = "<" if self.max_open else "<="
+700:         return f"{self.min}{lop}x{rop}{self.max}"
+701: 
+702:     def __repr__(self) -> str:
+703:         clamp = " clamped" if self.clamp else ""
+704:         return f"<{type(self).__name__} {self._describe_range()}{clamp}>"
+705: 
+706: 
+707: class IntParamType(_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, 
+int]):
+708:     name = "integer"
+709:     _number_class = int
+710: 
+711:     def __repr__(self) -> str:
+712:         return "INT"
+713: 
+714: 
+715: class IntRange(_NumberRangeBase[int, int], IntParamType):
+716:     """Restrict an :data:`click.INT` value to a range of accepted
+717:     values. See :ref:`ranges`.
+718: 
+719:     If ``min`` or ``max`` are not passed, any value is accepted in that
+720:     direction. If ``min_open`` or ``max_open`` are enabled, the
+721:     corresponding boundary is not included in the range.
+722: 
+723:     If ``clamp`` is enabled, a value outside the range is clamped to the
+724:     boundary instead of failing.
+725: 
+726:     .. versionchanged:: 8.0
+727:         Added the ``min_open`` and ``max_open`` parameters.
+728:     """
+729: 
+730:     name = "integer range"
+731: 
+732:     def _clamp(self, bound: int, dir: t.Literal[1, -1], open: bool) -> 
+int:
+733:         if not open:
+734:             return bound
+735: 
+736:         return bound + dir
+737: 
+738: 
+739: class FloatParamType(_NumberParamTypeBase[t.SupportsFloat | 
+t.SupportsIndex, float]):
+740:     name = "float"
+741:     _number_class = float
+742: 
+743:     def __repr__(self) -> str:
+744:         return "FLOAT"
+745: 
+746: 
+747: class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+748:     """Restrict a :data:`click.FLOAT` value to a range of accepted
+749:     values. See :ref:`ranges`.
+750: 
+751:     If ``min`` or ``max`` are not passed, any value is accepted in that
+752:     direction. If ``min_open`` or ``max_open`` are enabled, the
+753:     corresponding boundary is not included in the range.
+754: 
+755:     If ``clamp`` is enabled, a value outside the range is clamped to the
+756:     boundary instead of failing. This is not supported if either
+757:     boundary is marked ``open``.
+758: 
+759:     .. versionchanged:: 8.0
+760:         Added the ``min_open`` and ``max_open`` parameters.
+761:     """
+762: 
+763:     name = "float range"
+764: 
+765:     def __init__(
+766:         self,
+767:         min: float | None = None,
+768:         max: float | None = None,
+769:         min_open: bool = False,
+770:         max_open: bool = False,
+771:         clamp: bool = False,
+772:     ) -> None:
+773:         super().__init__(
+774:             min=min, max=max, min_open=min_open, max_open=max_open, 
+clamp=clamp
+775:         )
+776: 
+777:         if (min_open or max_open) and clamp:
+778:             raise TypeError("Clamping is not supported for open bounds.")
+779: 
+780:     def _clamp(self, bound: float, dir: t.Literal[1, -1], open: bool) -> 
+float:
+781:         if not open:
+782:             return bound
+783: 
+784:         # Could use math.nextafter here, but clamping an
+785:         # open float range doesn't seem to be particularly useful. It's
+786:         # left up to the user to write a callback to do it if needed.
+787:         raise RuntimeError("Clamping is not supported for open bounds.")
+788: 
+789: 
+790: class BoolParamType(ParamType[bool]):
+791:     name = "boolean"
+792: 
+793:     bool_states: dict[str, bool] = {
+794:         "1": True,
+795:         "0": False,
+796:         "yes": True,
+797:         "no": False,
+798:         "true": True,
+799:         "false": False,
+800:         "on": True,
+801:         "off": False,
+802:         "t": True,
+803:         "f": False,
+804:         "y": True,
+805:         "n": False,
+806:         # Absence of value is considered False.
+807:         "": False,
+808:     }
+809:     """A mapping of string values to boolean states.
+810: 
+811:     Mapping is inspired by 
+:py:attr:`configparser.ConfigParser.BOOLEAN_STATES`
+812:     and extends it.
+813: 
+814:     .. caution::
+815:         String values are lower-cased, as the ``str_to_bool`` comparison 
+function
+816:         below is case-insensitive.
+817: 
+818:     .. warning::
+819:         The mapping is not exhaustive, and does not cover all possible 
+boolean strings
+820:         representations. It will remains as it is to avoid endless 
+bikeshedding.
+821: 
+822:         Future work my be considered to make this mapping 
+user-configurable from public
+823:         API.
+824:     """
+825: 
+826:     @staticmethod
+827:     def str_to_bool(value: str | bool) -> bool | None:
+828:         """Convert a string to a boolean value.
+829: 
+830:         If the value is already a boolean, it is returned as-is. If the 
+value is a
+831:         string, it is stripped of whitespaces and lower-cased, then 
+checked against
+832:         the known boolean states pre-defined in the 
+`BoolParamType.bool_states` mapping
+833:         above.
+834: 
+835:         Returns `None` if the value does not match any known boolean 
+state.
+836:         """
+837:         if isinstance(value, bool):
+838:             return value
+839:         return BoolParamType.bool_states.get(value.strip().lower())
+840: 
+841:     def convert(
+842:         self, value: t.Any, param: Parameter | None, ctx: Context | None
+843:     ) -> bool:
+844:         normalized = self.str_to_bool(value)
+845:         if normalized is None:
+846:             self.fail(
+847:                 _(
+848:                     "{value!r} is not a valid boolean. Recognized values: 
+{states}"
+849:                 ).format(value=value, states=", 
+".join(sorted(self.bool_states))),
+850:                 param,
+851:                 ctx,
+852:             )
+853:         return normalized
+854: 
+855:     def __repr__(self) -> str:
+856:         return "BOOL"
+857: 
+858: 
+859: class UUIDParameterType(ParamType[uuid.UUID]):
+860:     name = "uuid"
+861: 
+862:     def convert(
+863:         self, value: uuid.UUID | str, param: Parameter | None, ctx: 
+Context | None
+864:     ) -> uuid.UUID:
+865:         if isinstance(value, uuid.UUID):
+866:             return value
+867: 
+868:         value = value.strip()
+869: 
+870:         try:
+871:             return uuid.UUID(value)
+872:         except ValueError:
+873:             self.fail(
+874:                 _("{value!r} is not a valid UUID.").format(value=value), 
+param, ctx
+875:             )
+876: 
+877:     def __repr__(self) -> str:
+878:         return "UUID"
+879: 
+880: 
+881: class FileInfoDict(ParamTypeInfoDict):
+882:     mode: str
+883:     encoding: str | None
+884: 
+885: 
+886: class File(ParamType[t.IO[t.Any]]):
+887:     """Declares a parameter to be a file for reading or writing.  The file
+888:     is automatically closed once the context tears down (after the command
+889:     finished working).
+890: 
+891:     Files can be opened for reading or writing.  The special value ``-``
+892:     indicates stdin or stdout depending on the mode.
+893: 
+894:     By default, the file is opened for reading text data, but it can also 
+be
+895:     opened in binary mode or for writing.  The encoding parameter can be 
+used
+896:     to force a specific encoding.
+897: 
+898:     The `lazy` flag controls if the file should be opened immediately or 
+upon
+899:     first IO. The default is to be non-lazy for standard input and output
+900:     streams as well as files opened for reading, `lazy` otherwise. When 
+opening a
+901:     file lazily for reading, it is still opened temporarily for 
+validation, but
+902:     will not be held open until first IO. lazy is mainly useful when 
+opening
+903:     for writing to avoid creating the file until it is needed.
+904: 
+905:     Files can also be opened atomically in which case all writes go into a
+906:     separate file in the same folder and upon completion the file will
+907:     be moved over to the original location.  This is useful if a file
+908:     regularly read by other users is modified.
+909: 
+910:     See :ref:`file-args` for more information.
+911: 
+912:     .. versionchanged:: 2.0
+913:         Added the ``atomic`` parameter.
+914:     """
+915: 
+916:     name = "filename"
+917:     envvar_list_splitter: t.ClassVar[str] = os.path.pathsep
+918: 
+919:     mode: str
+920:     encoding: str | None
+921:     errors: str | None
+922:     lazy: bool | None
+923:     atomic: bool
+924: 
+925:     def __init__(
+926:         self,
+927:         mode: str = "r",
+928:         encoding: str | None = None,
+929:         errors: str | None = "strict",
+930:         lazy: bool | None = None,
+931:         atomic: bool = False,
+932:     ) -> None:
+933:         self.mode = mode
+934:         self.encoding = encoding
+935:         self.errors = errors
+936:         self.lazy = lazy
+937:         self.atomic = atomic
+938: 
+939:     def to_info_dict(self) -> FileInfoDict:
+940:         return {
+941:             "mode": self.mode,
+942:             "encoding": self.encoding,
+943:             **super().to_info_dict(),
+944:         }
+945: 
+946:     def resolve_lazy_flag(self, value: str | os.PathLike[str]) -> bool:
+947:         if self.lazy is not None:
+948:             return self.lazy
+949:         if os.fspath(value) == "-":
+950:             return False
+951:         elif "w" in self.mode:
+952:             return True
+953:         return False
+954: 
+955:     def convert(
+956:         self,
+957:         value: str | os.PathLike[str] | t.IO[t.Any],
+958:         param: Parameter | None,
+959:         ctx: Context | None,
+960:     ) -> t.IO[t.Any]:
+961:         if _is_file_like(value):
+962:             return value
+963: 
+964:         try:
+965:             lazy = self.resolve_lazy_flag(value)
+966: 
+967:             if lazy:
+968:                 lf = _LazyFile(
+969:                     value, self.mode, self.encoding, self.errors, 
+atomic=self.atomic
+970:                 )
+971: 
+972:                 if ctx is not None:
+973:                     ctx.call_on_close(lf.close_intelligently)
+974: 
+975:                 return t.cast("t.IO[t.Any]", lf)
+976: 
+977:             f, should_close = open_stream(
+978:                 value, self.mode, self.encoding, self.errors, 
+atomic=self.atomic
+979:             )
+980: 
+981:             # If a context is provided, we automatically close the file
+982:             # at the end of the context execution (or flush out).  If a
+983:             # context does not exist, it's the caller's responsibility to
+984:             # properly close the file.  This for instance happens when the
+985:             # type is used with prompts.
+986:             if ctx is not None:
+987:                 if should_close:
+988:                     ctx.call_on_close(_safecall(f.close))
+989:                 else:
+990:                     ctx.call_on_close(_safecall(f.flush))
+991: 
+992:             return f
+993:         except OSError as e:
+994:             self.fail(
+995:                 f"'{format_filename(value)}': {e.strerror}",
+996:                 param,
+997:                 ctx,
+998:             )
+999: 
+1000:     def shell_complete(
+1001:         self, ctx: Context, param: Parameter, incomplete: str
+1002:     ) -> list[CompletionItem]:
+1003:         """Return a special completion marker that tells the completion
+1004:         system to use the shell to provide file path completions.
+1005: 
+1006:         :param ctx: Invocation context for this command.
+1007:         :param param: The parameter that is requesting completion.
+1008:         :param incomplete: Value being completed. May be empty.
+1009: 
+1010:         .. versionadded:: 8.0
+1011:         """
+1012:         from click.shell_completion import CompletionItem
+1013: 
+1014:         return [CompletionItem(incomplete, type="file")]
+1015: 
+1016: 
+1017: def _is_file_like(value: t.Any) -> te.TypeIs[t.IO[t.Any]]:
+1018:     return hasattr(value, "read") or hasattr(value, "write")
+1019: 
+1020: 
+1021: class PathInfoDict(ParamTypeInfoDict):
+1022:     exists: bool
+1023:     file_okay: bool
+1024:     dir_okay: bool
+1025:     writable: bool
+1026:     readable: bool
+1027:     allow_dash: bool
+1028: 
+1029: 
+
+Out: None
+[Step 6: Duration 2.48 seconds| Input tokens: 54,317 | Output tokens: 2,544]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 7 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os, subprocess                                                        
+  p = Path(os.getcwd()) / "src" / "click" / "types.py"                         
+  src = p.read_text(encoding="utf-8")                                          
+  old = "operator.lt if self.min_open else operator.le"                        
+  new = "operator.le if self.min_open else operator.lt"                        
+  assert src.count(old) == 1                                                   
+  p.write_text(src.replace(old, new), encoding="utf-8")                        
+  r =                                                                          
+  subprocess.run([r"C:\Users\user\token-audit\.venv-task\Scripts\python.exe"  
+  , "-m", "pytest", "-q"], capture_output=True, text=True, cwd=os.getcwd())    
+  print(r.stdout[-3000:])                                                      
+  print(r.stderr[-1000:])                                                      
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+   ],
+        )
+        assert _get_words(cli, [], "") == ["a", "b"]
+>       assert _get_words(cli, ["a"], "") == ["a", "b"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_shell_completion.py:285: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_shell_completion.py:30: in _get_words
+    return [c.value for c in _get_completions(cli, args, incomplete)]
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_shell_completion.py:26: in _get_completions
+    return comp.get_completions(args, incomplete)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\shell_completion.py:363: in get_completions
+    ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\shell_completion.py:706: in _resolve_context
+    with cli.make_context(prog_name, args.copy(), **ctx_args) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1387: in make_context
+    self.parse_args(ctx, args)
+src\click\core.py:1411: in parse_args
+    ctx.fail(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <click.core.Context object at 0x000001783C19DD10>
+message = 'Got unexpected extra argument (a)'
+
+    def fail(self, message: str) -> t.NoReturn:
+        """Aborts the execution of the program with a specific error
+        message.
+    
+        :param message: the error message to fail with.
+        """
+>       raise UsageError(message, self)
+E       click.exceptions.UsageError: Got unexpected extra argument (a)
+
+src\click\core.py:840: UsageError
+=========================== short test summary info ===========================
+FAILED tests/test_arguments.py::test_nargs_err - assert 0 == 2
+FAILED tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, 
+--verbose]
+FAILED tests/test_options.py::test_help_spec[True-param_decls0-kwargs0--v, 
+--verbose]
+FAILED tests/test_options.py::test_option_help_preserve_paragraphs - 
+Assertio...
+FAILED 
+tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  
+-h, --help  Show this message and exit.\n-True]
+FAILED 
+tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  
+-h, --help  Show this message and exit.\n-False]
+FAILED 
+tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args5-
+Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got 
+unexpected extra argument (.+)\\n-sentinel0]
+FAILED 
+tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args5-
+Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got 
+unexpected extra argument (.+)\\n-EnumSentinel.FALSY_SENTINEL]
+FAILED tests/test_shell_completion.py::test_flag_option_with_nargs_option - 
+c...
+FAILED tests/test_shell_completion.py::test_argument_nargs - 
+click.exceptions...
+10 failed, 2474 passed, 102 skipped, 31000 deselected, 1 xfailed in 5.99s
+
+
+
+Out: None
+[Step 7: Duration 12.59 seconds| Input tokens: 73,991 | Output tokens: 3,672]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 8 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os, re                                                                
+  base = Path(os.getcwd()) / "src" / "click"                                   
+  lines = (base / "parser.py").read_text(encoding="utf-8").splitlines()        
+  for i, l in enumerate(lines):                                                
+      if re.search(r"nargs", l):                                               
+          print(f"{i+1}: {l}")                                                 
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+52:     args: cabc.Sequence[str], nargs_spec: cabc.Sequence[int]
+54:     """Given an iterable of arguments and an iterable of nargs 
+specifications,
+58:     The nargs specification is the number of arguments that should be 
+consumed
+64:     nargs_spec = deque(nargs_spec)
+77:     while nargs_spec:
+79:             nargs = nargs_spec.popleft()
+81:             nargs = nargs_spec.pop()
+83:         if nargs == 1:
+85:         elif nargs > 1:
+86:             x: list[str | T_UNSET] = [_fetch(args) for _ in range(nargs)]
+94:         elif nargs < 0:
+96:                 raise TypeError("Cannot have two nargs < 0")
+134:         nargs: int = 1,
+161:         self.nargs = nargs
+186:     def __init__(self, obj: CoreArgument, dest: str | None, nargs: int = 
+1):
+188:         self.nargs = nargs
+196:         if self.nargs > 1:
+203:                     _("Argument {name!r} takes {nargs} values.").format(
+204:                         name=self.dest, nargs=self.nargs
+271:         nargs: int = 1,
+283:         option = _Option(obj, opts, dest, action=action, nargs=nargs, 
+const=const)
+290:     def add_argument(self, obj: CoreArgument, dest: str | None, nargs: int
+= 1) -> None:
+296:         self._args.append(_Argument(obj, dest=dest, nargs=nargs))
+318:             state.largs + state.rargs, [x.nargs for x in self._args]
+433:         nargs = option.nargs
+437:         if len(state.rargs) < nargs:
+446:                         "Option {name!r} requires {nargs} arguments.",
+447:                         nargs,
+448:                     ).format(name=option_name, nargs=nargs),
+450:         elif nargs == 1:
+465:             value = tuple(state.rargs[:nargs])
+466:             del state.rargs[:nargs]
+
+Out: None
+[Step 8: Duration 2.22 seconds| Input tokens: 95,914 | Output tokens: 4,104]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 9 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os                                                                    
+  lines = (Path(os.getcwd()) / "src" / "click" /                               
+  "parser.py").read_text(encoding="utf-8").splitlines()                        
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(50, 125)))               
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+51: def _unpack_args(
+52:     args: cabc.Sequence[str], nargs_spec: cabc.Sequence[int]
+53: ) -> tuple[cabc.Sequence[str | cabc.Sequence[str | T_UNSET] | T_UNSET], 
+list[str]]:
+54:     """Given an iterable of arguments and an iterable of nargs 
+specifications,
+55:     it returns a tuple with all the unpacked arguments at the first index
+56:     and all remaining arguments as the second.
+57: 
+58:     The nargs specification is the number of arguments that should be 
+consumed
+59:     or `-1` to indicate that this position should eat up all the 
+remainders.
+60: 
+61:     Missing items are filled with ``UNSET``.
+62:     """
+63:     args = deque(args)
+64:     nargs_spec = deque(nargs_spec)
+65:     rv: list[str | tuple[str | T_UNSET, ...] | T_UNSET] = []
+66:     spos: int | None = None
+67: 
+68:     def _fetch(c: deque[str]) -> str | T_UNSET:
+69:         try:
+70:             if spos is None:
+71:                 return c.popleft()
+72:             else:
+73:                 return c.pop()
+74:         except IndexError:
+75:             return UNSET
+76: 
+77:     while nargs_spec:
+78:         if spos is None:
+79:             nargs = nargs_spec.popleft()
+80:         else:
+81:             nargs = nargs_spec.pop()
+82: 
+83:         if nargs == 1:
+84:             rv.append(_fetch(args))
+85:         elif nargs > 1:
+86:             x: list[str | T_UNSET] = [_fetch(args) for _ in range(nargs)]
+87: 
+88:             # If we're reversed, we're pulling in the arguments in reverse,
+89:             # so we need to turn them around.
+90:             if spos is not None:
+91:                 x.reverse()
+92: 
+93:             rv.append(tuple(x))
+94:         elif nargs < 0:
+95:             if spos is not None:
+96:                 raise TypeError("Cannot have two nargs < 0")
+97: 
+98:             spos = len(rv)
+99:             rv.append(UNSET)
+100: 
+101:     # spos is the position of the wildcard (star).  If it's not `None`,
+102:     # we fill it with the remainder.
+103:     if spos is not None:
+104:         rv[spos] = tuple(args)
+105:         args = []
+106:         rv[spos + 1 :] = reversed(rv[spos + 1 :])
+107: 
+108:     return tuple(rv), list(args)
+109: 
+110: 
+111: def _split_opt(opt: str) -> tuple[str, str]:
+112:     first = opt[:1]
+113:     if first.isalnum():
+114:         return "", opt
+115:     if opt[1:2] == first:
+116:         return opt[:2], opt[2:]
+117:     return first, opt[1:]
+118: 
+119: 
+120: def _normalize_opt(opt: str, ctx: Context | None) -> str:
+121:     if ctx is None or ctx.token_normalize_func is None:
+122:         return opt
+123:     prefix, opt = _split_opt(opt)
+124:     return f"{prefix}{ctx.token_normalize_func(opt)}"
+125: 
+
+Out: None
+[Step 9: Duration 1.43 seconds| Input tokens: 118,939 | Output tokens: 4,327]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 10 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os                                                                    
+  lines = (Path(os.getcwd()) / "src" / "click" /                               
+  "parser.py").read_text(encoding="utf-8").splitlines()                        
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(184, 218)))              
+  print("-----")                                                               
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(308, 335)))              
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+185: class _Argument:
+186:     def __init__(self, obj: CoreArgument, dest: str | None, nargs: int = 
+1):
+187:         self.dest = dest
+188:         self.nargs = nargs
+189:         self.obj = obj
+190: 
+191:     def process(
+192:         self,
+193:         value: str | cabc.Sequence[str | T_UNSET] | T_UNSET,
+194:         state: _ParsingState,
+195:     ) -> None:
+196:         if self.nargs > 1:
+197:             assert isinstance(value, cabc.Sequence)
+198:             holes = sum(x is UNSET for x in value)
+199:             if holes == len(value):
+200:                 value = UNSET
+201:             elif holes != 0:
+202:                 raise BadArgumentUsage(
+203:                     _("Argument {name!r} takes {nargs} values.").format(
+204:                         name=self.dest, nargs=self.nargs
+205:                     )
+206:                 )
+207: 
+208:         # We failed to collect any argument value so we consider the 
+argument as unset.
+209:         if value == ():
+210:             value = UNSET
+211: 
+212:         state.opts[self.dest] = value  # type: ignore
+213:         state.order.append(self.obj)
+214: 
+215: 
+216: class _ParsingState:
+217:     def __init__(self, rargs: list[str]) -> None:
+218:         self.opts: dict[str, t.Any] = {}
+-----
+309:             self._process_args_for_options(state)
+310:             self._process_args_for_args(state)
+311:         except UsageError:
+312:             if self.ctx is None or not self.ctx.resilient_parsing:
+313:                 raise
+314:         return state.opts, state.largs, state.order
+315: 
+316:     def _process_args_for_args(self, state: _ParsingState) -> None:
+317:         pargs, args = _unpack_args(
+318:             state.largs + state.rargs, [x.nargs for x in self._args]
+319:         )
+320: 
+321:         for idx, arg in enumerate(self._args):
+322:             arg.process(pargs[idx], state)
+323: 
+324:         state.largs = args
+325:         state.rargs = []
+326: 
+327:     def _process_args_for_options(self, state: _ParsingState) -> None:
+328:         while state.rargs:
+329:             arg = state.rargs.pop(0)
+330:             arglen = len(arg)
+331:             # Double dashes always handled explicitly regardless of what
+332:             # prefixes are valid.
+333:             if arg == "--":
+334:                 return
+335:             elif arg[:1] in self._opt_prefixes and arglen > 1:
+
+Out: None
+[Step 10: Duration 5.21 seconds| Input tokens: 143,424 | Output tokens: 5,512]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 11 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os, re                                                                
+  lines = (Path(os.getcwd()) / "src" / "click" /                               
+  "core.py").read_text(encoding="utf-8").splitlines()                          
+  for i, l in enumerate(lines):                                                
+      if re.search(r"nargs", l) and ("self.nargs" in l or "nargs=" in l or     
+  "nargs =" in l or "add_argument" in l or "add_option" in l):                 
+          print(f"{i+1}: {l}")                                                 
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+2268:                   the arity of the tuple). If ``nargs=-1``, all remaining
+2326:         default to ``None``. ``multiple=True`` or ``nargs=-1`` will
+2434:                 nargs = self.type.arity
+2436:                 nargs = 1
+2440:         self.nargs = nargs
+2505:             "nargs": self.nargs,
+2617:         if self.nargs != 1:
+2705:                 if isinstance(value, str) and self.nargs != 1:
+2721:             if self.multiple or self.nargs == -1:
+2739:         if self.nargs == 1 or self.type.is_composite:
+2744:         elif self.nargs == -1:
+2754:                 if len(value) != self.nargs:
+2760:                         ).format(nargs=self.nargs, len=len(value)),
+2785:         if (self.nargs != 1 or self.multiple) and value == ():
+2809:             if self.multiple or self.nargs == -1:
+2908:         if rv is not None and self.nargs != 1:
+3338:         if self.nargs == -1:
+3339:             raise TypeError("nargs=-1 is not supported for options.")
+3540:                 nargs=self.nargs,
+3793:         value_depth = (self.nargs != 1) + bool(self.multiple)
+3796:             if self.multiple and self.nargs != 1:
+3797:                 multi_rv = batch(multi_rv, self.nargs)  # type: 
+ignore[assignment]
+3939:         if self.nargs != 1:
+3994:         parser.add_argument(dest=self.name, nargs=self.nargs, obj=self)
+
+Out: None
+[Step 11: Duration 7.18 seconds| Input tokens: 169,239 | Output tokens: 7,109]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 12 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os                                                                    
+  lines = (Path(os.getcwd()) / "src" / "click" /                               
+  "core.py").read_text(encoding="utf-8").splitlines()                          
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(2424, 2442)))            
+  print("-----")                                                               
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(2734, 2766)))            
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+2425:         self.name, self.opts, self.secondary_opts = self._parse_decls(
+2426:             param_decls or (), expose_value
+2427:         )
+2428:         self.type: types.ParamType[t.Any] = types.convert_type(type, 
+default)
+2429: 
+2430:         # Default nargs to what the type tells us if we have that
+2431:         # information available.
+2432:         if nargs is None:
+2433:             if self.type.is_composite:
+2434:                 nargs = self.type.arity
+2435:             else:
+2436:                 nargs = 1
+2437: 
+2438:         self.required = required
+2439:         self.callback = callback
+2440:         self.nargs = nargs
+2441:         self.multiple = multiple
+2442:         self.expose_value = expose_value
+-----
+2735:                 ) from None
+2736: 
+2737:         # Define the conversion function based on nargs and type.
+2738: 
+2739:         if self.nargs == 1 or self.type.is_composite:
+2740: 
+2741:             def convert(value: t.Any) -> t.Any:
+2742:                 return self.type(value, param=self, ctx=ctx)
+2743: 
+2744:         elif self.nargs == -1:
+2745: 
+2746:             def convert(value: t.Any) -> t.Any:  # tuple[t.Any, ...]
+2747:                 return tuple(self.type(x, self, ctx) for x in 
+check_iter(value))
+2748: 
+2749:         else:  # nargs > 1
+2750: 
+2751:             def convert(value: t.Any) -> t.Any:  # tuple[t.Any, ...]
+2752:                 value = tuple(check_iter(value))
+2753: 
+2754:                 if len(value) != self.nargs:
+2755:                     raise BadParameter(
+2756:                         ngettext(
+2757:                             "Takes {nargs} values but 1 was given.",
+2758:                             "Takes {nargs} values but {len} were given.",
+2759:                             len(value),
+2760:                         ).format(nargs=self.nargs, len=len(value)),
+2761:                         ctx=ctx,
+2762:                         param=self,
+2763:                     )
+2764: 
+2765:                 return tuple(self.type(x, self, ctx) for x in value)
+2766: 
+
+Out: None
+[Step 12: Duration 1.88 seconds| Input tokens: 196,078 | Output tokens: 7,453]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 13 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os                                                                    
+  lines = (Path(os.getcwd()) / "src" / "click" /                               
+  "parser.py").read_text(encoding="utf-8").splitlines()                        
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(425, 475)))              
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+426:         # that can be achieved while still ignoring unknown arguments.
+427:         if self.ignore_unknown_options and unknown_options:
+428:             state.largs.append(f"{prefix}{''.join(unknown_options)}")
+429: 
+430:     def _get_value_from_state(
+431:         self, option_name: str, option: _Option, state: _ParsingState
+432:     ) -> str | cabc.Sequence[str] | T_UNSET | T_FLAG_NEEDS_VALUE:
+433:         nargs = option.nargs
+434: 
+435:         value: str | cabc.Sequence[str] | T_UNSET | T_FLAG_NEEDS_VALUE
+436: 
+437:         if len(state.rargs) < nargs:
+438:             if option.obj._flag_needs_value:
+439:                 # Option allows omitting the value.
+440:                 value = FLAG_NEEDS_VALUE
+441:             else:
+442:                 raise BadOptionUsage(
+443:                     option_name,
+444:                     ngettext(
+445:                         "Option {name!r} requires an argument.",
+446:                         "Option {name!r} requires {nargs} arguments.",
+447:                         nargs,
+448:                     ).format(name=option_name, nargs=nargs),
+449:                 )
+450:         elif nargs == 1:
+451:             next_rarg = state.rargs[0]
+452: 
+453:             if (
+454:                 option.obj._flag_needs_value
+455:                 and isinstance(next_rarg, str)
+456:                 and next_rarg[:1] in self._opt_prefixes
+457:                 and len(next_rarg) > 1
+458:             ):
+459:                 # The next arg looks like the start of an option, don't
+460:                 # use it as the value if omitting the value is allowed.
+461:                 value = FLAG_NEEDS_VALUE
+462:             else:
+463:                 value = state.rargs.pop(0)
+464:         else:
+465:             value = tuple(state.rargs[:nargs])
+466:             del state.rargs[:nargs]
+467: 
+468:         return value
+469: 
+470:     def _process_opts(self, arg: str, state: _ParsingState) -> None:
+471:         explicit_value = None
+472:         # Long option handling happens in two parts.  The first part is
+473:         # supporting explicitly attached values.  In any case, we will try
+474:         # to long match the option first.
+475:         if "=" in arg:
+
+Out: None
+[Step 13: Duration 4.17 seconds| Input tokens: 224,121 | Output tokens: 8,319]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 14 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os                                                                    
+  lines = (Path(os.getcwd()) / "src" / "click" /                               
+  "parser.py").read_text(encoding="utf-8").splitlines()                        
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(126, 170)))              
+  print("-----")                                                               
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(264, 300)))              
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+127: class _Option:
+128:     def __init__(
+129:         self,
+130:         obj: CoreOption,
+131:         opts: cabc.Sequence[str],
+132:         dest: str | None,
+133:         action: str | None = None,
+134:         nargs: int = 1,
+135:         const: t.Any | None = None,
+136:     ):
+137:         self._short_opts = []
+138:         self._long_opts = []
+139:         self.prefixes: set[str] = set()
+140: 
+141:         for opt in opts:
+142:             prefix, value = _split_opt(opt)
+143:             if not prefix:
+144:                 raise ValueError(
+145:                     _("Invalid start character for option 
+({option})").format(
+146:                         option=opt
+147:                     )
+148:                 )
+149:             self.prefixes.add(prefix[0])
+150:             if len(prefix) == 1 and len(value) == 1:
+151:                 self._short_opts.append(opt)
+152:             else:
+153:                 self._long_opts.append(opt)
+154:                 self.prefixes.add(prefix)
+155: 
+156:         if action is None:
+157:             action = "store"
+158: 
+159:         self.dest = dest
+160:         self.action = action
+161:         self.nargs = nargs
+162:         self.const = const
+163:         self.obj = obj
+164: 
+165:     @property
+166:     def takes_value(self) -> bool:
+167:         return self.action in ("store", "append")
+168: 
+169:     def process(self, value: t.Any, state: _ParsingState) -> None:
+170:         if self.action == "store":
+-----
+265:     def add_option(
+266:         self,
+267:         obj: CoreOption,
+268:         opts: cabc.Sequence[str],
+269:         dest: str | None,
+270:         action: str | None = None,
+271:         nargs: int = 1,
+272:         const: t.Any | None = None,
+273:     ) -> None:
+274:         """Adds a new option named `dest` to the parser.  The destination
+275:         is not inferred (unlike with optparse) and needs to be explicitly
+276:         provided.  Action can be any of ``store``, ``store_const``,
+277:         ``append``, ``append_const`` or ``count``.
+278: 
+279:         The `obj` can be used to identify the option in the order list
+280:         that is returned from the parser.
+281:         """
+282:         opts = [_normalize_opt(opt, self.ctx) for opt in opts]
+283:         option = _Option(obj, opts, dest, action=action, nargs=nargs, 
+const=const)
+284:         self._opt_prefixes.update(option.prefixes)
+285:         for opt in option._short_opts:
+286:             self._short_opt[opt] = option
+287:         for opt in option._long_opts:
+288:             self._long_opt[opt] = option
+289: 
+290:     def add_argument(self, obj: CoreArgument, dest: str | None, nargs: int
+= 1) -> None:
+291:         """Adds a positional argument named `dest` to the parser.
+292: 
+293:         The `obj` can be used to identify the option in the order list
+294:         that is returned from the parser.
+295:         """
+296:         self._args.append(_Argument(obj, dest=dest, nargs=nargs))
+297: 
+298:     def parse_args(
+299:         self, args: list[str]
+300:     ) -> tuple[dict[str, t.Any], list[str], list[CoreParameter]]:
+
+Out: None
+[Step 14: Duration 4.77 seconds| Input tokens: 253,392 | Output tokens: 9,347]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 15 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os                                                                    
+  lines = (Path(os.getcwd()) / "src" / "click" /                               
+  "parser.py").read_text(encoding="utf-8").splitlines()                        
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(168, 184)))              
+  print("-----")                                                               
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(396, 430)))              
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+169:     def process(self, value: t.Any, state: _ParsingState) -> None:
+170:         if self.action == "store":
+171:             state.opts[self.dest] = value  # type: ignore
+172:         elif self.action == "store_const":
+173:             state.opts[self.dest] = self.const  # type: ignore
+174:         elif self.action == "append":
+175:             state.opts.setdefault(self.dest, []).append(value)  # type: 
+ignore
+176:         elif self.action == "append_const":
+177:             state.opts.setdefault(self.dest, []).append(self.const)  # 
+type: ignore
+178:         elif self.action == "count":
+179:             state.opts[self.dest] = state.opts.get(self.dest, 0) + 1  # 
+type: ignore
+180:         else:
+181:             raise ValueError(f"unknown action '{self.action}'")
+182:         state.order.append(self.obj)
+183: 
+184: 
+-----
+397:             opt = _normalize_opt(f"{prefix}{ch}", self.ctx)
+398:             option = self._short_opt.get(opt)
+399:             i += 1
+400: 
+401:             if not option:
+402:                 if self.ignore_unknown_options:
+403:                     unknown_options.append(ch)
+404:                     continue
+405:                 raise NoSuchOption(opt, ctx=self.ctx)
+406:             if option.takes_value:
+407:                 # Any characters left in arg?  Pretend they're the
+408:                 # next arg, and stop consuming characters of arg.
+409:                 if i < len(arg):
+410:                     state.rargs.insert(0, arg[i:])
+411:                     stop = True
+412: 
+413:                 value = self._get_value_from_state(opt, option, state)
+414: 
+415:             else:
+416:                 value = UNSET
+417: 
+418:             option.process(value, state)
+419: 
+420:             if stop:
+421:                 break
+422: 
+423:         # If we got any unknown options we recombine the string of the
+424:         # remaining options and re-attach the prefix, then report that
+425:         # to the state as new large.  This way there is basic 
+combinatorics
+426:         # that can be achieved while still ignoring unknown arguments.
+427:         if self.ignore_unknown_options and unknown_options:
+428:             state.largs.append(f"{prefix}{''.join(unknown_options)}")
+429: 
+430:     def _get_value_from_state(
+
+Out: None
+[Step 15: Duration 5.11 seconds| Input tokens: 284,266 | Output tokens: 10,444]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 16 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  import os, subprocess                                                        
+  py = r"C:\Users\user\token-audit\.venv-task\Scripts\python.exe"             
+  r = subprocess.run([py, "-m", "pytest", "-q",                                
+  "tests/test_arguments.py::test_nargs_err",                                   
+  "tests/test_shell_completion.py::test_argument_nargs", "--tb=long", "-p",    
+  "no:cacheprovider"], capture_output=True, text=True, cwd=os.getcwd())        
+  print(r.stdout[-5000:])                                                      
+  print(r.stderr[-1000:])                                                      
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\click\shell_completion.py:363: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cli = <Command cli>, ctx_args = {'resilient_parsing': True}, prog_name = 'cli'
+args = ['a']
+
+    def _resolve_context(
+        cli: Command,
+        ctx_args: cabc.MutableMapping[str, t.Any],
+        prog_name: str,
+        args: list[str],
+    ) -> Context:
+        """Produce the context hierarchy starting with the command and
+        traversing the complete arguments. This only follows the commands,
+        it doesn't trigger input prompts or callbacks.
+    
+        :param cli: Command being called.
+        :param prog_name: Name of the executable in the shell.
+        :param args: List of complete args before the incomplete value.
+        """
+        ctx_args["resilient_parsing"] = True
+>       with cli.make_context(prog_name, args.copy(), **ctx_args) as ctx:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\click\shell_completion.py:706: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Command cli>, info_name = 'cli', args = [], parent = None
+extra = {'resilient_parsing': True}
+
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+    
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+    
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+    
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+    
+        ctx = self.context_class(self, info_name=info_name, parent=parent, 
+**extra)
+    
+        with ctx.scope(cleanup=False):
+>           self.parse_args(ctx, args)
+
+src\click\core.py:1387: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Command cli>, ctx = <click.core.Context object at 0x000001C6A938B110>
+args = ['a']
+
+    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+        if not args and self.no_args_is_help and not ctx.resilient_parsing:
+            raise NoArgsIsHelpError(ctx)
+    
+        parser = self.make_parser(ctx)
+        opts, args, param_order = parser.parse_args(args=args)
+    
+        for param in iter_params_for_processing(param_order, 
+self.get_params(ctx)):
+            _, args = param.handle_parse_result(ctx, opts, args)
+    
+        # We now have all parameters' values into `ctx.params`, but the data 
+may contain
+        # the `UNSET` sentinel.
+        # Convert `UNSET` to `None` to ensure that the user doesn't see 
+`UNSET`.
+        #
+        # Waiting until after the initial parse to convert allows us to treat 
+`UNSET`
+        # more like a missing value when multiple params use the same name.
+        for name, value in ctx.params.items():
+            if value is UNSET:
+                ctx.params[name] = None
+    
+        if args and not ctx.allow_extra_args and ctx.resilient_parsing:
+>           ctx.fail(
+                ngettext(
+                    "Got unexpected extra argument ({args})",
+                    "Got unexpected extra arguments ({args})",
+                    len(args),
+                ).format(args=" ".join(map(str, args)))
+            )
+
+src\click\core.py:1411: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <click.core.Context object at 0x000001C6A938B110>
+message = 'Got unexpected extra argument (a)'
+
+    def fail(self, message: str) -> t.NoReturn:
+        """Aborts the execution of the program with a specific error
+        message.
+    
+        :param message: the error message to fail with.
+        """
+>       raise UsageError(message, self)
+E       click.exceptions.UsageError: Got unexpected extra argument (a)
+
+src\click\core.py:840: UsageError
+=========================== short test summary info ===========================
+FAILED tests/test_arguments.py::test_nargs_err - assert 0 == 2
+FAILED tests/test_shell_completion.py::test_argument_nargs - 
+click.exceptions...
+2 failed in 0.67s
+
+
+
+Out: None
+[Step 16: Duration 6.29 seconds| Input tokens: 316,380 | Output tokens: 11,484]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 17 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os, subprocess                                                        
+  p = Path(os.getcwd()) / "src" / "click" / "core.py"                          
+  src = p.read_text(encoding="utf-8")                                          
+  old = "if args and not ctx.allow_extra_args and ctx.resilient_parsing:"      
+  new = "if args and not ctx.allow_extra_args and not ctx.resilient_parsing:"  
+  assert src.count(old) == 1                                                   
+  p.write_text(src.replace(old, new), encoding="utf-8")                        
+  r =                                                                          
+  subprocess.run([r"C:\Users\user\token-audit\.venv-task\Scripts\python.exe"  
+  , "-m", "pytest", "-q"], capture_output=True, text=True, cwd=os.getcwd())    
+  print(r.stdout[-3000:])                                                      
+  print(r.stderr[-1000:])                                                      
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+     pass
+    
+        for arg in name_specs:
+            result = runner.invoke(cmd, [arg])
+            assert not result.exception
+            assert result.exit_code == 0
+>           assert expected in result.output
+E           AssertionError: assert '  -h, --help  Show this message and 
+exit.\n' in 'Usage: cmd [OPTIONS]\n\nOptions:\n  --help, -h  Show this message 
+and exit.\n'
+E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  --help, -h  Show 
+this message and exit.\n' = <Result okay>.output
+
+tests\test_options.py:1405: AssertionError
+_ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this 
+message and exit.\n-False] _
+
+runner = <click.testing.CliRunner object at 0x000002047BF47230>
+custom_class = False, name_specs = ('-h', '--help')
+expected = '  -h, --help  Show this message and exit.\n'
+
+    @pytest.mark.parametrize("custom_class", (True, False))
+    @pytest.mark.parametrize(
+        ("name_specs", "expected"),
+        (
+            (
+                ("-h", "--help"),
+                "  -h, --help  Show this message and exit.\n",
+            ),
+            (
+                ("-h",),
+                "  -h      Show this message and exit.\n"
+                "  --help  Show this message and exit.\n",
+            ),
+            (
+                ("--help",),
+                "  --help  Show this message and exit.\n",
+            ),
+        ),
+    )
+    def test_help_option_custom_names_and_class(runner, custom_class, 
+name_specs, expected):
+        class CustomHelpOption(click.Option):
+            pass
+    
+        option_attrs = {}
+        if custom_class:
+            option_attrs["cls"] = CustomHelpOption
+    
+        @click.command()
+        @click.help_option(*name_specs, **option_attrs)
+        def cmd():
+            pass
+    
+        for arg in name_specs:
+            result = runner.invoke(cmd, [arg])
+            assert not result.exception
+            assert result.exit_code == 0
+>           assert expected in result.output
+E           AssertionError: assert '  -h, --help  Show this message and 
+exit.\n' in 'Usage: cmd [OPTIONS]\n\nOptions:\n  --help, -h  Show this message 
+and exit.\n'
+E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  --help, -h  Show 
+this message and exit.\n' = <Result okay>.output
+
+tests\test_options.py:1405: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, 
+--verbose]
+FAILED tests/test_options.py::test_help_spec[True-param_decls0-kwargs0--v, 
+--verbose]
+FAILED tests/test_options.py::test_option_help_preserve_paragraphs - 
+Assertio...
+FAILED 
+tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  
+-h, --help  Show this message and exit.\n-True]
+FAILED 
+tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  
+-h, --help  Show this message and exit.\n-False]
+5 failed, 2479 passed, 102 skipped, 31000 deselected, 1 xfailed in 5.90s
+
+
+
+Out: None
+[Step 17: Duration 10.76 seconds| Input tokens: 351,000 | Output tokens: 
+12,194]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 18 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os, re                                                                
+  base = Path(os.getcwd()) / "src" / "click"                                   
+  for fname in ["core.py", "formatting.py", "decorators.py"]:                  
+      lines = (base / fname).read_text(encoding="utf-8").splitlines()          
+      for i, l in enumerate(lines):                                            
+          if re.search(r"sort|reverse|_write_opts|def get_help_record|def      
+  help_option|secondary_opts", l):                                             
+              print(f"{fname}:{i+1}: {l}")                                     
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+core.py:186:     def sort_key(item: Parameter) -> tuple[bool, float]:
+core.py:194:     return sorted(declaration_order, key=sort_key)
+core.py:1212:             for name in (*param.opts, *param.secondary_opts):
+core.py:1470:                     for name in [*param.opts, 
+*param.secondary_opts]
+core.py:1990:         return sorted(self.commands)
+core.py:2219:         return sorted(rv)
+core.py:2361:     secondary_opts: list[str]
+core.py:2425:         self.name, self.opts, self.secondary_opts = 
+self._parse_decls(
+core.py:2502:             "secondary_opts": self.secondary_opts,
+core.py:3001:     def get_help_record(self, ctx: Context) -> tuple[str, str] | 
+None:
+core.py:3254:             if self.secondary_opts:
+core.py:3340:         if not self.is_bool_flag and self.secondary_opts:
+core.py:3438:         secondary_opts = []
+core.py:3458:                         secondary_opts.append(second.lstrip())
+core.py:3471:             possible_names.sort(key=lambda x: -len(x[0]))  # 
+group long options first
+core.py:3477:                 return "", opts, secondary_opts
+core.py:3485:         if not opts and not secondary_opts:
+core.py:3499:         return name, opts, secondary_opts
+core.py:3512:             if self.is_bool_flag and self.secondary_opts:
+core.py:3518:                     opts=self.secondary_opts,
+core.py:3554:         def _write_opts(opts: cabc.Sequence[str]) -> str:
+core.py:3567:         rv = [_write_opts(self.opts)]
+core.py:3569:         if self.secondary_opts:
+core.py:3570:             rv.append(_write_opts(self.secondary_opts))
+core.py:3574:     def get_help_record(self, ctx: Context) -> tuple[str, str] | 
+None:
+core.py:3651:             elif self.is_bool_flag and self.secondary_opts:
+core.py:3655:                     (self.opts if default_value else 
+self.secondary_opts)[0]
+core.py:3657:             elif self.is_bool_flag and not self.secondary_opts 
+and not default_value:
+core.py:3975:     def get_help_record(self, ctx: Context) -> tuple[str, str]:
+formatting.py:21:     return tuple(y for x, y in sorted(widths.items()))
+formatting.py:328:     rv.sort(key=lambda x: -x[0])
+decorators.py:226:             params.extend(reversed(decorator_params))
+decorators.py:597: def help_option(*param_decls: str, **kwargs: t.Any) -> 
+t.Callable[[FC], FC]:
+
+Out: ['from __future__ import annotations', '', 'import inspect', 'import 
+typing as t', 'from functools import update_wrapper', 'from gettext import 
+gettext as _', '', 'from .core import Argument', 'from .core import Command', 
+'from .core import Context', 'from .core import Group', 'from .core import 
+Option', 'from .core import Parameter', 'from .globals import 
+get_current_context', 'from .utils import echo', '', 'P = t.ParamSpec("P")', 'R
+= t.TypeVar("R")', 'T = t.TypeVar("T")', '_AnyCallable = t.Callable[..., 
+t.Any]', 'FC = t.TypeVar("FC", bound="_AnyCallable | Command")', '', '', 'def 
+pass_context(f: t.Callable[t.Concatenate[Context, P], R]) -> t.Callable[P, 
+R]:', '    """Marks a callback as wanting to receive the current context', '   
+object as first argument.', '    """', '', '    def new_func(*args: P.args, 
+**kwargs: P.kwargs) -> R:', '        return f(get_current_context(), *args, 
+**kwargs)', '', '    return update_wrapper(new_func, f)', '', '', 'def 
+pass_obj(f: t.Callable[t.Concatenate[T, P], R]) -> t.Callable[P, R]:', '    
+"""Similar to :func:`pass_context`, but only pass the object on the', '    
+context onwards (:attr:`Context.obj`).  This is useful if that object', '    
+represents the state of a nested system.', '    """', '', '    def 
+new_func(*args: P.args, **kwargs: P.kwargs) -> R:', '        return 
+f(get_current_context().obj, *args, **kwargs)', '', '    return 
+update_wrapper(new_func, f)', '', '', 'def make_pass_decorator(', '    
+object_type: type[T], ensure: bool = False', ') -> 
+t.Callable[[t.Callable[t.Concatenate[T, P], R]], t.Callable[P, R]]:', '    
+"""Given an object type this creates a decorator that will work', '    similar 
+to :func:`pass_obj` but instead of passing the object of the', '    current 
+context, it will find the innermost context of type', '    
+:func:`object_type`.', '', '    This generates a decorator that works roughly 
+like this::', '', '        from functools import update_wrapper', '', '        
+def decorator(f):', '            @pass_context', '            def new_func(ctx,
+*args, **kwargs):', '                obj = ctx.find_object(object_type)', '    
+return ctx.invoke(f, obj, *args, **kwargs)', '            return 
+update_wrapper(new_func, f)', '        return decorator', '', '    :param 
+object_type: the type of the object to pass.', '    :param ensure: if set to 
+`True`, a new object will be created and', "                   remembered on 
+the context if it's not there yet.", '    """', '', '    def decorator(f: 
+t.Callable[t.Concatenate[T, P], R]) -> t.Callable[P, R]:', '        def 
+new_func(*args: P.args, **kwargs: P.kwargs) -> R:', '            ctx = 
+get_current_context()', '', '            obj: T | None', '            if 
+ensure:', '                obj = ctx.ensure_object(object_type)', '            
+else:', '                obj = ctx.find_object(object_type)', '', '            
+if obj is None:', '                raise RuntimeError(', '                    
+"Managed to invoke callback without a context"', '                    f" object
+of type {object_type.__name__!r}"', '                    " existing."', '      
+)', '', '            return ctx.invoke(f, obj, *args, **kwargs)', '', '        
+return update_wrapper(new_func, f)', '', '    return decorator', '', '', 'def 
+pass_meta_key(', '    key: str, *, doc_description: str | None = None', ') -> 
+t.Callable[[t.Callable[t.Concatenate[T, P], R]], t.Callable[P, R]]:', '    
+"""Create a decorator that passes a key from', '    :attr:`click.Context.meta` 
+as the first argument to the decorated', '    function.', '', '    :param key: 
+Key in ``Context.meta`` to pass.', '    :param doc_description: Description of 
+the object being passed,', '        inserted into the decorator\'s docstring. 
+Defaults to "the \'key\'', '        key from Context.meta".', '', '    .. 
+versionadded:: 8.0', '    """', '', '    def decorator(f: 
+t.Callable[t.Concatenate[T, P], R]) -> t.Callable[P, R]:', '        def 
+new_func(*args: P.args, **kwargs: P.kwargs) -> R:', '            ctx = 
+get_current_context()', '            obj = ctx.meta[key]', '            return 
+ctx.invoke(f, obj, *args, **kwargs)', '', '        return 
+update_wrapper(new_func, f)', '', '    if doc_description is None:', '        
+doc_description = f"the {key!r} key from :attr:`click.Context.meta`"', '', '   
+decorator.__doc__ = (', '        f"Decorator that passes {doc_description} as 
+the first argument"', '        " to the decorated function."', '    )', '    
+return decorator', '', '', 'CmdType = t.TypeVar("CmdType", bound=Command)', '',
+'', '# variant: no call, directly as decorator for a function.', '@t.overload',
+'def command(name: _AnyCallable) -> Command: ...', '', '', '# variant: with 
+positional name and with positional or keyword cls argument:', '# 
+@command(namearg, CommandCls, ...) or @command(namearg, cls=CommandCls, ...)', 
+'@t.overload', 'def command(', '    name: str | None,', '    cls: 
+type[CmdType],', '    **attrs: t.Any,', ') -> t.Callable[[_AnyCallable], 
+CmdType]: ...', '', '', '# variant: name omitted, cls _must_ be a keyword 
+argument, @command(cls=CommandCls, ...)', '@t.overload', 'def command(', '    
+name: None = None,', '    *,', '    cls: type[CmdType],', '    **attrs: 
+t.Any,', ') -> t.Callable[[_AnyCallable], CmdType]: ...', '', '', '# variant: 
+with optional string name, no cls argument provided.', '@t.overload', 'def 
+command(', '    name: str | None = ..., cls: None = None, **attrs: t.Any', ') 
+-> t.Callable[[_AnyCallable], Command]: ...', '', '', 'def command(', '    
+name: str | _AnyCallable | None = None,', '    cls: type[CmdType] | None = 
+None,', '    **attrs: t.Any,', ') -> Command | t.Callable[[_AnyCallable], 
+Command | CmdType]:', '    r"""Creates a new :class:`Command` and uses the 
+decorated function as', '    callback.  This will also automatically attach all
+decorated', '    :func:`option`\\s and :func:`argument`\\s as parameters to the
+command.', '', '    The name of the command defaults to the name of the 
+function, converted to', '    lowercase, with underscores ``_`` replaced by 
+dashes ``-``, and the suffixes', '    ``_command``, ``_cmd``, ``_group``, and 
+``_grp`` are removed. For example,', '    ``init_data_command`` becomes 
+``init-data``.', '', '    All keyword arguments are forwarded to the underlying
+command class.', '    For the ``params`` argument, any decorated params are 
+appended to', '    the end of the list.', '', '    Once decorated the function 
+turns into a :class:`Command` instance', '    that can be invoked as a command 
+line utility or be attached to a', '    command :class:`Group`.', '', "    
+:param name: The name of the command. Defaults to modifying the function's", ' 
+name as described above.', '    :param cls: The command class to create. 
+Defaults to :class:`Command`.', '', '    .. versionchanged:: 8.2', '        The
+suffixes ``_command``, ``_cmd``, ``_group``, and ``_grp`` are', '        
+removed when generating the name.', '', '    .. versionchanged:: 8.1', '       
+This decorator can be applied without parentheses.', '', '    .. 
+versionchanged:: 8.1', '        The ``params`` argument can be used. Decorated 
+params are', '        appended to the end of the list.', '    """', '', '    
+func: t.Callable[[_AnyCallable], t.Any] | None = None', '', '    if 
+callable(name):', '        func = name', '        name = None', '        assert
+cls is None, "Use \'command(cls=cls)(callable)\' to specify a class."', '      
+assert not attrs, "Use \'command(**kwargs)(callable)\' to provide arguments."',
+'', '    if cls is None:', '        cls = t.cast("type[CmdType]", Command)', 
+'', '    def decorator(f: _AnyCallable) -> CmdType:', '        if isinstance(f,
+Command):', '            raise TypeError("Attempted to convert a callback into 
+a command twice.")', '', '        attr_params = attrs.pop("params", None)', '  
+params = attr_params if attr_params is not None else []', '', '        try:', '
+decorator_params = f.__click_params__  # type: ignore', '        except 
+AttributeError:', '            pass', '        else:', '            del 
+f.__click_params__  # type: ignore', '            
+params.extend(reversed(decorator_params))', '', '        if attrs.get("help") 
+is None:', '            attrs["help"] = f.__doc__', '', '        if 
+t.TYPE_CHECKING:', '            assert cls is not None', '            assert 
+not callable(name)', '', '        if name is not None:', '            cmd_name 
+= name', '        else:', '            cmd_name = 
+f.__name__.lower().replace("_", "-")', '            cmd_left, sep, suffix = 
+cmd_name.rpartition("-")', '', '            if sep and suffix in {"command", 
+"cmd", "group", "grp"}:', '                cmd_name = cmd_left', '', '        
+cmd = cls(name=cmd_name, callback=f, params=params, **attrs)', '        
+cmd.__doc__ = f.__doc__', '        return cmd', '', '    if func is not None:',
+'        return decorator(func)', '', '    return decorator', '', '', 'GrpType 
+= t.TypeVar("GrpType", bound=Group)', '', '', '# variant: no call, directly as 
+decorator for a function.', '@t.overload', 'def group(name: _AnyCallable) -> 
+Group: ...', '', '', '# variant: with positional name and with positional or 
+keyword cls argument:', '# @group(namearg, GroupCls, ...) or @group(namearg, 
+cls=GroupCls, ...)', '@t.overload', 'def group(', '    name: str | None,', '   
+cls: type[GrpType],', '    **attrs: t.Any,', ') -> t.Callable[[_AnyCallable], 
+GrpType]: ...', '', '', '# variant: name omitted, cls _must_ be a keyword 
+argument, @group(cmd=GroupCls, ...)', '@t.overload', 'def group(', '    name: 
+None = None,', '    *,', '    cls: type[GrpType],', '    **attrs: t.Any,', ') 
+-> t.Callable[[_AnyCallable], GrpType]: ...', '', '', '# variant: with optional
+string name, no cls argument provided.', '@t.overload', 'def group(', '    
+name: str | None = ..., cls: None = None, **attrs: t.Any', ') -> 
+t.Callable[[_AnyCallable], Group]: ...', '', '', 'def group(', '    name: str |
+_AnyCallable | None = None,', '    cls: type[GrpType] | None = None
+..._This content has been truncated to stay below 20000 characters_...
+: Context, param: Parameter, value: bool) -> None:', '        if not value:', '
+ctx.abort()', '', '    if not param_decls:', '        param_decls = 
+("--yes",)', '', '    kwargs.setdefault("is_flag", True)', '    
+kwargs.setdefault("callback", callback)', '    
+kwargs.setdefault("expose_value", False)', '    kwargs.setdefault("prompt", 
+_("Do you want to continue?"))', '    kwargs.setdefault("help", _("Confirm the 
+action without prompting."))', '    return option(*param_decls, **kwargs)', '',
+'', 'def password_option(*param_decls: str, **kwargs: t.Any) -> 
+t.Callable[[FC], FC]:', '    """Add a ``--password`` option which prompts for a
+password, hiding', '    input and asking to enter the value again for 
+confirmation.', '', '    :param param_decls: One or more option names. Defaults
+to the single', '        value ``"--password"``.', '    :param kwargs: Extra 
+arguments are passed to :func:`option`.', '    """', '    if not param_decls:',
+'        param_decls = ("--password",)', '', '    kwargs.setdefault("prompt", 
+True)', '    kwargs.setdefault("confirmation_prompt", True)', '    
+kwargs.setdefault("hide_input", True)', '    return option(*param_decls, 
+**kwargs)', '', '', 'def version_option(', '    version: str | None = None,', '
+*param_decls: str,', '    package_name: str | None = None,', '    prog_name: 
+str | None = None,', '    message: str | None = None,', '    **kwargs: t.Any,',
+') -> t.Callable[[FC], FC]:', '    """Add a ``--version`` option which 
+immediately prints the version', '    number and exits the program.', '', '    
+If ``version`` is not provided, Click will try to detect it using', '    
+:func:`importlib.metadata.version` to get the version for the', '    
+``package_name``.', '', '    If ``package_name`` is not provided, Click will 
+try to detect it by', '    inspecting the stack frames. If the detected (or 
+given) name does', '    not match an installed distribution, Click resolves it 
+as an import', '    (top-level module) name via', '    
+:func:`importlib.metadata.packages_distributions`, so e.g. ``PIL``', '    
+resolves to the ``Pillow`` distribution.', '', '    .. note::', '        The 
+parameters and message variables accepted by this option are frozen: no new', '
+slots will be added, to keep the common case simple and predictable. Extra', ' 
+values have no single right format: a path can point to the entry point or to',
+'        the module, and a Python version can be the full string or only 
+``X.Y``. If you', '        need values it does not expose, such as a file path,
+the Python version, or git', '        metadata, use 
+:func:`custom_version_option` to render the output yourself.', '', '    :param 
+version: The version number to show. If not provided, Click', '        will try
+to detect it.', '    :param param_decls: One or more option names. Defaults to 
+the single', '        value ``"--version"``.', '    :param package_name: The 
+package name to detect the version from. If', '        not provided, Click will
+try to detect it.', '    :param prog_name: The name of the CLI to show in the 
+message. If not', '        provided, it will be detected from the command.', ' 
+:param message: The message to show. The values ``%(prog)s``,', '        
+``%(package)s``, and ``%(version)s`` are available. Defaults to', '        
+``"%(prog)s, version %(version)s"``.', '    :param kwargs: Extra arguments are 
+passed to :func:`option`.', '    :raise RuntimeError: ``version`` could not be 
+detected.', '', '    .. versionchanged:: 8.0', '        Add the 
+``package_name`` parameter, and the ``%(package)s``', '        value for 
+messages.', '', '    .. versionchanged:: 8.0', '        Use 
+:mod:`importlib.metadata` instead of ``pkg_resources``. The', '        version 
+is detected based on the package name, not the entry', '        point name. The
+Python package name must match the installed', '        package name, or be 
+passed with ``package_name=``.', '', '    .. versionchanged:: 8.4.2', '        
+When ``package_name`` does not match an installed distribution,', '        
+Click now resolves it as an import (top-level module).', '    """', '    if 
+message is None:', '        message = _("%(prog)s, version %(version)s")', '', 
+'    if version is None and package_name is None:', '        frame = 
+inspect.currentframe()', '        f_back = frame.f_back if frame is not None 
+else None', '        f_globals = f_back.f_globals if f_back is not None else 
+None', '        # break reference cycle', '        # 
+https://docs.python.org/3/library/inspect.html#the-interpreter-stack', '       
+del frame', '', '        if f_globals is not None:', '            package_name 
+= f_globals.get("__name__")', '', '            if package_name == "__main__":',
+'                package_name = f_globals.get("__package__")', '', '           
+if package_name:', '                package_name = 
+package_name.partition(".")[0]', '', '    def callback(ctx: Context, param: 
+Parameter, value: bool) -> None:', '        if not value or 
+ctx.resilient_parsing:', '            return', '', '        nonlocal 
+prog_name', '        nonlocal version', '        nonlocal package_name', '', ' 
+if prog_name is None:', '            prog_name = ctx.find_root().info_name', 
+'', '        if version is None and package_name is not None:', '            
+import importlib.metadata', '', '            try:', '                version = 
+importlib.metadata.version(package_name)', '            except 
+importlib.metadata.PackageNotFoundError:', "                # The given name 
+didn't match an installed distribution.", '                # Try resolving it 
+as an import (top-level module) name,', '                # e.g. ``PIL`` is 
+provided by the ``Pillow`` distribution.', '                distributions = 
+importlib.metadata.packages_distributions().get(', '                    
+package_name, []', '                )', '                if len(distributions) 
+== 1:', '                    package_name = distributions[0]', '               
+version = importlib.metadata.version(package_name)', '                elif 
+len(distributions) > 1:', '                    raise RuntimeError(', '         
+f"{package_name!r} maps to multiple installed"', '                        f" 
+distributions ({\', \'.join(distributions)})."', '                        " 
+Pass \'package_name\' to disambiguate."', '                    ) from None', ' 
+else:', '                    raise RuntimeError(', '                        
+f"{package_name!r} is not installed. Try passing"', '                        " 
+\'package_name\' instead."', '                    ) from None', '', '        if
+version is None:', '            raise RuntimeError(', '                f"Could 
+not determine the version for {package_name!r} automatically."', '            
+)', '', '        echo(', '            message % {"prog": prog_name, "package": 
+package_name, "version": version},', '            color=ctx.color,', '        
+)', '        ctx.exit()', '', '    if not param_decls:', '        param_decls =
+("--version",)', '', '    kwargs.setdefault("is_flag", True)', '    
+kwargs.setdefault("expose_value", False)', '    kwargs.setdefault("is_eager", 
+True)', '    kwargs.setdefault("help", _("Show the version and exit."))', '    
+kwargs["callback"] = callback', '    return option(*param_decls, **kwargs)', 
+'', '', 'def custom_version_option(', '    callback: t.Callable[[Context], 
+str],', '    *param_decls: str,', '    **kwargs: t.Any,', ') -> 
+t.Callable[[FC], FC]:', '    """Add a ``--version`` option whose output is 
+produced by ``callback``.', '', '    This is the customizable companion to 
+:func:`version_option`. Where', '    :func:`version_option` is intentionally 
+limited to a fixed message and', '    a small set of values, this option calls 
+``callback`` to build the', '    whole string to print. Use it when you need 
+values that', '    :func:`version_option` does not expose, such as a file path,
+the', '    Python version, or git metadata.', '', '    :param callback: Called 
+with the current :class:`Context` when the', '        option is invoked. Its 
+return value is printed, then the program', '        exits.', '    :param 
+param_decls: One or more option names. Defaults to the single', '        value 
+``--version``.', '    :param kwargs: Extra arguments are passed to 
+:func:`option`.', '', '    .. versionadded:: 8.5.0', '    """', '', '    def 
+show_version(ctx: Context, param: Parameter, value: bool) -> None:', '        
+if not value or ctx.resilient_parsing:', '            return', '', '        
+echo(callback(ctx), color=ctx.color)', '        ctx.exit()', '', '    if not 
+param_decls:', '        param_decls = ("--version",)', '', '    
+kwargs.setdefault("is_flag", True)', '    kwargs.setdefault("expose_value", 
+False)', '    kwargs.setdefault("is_eager", True)', '    
+kwargs.setdefault("help", _("Show the version and exit."))', '    
+kwargs["callback"] = show_version', '    return option(*param_decls, 
+**kwargs)', '', '', 'def help_option(*param_decls: str, **kwargs: t.Any) -> 
+t.Callable[[FC], FC]:', '    """Pre-configured ``--help`` option which 
+immediately prints the help page', '    and exits the program.', '', '    
+:param param_decls: One or more option names. Defaults to the single', '       
+value ``"--help"``.', '    :param kwargs: Extra arguments are passed to 
+:func:`option`.', '    """', '', '    def show_help(ctx: Context, param: 
+Parameter, value: bool) -> None:', '        """Callback that print the help 
+page on ``<stdout>`` and exits."""', '        if value and not 
+ctx.resilient_parsing:', '            echo(ctx.get_help(), color=ctx.color)', '
+ctx.exit()', '', '    if not param_decls:', '        param_decls = 
+("--help",)', '', '    kwargs.setdefault("is_flag", True)', '    
+kwargs.setdefault("expose_value", False)', '    kwargs.setdefault("is_eager", 
+True)', '    kwargs.setdefault("help", _("Show this message and exit."))', '   
+kwargs.setdefault("callback", show_help)', '', '    return option(*param_decls,
+**kwargs)']
+[Step 18: Duration 3.43 seconds| Input tokens: 387,556 | Output tokens: 12,836]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 19 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os                                                                    
+  lines = (Path(os.getcwd()) / "src" / "click" /                               
+  "core.py").read_text(encoding="utf-8").splitlines()                          
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(3434, 3502)))            
+  print("-----")                                                               
+  print("\n".join(f"{i+1}: {lines[i]}" for i in range(3552, 3574)))            
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+3435:         self, decls: cabc.Sequence[str], expose_value: bool
+3436:     ) -> tuple[str, list[str], list[str]]:
+3437:         opts = []
+3438:         secondary_opts = []
+3439:         name = None
+3440:         explicit_name = None
+3441:         possible_names = []
+3442: 
+3443:         for decl in decls:
+3444:             if decl.isidentifier():
+3445:                 if name is not None:
+3446:                     raise TypeError(_("Name '{name}' defined 
+twice").format(name=name))
+3447:                 name = explicit_name = decl
+3448:             else:
+3449:                 split_char = ";" if decl[:1] == "/" else "/"
+3450:                 if split_char in decl:
+3451:                     first, second = decl.split(split_char, 1)
+3452:                     first = first.rstrip()
+3453:                     if first:
+3454:                         possible_names.append(_split_opt(first))
+3455:                         opts.append(first)
+3456:                     second = second.lstrip()
+3457:                     if second:
+3458:                         secondary_opts.append(second.lstrip())
+3459:                     if first == second:
+3460:                         raise ValueError(
+3461:                             _(
+3462:                                 "Boolean option {decl!r} cannot use the"
+3463:                                 " same flag for true/false."
+3464:                             ).format(decl=decl)
+3465:                         )
+3466:                 else:
+3467:                     possible_names.append(_split_opt(decl))
+3468:                     opts.append(decl)
+3469: 
+3470:         if name is None and possible_names:
+3471:             possible_names.sort(key=lambda x: -len(x[0]))  # group long 
+options first
+3472:             name = possible_names[0][1].replace("-", "_").lower()
+3473: 
+3474:         if name is None or not name.isidentifier():
+3475:             if not expose_value:
+3476:                 self._check_name_is_usable(name or "", decls)
+3477:                 return "", opts, secondary_opts
+3478: 
+3479:             raise TypeError(
+3480:                 _(
+3481:                     "Could not determine name for option with 
+declarations {decls!r}"
+3482:                 ).format(decls=decls)
+3483:             )
+3484: 
+3485:         if not opts and not secondary_opts:
+3486:             raise TypeError(
+3487:                 _(
+3488:                     "No options defined but a name was passed ({name})."
+3489:                     " Did you mean to declare an argument instead? Did"
+3490:                     " you mean to pass '--{name}'?"
+3491:                 ).format(name=name)
+3492:             )
+3493: 
+3494:         if explicit_name is not None:
+3495:             self._check_name_is_normalized(explicit_name, decls)
+3496: 
+3497:         self._check_name_is_usable(name, decls)
+3498: 
+3499:         return name, opts, secondary_opts
+3500: 
+3501:     def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None:
+3502:         if self.multiple:
+-----
+3553: 
+3554:         def _write_opts(opts: cabc.Sequence[str]) -> str:
+3555:             nonlocal any_prefix_is_slash
+3556: 
+3557:             rv, any_slashes = join_options(opts)
+3558: 
+3559:             if any_slashes:
+3560:                 any_prefix_is_slash = True
+3561: 
+3562:             if not self.is_flag and not self.count:
+3563:                 rv += f" {self.make_metavar(ctx=ctx)}"
+3564: 
+3565:             return rv
+3566: 
+3567:         rv = [_write_opts(self.opts)]
+3568: 
+3569:         if self.secondary_opts:
+3570:             rv.append(_write_opts(self.secondary_opts))
+3571: 
+3572:         return ("; " if any_prefix_is_slash else " / ").join(rv)
+3573: 
+3574:     def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+
+Out: None
+[Step 19: Duration 5.54 seconds| Input tokens: 432,980 | Output tokens: 13,931]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 20 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  from pathlib import Path                                                     
+  import os, re                                                                
+  base = Path(os.getcwd()) / "src" / "click"                                   
+  for fname in ["formatting.py", "utils.py", "core.py", "_utils.py"]:          
+      lines = (base / fname).read_text(encoding="utf-8").splitlines()          
+      for i, l in enumerate(lines):                                            
+          if re.search(r"def join_options|def split_opt", l):                  
+              print(f"--- {fname}:{i+1}")                                      
+              print("\n".join(f"{j+1}: {lines[j]}" for j in range(i,           
+  min(len(lines), i+20))))                                                     
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+--- formatting.py:311
+311: def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+312:     """Given a list of option strings this joins them in the most 
+appropriate
+313:     way and returns them in the form ``(formatted_string,
+314:     any_prefix_is_slash)`` where the second item in the tuple is a flag 
+that
+315:     indicates if any of the option prefixes was a slash.
+316:     """
+317:     rv = []
+318:     any_prefix_is_slash = False
+319: 
+320:     for opt in options:
+321:         prefix = _split_opt(opt)[0]
+322: 
+323:         if prefix == "/":
+324:             any_prefix_is_slash = True
+325: 
+326:         rv.append((len(prefix), opt))
+327: 
+328:     rv.sort(key=lambda x: -x[0])
+329:     return ", ".join(x[1] for x in rv), any_prefix_is_slash
+
+Out: ['from __future__ import annotations', '', 'import enum', 'import typing 
+as t', '', '', 'class Sentinel(enum.Enum):', '    """Enum used to define 
+sentinel values.', '', '    .. seealso::', '', '        `PEP 661 - Sentinel 
+Values <https://peps.python.org/pep-0661/>`_.', '    """', '', '    UNSET = 
+object()', '    FLAG_NEEDS_VALUE = object()', '', '    def __repr__(self) -> 
+str:', '        return f"{self.__class__.__name__}.{self.name}"', '', '    def 
+__reduce_ex__(self, protocol: object) -> tuple[t.Any, ...]:', '        return 
+getattr, (self.__class__, self.name)', '', '', 'UNSET: 
+t.Literal[Sentinel.UNSET] = Sentinel.UNSET', '"""Sentinel used to indicate that
+a value is not set."""', '', 'FLAG_NEEDS_VALUE: 
+t.Literal[Sentinel.FLAG_NEEDS_VALUE] = Sentinel.FLAG_NEEDS_VALUE', '"""Sentinel
+used to indicate an option was passed as a flag without a', 'value but is not a
+flag option.', '', '``Option.consume_value`` uses this to prompt or use the 
+``flag_value``.', '"""', '', 'T_UNSET: t.TypeAlias = 
+t.Literal[Sentinel.UNSET]', '"""Type hint for the :data:`UNSET` sentinel 
+value."""', '', 'T_FLAG_NEEDS_VALUE: t.TypeAlias = 
+t.Literal[Sentinel.FLAG_NEEDS_VALUE]', '"""Type hint for the 
+:data:`FLAG_NEEDS_VALUE` sentinel value."""']
+[Step 20: Duration 4.33 seconds| Input tokens: 480,236 | Output tokens: 14,829]
+Reached max steps.
+[Step 21: Duration 7.21 seconds| Input tokens: 526,292 | Output tokens: 16,260]

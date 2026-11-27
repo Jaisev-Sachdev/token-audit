@@ -1,0 +1,1 @@
+{"call_id": "a3b5fcf1-7eff-4779-8daf-64ab3e79ff92", "model": "claude-haiku-5-5", "start": "2026-11-27T14:44:32.574072", "seconds": 21.034061, "ok": false, "error": "litellm.Timeout: AnthropicException - litellm.Timeout: Connection timed out. Timeout passed=600.0, time taken=21.04 seconds"}

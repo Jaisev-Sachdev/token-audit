@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\Users\user\token-audit\agents\run_openhands.py", line 10, in <module>
+    from openhands.sdk import LLM, Agent, Conversation, Tool
+  File "C:\Users\user\token-audit\.venv-oh-hist\Lib\site-packages\openhands\sdk\__init__.py", line 5, in <module>
+    from openhands.sdk.agent import (
+    ...<2 lines>...
+    )
+  File "C:\Users\user\token-audit\.venv-oh-hist\Lib\site-packages\openhands\sdk\agent\__init__.py", line 5, in <module>
+    from openhands.sdk.agent.agent import Agent
+  File "C:\Users\user\token-audit\.venv-oh-hist\Lib\site-packages\openhands\sdk\agent\agent.py", line 15, in <module>
+    from openhands.sdk.agent.parallel_executor import ParallelToolExecutor
+  File "C:\Users\user\token-audit\.venv-oh-hist\Lib\site-packages\openhands\sdk\agent\parallel_executor.py", line 26, in <module>
+    from openhands.sdk.conversation.cancellation import CancellationToken
+  File "C:\Users\user\token-audit\.venv-oh-hist\Lib\site-packages\openhands\sdk\conversation\__init__.py", line 7, in <module>
+    from openhands.sdk.conversation.impl.local_conversation import LocalConversation
+  File "C:\Users\user\token-audit\.venv-oh-hist\Lib\site-packages\openhands\sdk\conversation\impl\__init__.py", line 1, in <module>
+    from openhands.sdk.conversation.impl.local_conversation import LocalConversation
+  File "C:\Users\user\token-audit\.venv-oh-hist\Lib\site-packages\openhands\sdk\conversation\impl\local_conversation.py", line 11, in <module>
+    from openhands.sdk.agent.acp_agent import ACPAgent
+  File "C:\Users\user\token-audit\.venv-oh-hist\Lib\site-packages\openhands\sdk\agent\acp_agent.py", line 34, in <module>
+    from acp.helpers import image_block, text_block
+ModuleNotFoundError: No module named 'acp.helpers'

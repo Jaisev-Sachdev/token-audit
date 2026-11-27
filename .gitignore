@@ -1,0 +1,18 @@
+# secrets
+.env
+
+# environments, cloned agents, working copies and installed tools
+.venv*/
+repos/
+workdirs/
+tools/
+node_modules/
+__pycache__/
+
+# market research notes, not part of the measurements
+research_notes/
+reports/Agent cost tooling competitor survey.md
+
+# scratch
+tasks/
+logs/CURRENT_RUN

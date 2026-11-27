@@ -1,0 +1,19 @@
+# LiteLLM proxy for the token audit. Agents talk to http://127.0.0.1:4000,
+# the proxy forwards to Anthropic and audit_logger.py records every call.
+model_list:
+  - model_name: claude-haiku-5-5
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: claude-sonnet-5-5
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+litellm_settings:
+  callbacks: ["audit_logger.proxy_handler_instance", "arize_phoenix"]
+  num_retries: 0        # the proxy must not retry, or it would hide the agent's own retries
+  drop_params: false    # forward requests unchanged
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

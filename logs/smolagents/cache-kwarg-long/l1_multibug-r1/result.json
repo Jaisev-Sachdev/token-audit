@@ -1,0 +1,9 @@
+{
+  "run": "smolagents/cache-kwarg-long/l1_multibug-r1",
+  "model": "claude-haiku-5-5",
+  "passed": false,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 127.9,
+  "agent_commit": "474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2"
+}

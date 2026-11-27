@@ -1,0 +1,21 @@
+# Hands-on check of promptfoo's cost features, run through the local audit proxy.
+description: cost assertion check
+prompts:
+  - "Reply with the single word OK. {{pad}}"
+providers:
+  - id: anthropic:messages:claude-haiku-5-5
+    config:
+      max_tokens: 50
+tests:
+  - description: cost must stay under a threshold
+    vars:
+      pad: ""
+    assert:
+      - type: cost
+        threshold: 0.00001
+  - description: same check with a loose threshold
+    vars:
+      pad: ""
+    assert:
+      - type: cost
+        threshold: 0.01

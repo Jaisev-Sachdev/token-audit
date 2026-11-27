@@ -1,0 +1,833 @@
+Caution: you set an authorization for all imports, meaning your agent can 
+decide to import any package it deems necessary. This might raise issues if the
+package is not installed in your environment.
+┌────────────────────────────────── New run ──────────────────────────────────┐
+│                                                                             │
+│ Without changing any code, write a file NOTES.md that explains how          │
+│ `naturaldelta` decides which time unit to use, including the roles of       │
+│ `minimum_unit` and `months`. Cite the relevant file and line numbers.       │
+│                                                                             │
+│ The repository is your current working directory; stay inside it. Run the   │
+│ tests from there with:                                                      │
+│ "C:\Users\user\token-audit\.venv-task\Scripts\python.exe" -m pytest -q     │
+│                                                                             │
+└─ LiteLLMModel - anthropic/claude-haiku-5-5 ─────────────────────────────────┘
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  import os                                                                    
+                                                                               
+  for root, dirs, files in os.walk("."):                                       
+      dirs[:] = [d for d in dirs if d not in (".git", ".venv-task",            
+  "__pycache__", ".pytest_cache")]                                             
+      for f in files:                                                          
+          print(os.path.join(root, f))                                         
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+.\.gitignore
+.\.pre-commit-config.yaml
+.\.readthedocs.yml
+.\.yamlfmt.yaml
+.\LICENCE
+.\mkdocs.yml
+.\pyproject.toml
+.\README.md
+.\RELEASING.md
+.\requirements-mypy.txt
+.\tox.ini
+.\.github\CONTRIBUTING.md
+.\.github\FUNDING.yml
+.\.github\ISSUE_TEMPLATE.md
+.\.github\labels.yml
+.\.github\PULL_REQUEST_TEMPLATE.md
+.\.github\release-drafter.yml
+.\.github\renovate.json
+.\.github\SECURITY.md
+.\.github\workflows\actions.lock
+.\.github\workflows\benchmark.yml
+.\.github\workflows\docs.yml
+.\.github\workflows\labels.yml
+.\.github\workflows\lint.yml
+.\.github\workflows\profile-issue-authors.yml
+.\.github\workflows\profile-pr-authors.yml
+.\.github\workflows\release-drafter.yml
+.\.github\workflows\release.yml
+.\.github\workflows\require-pr-label.yml
+.\.github\workflows\test.yml
+.\docs\filesize.md
+.\docs\i18n.md
+.\docs\index.md
+.\docs\lists.md
+.\docs\number.md
+.\docs\requirements.txt
+.\docs\time.md
+.\docs\css\code_select.css
+.\scripts\update-translations.sh
+.\src\humanize\filesize.py
+.\src\humanize\i18n.py
+.\src\humanize\lists.py
+.\src\humanize\number.py
+.\src\humanize\py.typed
+.\src\humanize\time.py
+.\src\humanize\_version.py
+.\src\humanize\__init__.py
+.\src\humanize\locale\ar\LC_MESSAGES\humanize.po
+.\src\humanize\locale\bn_BD\LC_MESSAGES\humanize.po
+.\src\humanize\locale\ca_ES\LC_MESSAGES\humanize.po
+.\src\humanize\locale\da_DK\LC_MESSAGES\humanize.po
+.\src\humanize\locale\de_DE\LC_MESSAGES\humanize.po
+.\src\humanize\locale\el_GR\LC_MESSAGES\humanize.po
+.\src\humanize\locale\eo\LC_MESSAGES\humanize.po
+.\src\humanize\locale\es_ES\LC_MESSAGES\humanize.po
+.\src\humanize\locale\eu\LC_MESSAGES\humanize.po
+.\src\humanize\locale\fa_IR\LC_MESSAGES\humanize.po
+.\src\humanize\locale\fi_FI\LC_MESSAGES\humanize.po
+.\src\humanize\locale\fr_FR\LC_MESSAGES\humanize.po
+.\src\humanize\locale\he_IL\LC_MESSAGES\humanize.po
+.\src\humanize\locale\hu_HU\LC_MESSAGES\humanize.po
+.\src\humanize\locale\id_ID\LC_MESSAGES\humanize.po
+.\src\humanize\locale\it_IT\LC_MESSAGES\humanize.po
+.\src\humanize\locale\ja_JP\LC_MESSAGES\humanize.po
+.\src\humanize\locale\ko_KR\LC_MESSAGES\humanize.po
+.\src\humanize\locale\lv\LC_MESSAGES\humanize.po
+.\src\humanize\locale\nb\LC_MESSAGES\humanize.po
+.\src\humanize\locale\nl_NL\LC_MESSAGES\humanize.po
+.\src\humanize\locale\pl_PL\LC_MESSAGES\humanize.po
+.\src\humanize\locale\pt_BR\LC_MESSAGES\humanize.po
+.\src\humanize\locale\pt_PT\LC_MESSAGES\humanize.po
+.\src\humanize\locale\ru_RU\LC_MESSAGES\humanize.po
+.\src\humanize\locale\si_LK\LC_MESSAGES\humanize.po
+.\src\humanize\locale\sk_SK\LC_MESSAGES\humanize.po
+.\src\humanize\locale\sl_SI\LC_MESSAGES\humanize.po
+.\src\humanize\locale\sv_SE\LC_MESSAGES\humanize.po
+.\src\humanize\locale\tlh\LC_MESSAGES\humanize.po
+.\src\humanize\locale\tr_TR\LC_MESSAGES\humanize.po
+.\src\humanize\locale\uk_UA\LC_MESSAGES\humanize.po
+.\src\humanize\locale\uz\LC_MESSAGES\humanize.po
+.\src\humanize\locale\vi_VN\LC_MESSAGES\humanize.po
+.\src\humanize\locale\zh_CN\LC_MESSAGES\humanize.po
+.\src\humanize\locale\zh_HK\LC_MESSAGES\humanize.po
+.\tests\test_filesize.py
+.\tests\test_i18n.py
+.\tests\test_lists.py
+.\tests\test_number.py
+.\tests\test_time.py
+.\tests\__init__.py
+
+Out: []
+[Step 1: Duration 2.74 seconds| Input tokens: 3,058 | Output tokens: 262]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  with open("src/humanize/time.py", encoding="utf-8") as fh:                   
+      lines = fh.read().splitlines()                                           
+  for i, line in enumerate(lines, start=1):                                    
+      if 1 <= i <= 400:                                                        
+          print(f"{i:4d}: {line}")                                             
+  print("total lines:", len(lines))                                            
+ ───────────────────────────────────────────────────────────────────────────── 
+Code execution failed at line 'with open("src/humanize/time.py", 
+encoding="utf-8") as fh:
+    lines = fh.read().splitlines()' due to: InterpreterError: Forbidden 
+function evaluation: 'open' is not among the explicitly allowed tools or 
+defined/imported in the preceding code
+[Step 2: Duration 1.79 seconds| Input tokens: 8,286 | Output tokens: 504]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 3 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  import pathlib                                                               
+                                                                               
+  text = pathlib.Path("src/humanize/time.py").read_text(encoding="utf-8")      
+  lines = text.splitlines()                                                    
+  for i, line in enumerate(lines, start=1):                                    
+      if 1 <= i <= 400:                                                        
+          print(f"{i:4d}: {line}")                                             
+  print("total lines:", len(lines))                                            
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+   1: """Time humanizing functions.
+   2: 
+   3: These are largely borrowed from Django's `contrib.humanize`.
+   4: """
+   5: 
+   6: from __future__ import annotations
+   7: 
+   8: __lazy_modules__ = {"humanize.i18n", "humanize.number"}
+   9: 
+  10: from enum import Enum
+  11: from functools import total_ordering
+  12: 
+  13: from .i18n import _gettext as _
+  14: from .i18n import _ngettext
+  15: from .number import intcomma
+  16: 
+  17: TYPE_CHECKING = False
+  18: if TYPE_CHECKING:
+  19:     import datetime as dt
+  20:     from collections.abc import Iterable
+  21:     from typing import Any
+  22: 
+  23: __all__ = [
+  24:     "naturaldate",
+  25:     "naturalday",
+  26:     "naturaldelta",
+  27:     "naturaltime",
+  28:     "precisedelta",
+  29: ]
+  30: 
+  31: 
+  32: @total_ordering
+  33: class Unit(Enum):
+  34:     MICROSECONDS = 0
+  35:     MILLISECONDS = 1
+  36:     SECONDS = 2
+  37:     MINUTES = 3
+  38:     HOURS = 4
+  39:     DAYS = 5
+  40:     MONTHS = 6
+  41:     YEARS = 7
+  42: 
+  43:     def __lt__(self, other: Any) -> Any:
+  44:         if self.__class__ is other.__class__:
+  45:             return self.value < other.value
+  46:         return NotImplemented
+  47: 
+  48: 
+  49: def _now() -> dt.datetime:
+  50:     import datetime as dt
+  51: 
+  52:     return dt.datetime.now()  # naive local time is intentional
+  53: 
+  54: 
+  55: def _abs_timedelta(delta: dt.timedelta) -> dt.timedelta:
+  56:     """Return an "absolute" value for a timedelta, always representing a 
+time distance.
+  57: 
+  58:     Args:
+  59:         delta (datetime.timedelta): Input timedelta.
+  60: 
+  61:     Returns:
+  62:         datetime.timedelta: Absolute timedelta.
+  63:     """
+  64:     return abs(delta)
+  65: 
+  66: 
+  67: def _date_and_delta(
+  68:     value: Any, *, now: dt.datetime | None = None, precise: bool = False
+  69: ) -> tuple[Any, Any]:
+  70:     """Turn a value into a date and a timedelta which represents how long
+ago it was.
+  71: 
+  72:     If that's not possible, return `(None, value)`.
+  73:     """
+  74:     import datetime as dt
+  75: 
+  76:     if not now:
+  77:         now = _now()
+  78:     if isinstance(value, dt.datetime):
+  79:         date = value
+  80:         delta = now - value
+  81:     elif isinstance(value, dt.timedelta):
+  82:         date = now - value
+  83:         delta = value
+  84:     else:
+  85:         try:
+  86:             value = value if precise else round(value)
+  87:             delta = dt.timedelta(seconds=value)
+  88:             date = now - delta
+  89:         except (ValueError, TypeError):
+  90:             return None, value
+  91:     return date, _abs_timedelta(delta)
+  92: 
+  93: 
+  94: def naturaldelta(
+  95:     value: dt.timedelta | float,
+  96:     months: bool = True,
+  97:     minimum_unit: str = "seconds",
+  98: ) -> str:
+  99:     """Return a natural representation of a timedelta or number of 
+seconds.
+ 100: 
+ 101:     This is similar to `naturaltime`, but does not add tense to the 
+result.
+ 102: 
+ 103:     The timedelta will be rounded to the nearest unit that makes sense.
+ 104: 
+ 105:     Args:
+ 106:         value (datetime.timedelta, int or float): A timedelta or a number
+of seconds.
+ 107:         months (bool): If `True`, then a number of months (based on 30.5 
+days) will be
+ 108:             used for fuzziness between years.
+ 109:         minimum_unit (str): The lowest unit that can be used.
+ 110: 
+ 111:     Returns:
+ 112:         str (str or `value`): A natural representation of the amount of 
+time
+ 113:             elapsed unless `value` is not datetime.timedelta or cannot be
+ 114:             converted to int (cannot be float due to 'inf' or 'nan').
+ 115:             In that case, a `value` is returned unchanged.
+ 116: 
+ 117:     Raises:
+ 118:         OverflowError: If `value` is too large to convert to 
+datetime.timedelta.
+ 119: 
+ 120:     Examples:
+ 121:         Compare two timestamps in a custom local timezone::
+ 122: 
+ 123:         ```pycon
+ 124:         >>> import datetime as dt
+ 125:         >>> from dateutil.tz import gettz
+ 126: 
+ 127:         >>> berlin = gettz("Europe/Berlin")
+ 128:         >>> now = dt.datetime.now(tz=berlin)
+ 129:         >>> later = now + dt.timedelta(minutes=30)
+ 130: 
+ 131:         >>> naturaldelta(later - now)
+ 132:         '30 minutes'
+ 133: 
+ 134:         ```
+ 135: 
+ 136:     """
+ 137:     import datetime as dt
+ 138: 
+ 139:     tmp = Unit[minimum_unit.upper()]
+ 140:     if tmp not in (Unit.SECONDS, Unit.MILLISECONDS, Unit.MICROSECONDS):
+ 141:         msg = f"Minimum unit '{minimum_unit}' not supported"
+ 142:         raise ValueError(msg)
+ 143:     min_unit = tmp
+ 144: 
+ 145:     if isinstance(value, dt.timedelta):
+ 146:         delta = value
+ 147:     else:
+ 148:         try:
+ 149:             int(value)  # Explicitly don't support string such as "NaN" 
+or "inf"
+ 150:             value = float(value)
+ 151:             delta = dt.timedelta(seconds=value)
+ 152:         except (ValueError, TypeError):
+ 153:             return str(value)
+ 154:         except OverflowError:
+ 155:             # `int(value)` raises OverflowError for non-finite floats 
+(inf/-inf),
+ 156:             # which, like NaN, are returned unchanged. A too-large 
+*finite* value
+ 157:             # (whose OverflowError comes from `timedelta`) is still 
+raised, per
+ 158:             # the documented `OverflowError` contract.
+ 159:             import math
+ 160: 
+ 161:             if not math.isfinite(value):
+ 162:                 return str(value)
+ 163:             raise
+ 164: 
+ 165:     use_months = months
+ 166: 
+ 167:     delta = abs(delta)
+ 168:     years = delta.days // 365
+ 169:     days = delta.days % 365
+ 170:     num_months = round(days / 30.5)
+ 171: 
+ 172:     if years == 0 and days < 1:
+ 173:         if delta.seconds == 0:
+ 174:             if min_unit == Unit.MICROSECONDS and delta.microseconds < 
+1000:
+ 175:                 return (
+ 176:                     _ngettext("%d microsecond", "%d microseconds", 
+delta.microseconds)
+ 177:                     % delta.microseconds
+ 178:                 )
+ 179: 
+ 180:             if min_unit == Unit.MILLISECONDS or (
+ 181:                 min_unit == Unit.MICROSECONDS and 1000 <= 
+delta.microseconds < 1_000_000
+ 182:             ):
+ 183:                 milliseconds = delta.microseconds / 1000
+ 184:                 return (
+ 185:                     _ngettext("%d millisecond", "%d milliseconds", 
+int(milliseconds))
+ 186:                     % milliseconds
+ 187:                 )
+ 188:             return _("a moment")
+ 189: 
+ 190:         if delta.seconds == 1:
+ 191:             return _("a second")
+ 192: 
+ 193:         if delta.seconds < 60:
+ 194:             return _ngettext("%d second", "%d seconds", delta.seconds) % 
+delta.seconds
+ 195: 
+ 196:         if 60 <= delta.seconds < 3600:
+ 197:             minutes = round(delta.seconds / 60)
+ 198:             if minutes == 1:
+ 199:                 return _("a minute")
+ 200: 
+ 201:             if minutes == 60:
+ 202:                 return _("an hour")
+ 203: 
+ 204:             return _ngettext("%d minute", "%d minutes", minutes) % 
+minutes
+ 205: 
+ 206:         if 3600 <= delta.seconds:
+ 207:             hours = round(delta.seconds / 3600)
+ 208:             if hours == 1:
+ 209:                 return _("an hour")
+ 210: 
+ 211:             if hours == 24:
+ 212:                 return _("a day")
+ 213: 
+ 214:             return _ngettext("%d hour", "%d hours", hours) % hours
+ 215: 
+ 216:     elif years == 0:
+ 217:         if days == 1:
+ 218:             return _("a day")
+ 219: 
+ 220:         if not use_months:
+ 221:             return _ngettext("%d day", "%d days", days) % days
+ 222: 
+ 223:         if num_months == 0:
+ 224:             return _ngettext("%d day", "%d days", days) % days
+ 225: 
+ 226:         if num_months == 1:
+ 227:             return _("a month")
+ 228: 
+ 229:         if num_months == 12:
+ 230:             return _("a year")
+ 231: 
+ 232:         return _ngettext("%d month", "%d months", num_months) % 
+num_months
+ 233: 
+ 234:     elif years == 1:
+ 235:         if num_months == 0 and days == 0:
+ 236:             return _("a year")
+ 237: 
+ 238:         if num_months == 0:
+ 239:             return _ngettext("1 year, %d day", "1 year, %d days", days) %
+days
+ 240: 
+ 241:         if use_months:
+ 242:             if num_months == 1:
+ 243:                 return _("1 year, 1 month")
+ 244: 
+ 245:             if num_months == 12:
+ 246:                 years += 1
+ 247:                 return _ngettext("%d year", "%d years", years) % years
+ 248: 
+ 249:             return (
+ 250:                 _ngettext("1 year, %d month", "1 year, %d months", 
+num_months)
+ 251:                 % num_months
+ 252:             )
+ 253: 
+ 254:         return _ngettext("1 year, %d day", "1 year, %d days", days) % 
+days
+ 255: 
+ 256:     years = round(delta.days / 365)
+ 257:     return _ngettext("%d year", "%d years", years).replace("%d", "%s") % 
+intcomma(years)
+ 258: 
+ 259: 
+ 260: def naturaltime(
+ 261:     value: dt.datetime | dt.timedelta | float,
+ 262:     future: bool = False,
+ 263:     months: bool = True,
+ 264:     minimum_unit: str = "seconds",
+ 265:     when: dt.datetime | None = None,
+ 266: ) -> str:
+ 267:     """Return a natural representation of a time in a resolution that 
+makes sense.
+ 268: 
+ 269:     This is more or less compatible with Django's `naturaltime` filter.
+ 270: 
+ 271:     The time will be rounded to the nearest unit that makes sense.
+ 272: 
+ 273:     Args:
+ 274:         value (datetime.datetime, datetime.timedelta, int or float): A 
+`datetime`, a
+ 275:             `timedelta`, or a number of seconds.
+ 276:         future (bool): Ignored for `datetime`s and `timedelta`s, where 
+the tense is
+ 277:             always figured out based on the current time. For integers 
+and floats, the
+ 278:             return value will be past tense by default, unless future is 
+`True`.
+ 279:         months (bool): If `True`, then a number of months (based on 30.5 
+days) will be
+ 280:             used for fuzziness between years.
+ 281:         minimum_unit (str): The lowest unit that can be used.
+ 282:         when (datetime.datetime): Point in time relative to which _value_
+is
+ 283:             interpreted.  Defaults to the current time in the local 
+timezone.
+ 284: 
+ 285:     Returns:
+ 286:         str: A natural representation of the input in a resolution that 
+makes sense.
+ 287:     """
+ 288:     import datetime as dt
+ 289: 
+ 290:     value = _convert_aware_datetime(value)
+ 291:     when = _convert_aware_datetime(when)
+ 292: 
+ 293:     now = when or _now()
+ 294: 
+ 295:     date, delta = _date_and_delta(value, now=now)
+ 296:     if date is None:
+ 297:         return str(value)
+ 298:     # determine tense by value only if datetime/timedelta were passed
+ 299:     if isinstance(value, (dt.datetime, dt.timedelta)):
+ 300:         future = date > now
+ 301: 
+ 302:     ago = _("%s from now") if future else _("%s ago")
+ 303:     delta = naturaldelta(delta, months, minimum_unit)
+ 304: 
+ 305:     if delta == _("a moment"):
+ 306:         return _("now")
+ 307: 
+ 308:     return str(ago % delta)
+ 309: 
+ 310: 
+ 311: def _convert_aware_datetime(
+ 312:     value: dt.datetime | dt.timedelta | float | None,
+ 313: ) -> Any:
+ 314:     """Convert aware datetime to naive datetime and pass through any 
+other type."""
+ 315:     if value is None:
+ 316:         return None
+ 317: 
+ 318:     import datetime as dt
+ 319: 
+ 320:     if isinstance(value, dt.datetime) and value.tzinfo is not None:
+ 321:         value = dt.datetime.fromtimestamp(value.timestamp())
+ 322:     return value
+ 323: 
+ 324: 
+ 325: def naturalday(value: dt.date | dt.datetime, format: str = "%b %d") -> 
+str:
+ 326:     """Return a natural day.
+ 327: 
+ 328:     For date values that are tomorrow, today or yesterday compared to
+ 329:     present day return representing string. Otherwise, return a string
+ 330:     formatted according to `format`.
+ 331: 
+ 332:     """
+ 333:     import datetime as dt
+ 334: 
+ 335:     try:
+ 336:         # When value is a tz-aware datetime, compute "today" in that 
+timezone
+ 337:         # so the comparison uses the correct local date.
+ 338:         if isinstance(value, dt.datetime) and value.tzinfo is not None:
+ 339:             today = dt.datetime.now(value.tzinfo).date()
+ 340:         else:
+ 341:             today = dt.date.today()
+ 342:         value = dt.date(value.year, value.month, value.day)
+ 343:     except AttributeError:
+ 344:         # Passed value wasn't date-ish
+ 345:         return str(value)
+ 346:     except (OverflowError, ValueError):
+ 347:         # Date arguments out of range
+ 348:         return str(value)
+ 349:     delta = value - today
+ 350: 
+ 351:     if delta.days == 0:
+ 352:         return _("today")
+ 353: 
+ 354:     if delta.days == 1:
+ 355:         return _("tomorrow")
+ 356: 
+ 357:     if delta.days == -1:
+ 358:         return _("yesterday")
+ 359: 
+ 360:     return value.strftime(format)
+ 361: 
+ 362: 
+ 363: def naturaldate(value: dt.date | dt.datetime) -> str:
+ 364:     """Like `naturalday`, but append a year for dates more than ~five 
+months away."""
+ 365:     import datetime as dt
+ 366: 
+ 367:     original_value = value
+ 368:     try:
+ 369:         if isinstance(value, dt.datetime) and value.tzinfo is not None:
+ 370:             today = dt.datetime.now(value.tzinfo).date()
+ 371:         else:
+ 372:             today = dt.date.today()
+ 373:         value = dt.date(value.year, value.month, value.day)
+ 374:     except AttributeError:
+ 375:         # Passed value wasn't date-ish
+ 376:         return str(value)
+ 377:     except (OverflowError, ValueError):
+ 378:         # Date arguments out of range
+ 379:         return str(value)
+ 380:     delta = _abs_timedelta(value - today)
+ 381:     if delta.days >= 5 * 365 / 12:
+ 382:         return naturalday(original_value, "%b %d %Y")
+ 383:     return naturalday(original_value)
+ 384: 
+ 385: 
+ 386: def _quotient_and_remainder(
+ 387:     value: float,
+ 388:     divisor: float,
+ 389:     unit: Unit,
+ 390:     minimum_unit: Unit,
+ 391:     suppress: Iterable[Unit],
+ 392:     format: str,
+ 393: ) -> tuple[float, float]:
+ 394:     """Divide `value` by `divisor`, returning the quotient and remainder.
+ 395: 
+ 396:     If `unit` is `minimum_unit`, the quotient will be the rounding of 
+`value / divisor`
+ 397:     according to the `format` string and the remainder will be zero. The 
+rationale is
+ 398:     that if `unit` is the unit of the quotient, we cannot represent the 
+remainder
+ 399:     because it would require a unit smaller than the `minimum_unit`.
+ 400: 
+total lines: 701
+
+Out: None
+[Step 3: Duration 1.92 seconds| Input tokens: 13,992 | Output tokens: 748]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 4 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  import pathlib                                                               
+                                                                               
+  notes = """# How `naturaldelta` chooses a time unit                          
+                                                                               
+  Source: `src/humanize/time.py`. Line numbers refer to that file.             
+                                                                               
+  ## Inputs                                                                    
+                                                                               
+  - `value` (line 95): a `datetime.timedelta`, or a number of seconds.         
+  - `months` (line 96, default `True`): whether the month-sized band is used.  
+  - `minimum_unit` (line 97, default `"seconds"`): the smallest unit that may  
+  be shown.                                                                    
+                                                                               
+  ## Step 1: validate `minimum_unit` (lines 139-143)                           
+                                                                               
+  - Line 139 looks up `Unit[minimum_unit.upper()]`. An unknown name raises     
+  `KeyError` here, because the lookup is not wrapped in a `try`.               
+  - Lines 140-142 accept only `SECONDS`, `MILLISECONDS`, and `MICROSECONDS`.   
+  Any other valid unit (for example `"minutes"` or `"days"`) raises            
+  `ValueError("Minimum unit '...' not supported")`.                            
+  - Line 143 stores the result as `min_unit`.                                  
+                                                                               
+  ## Step 2: normalise `value` to a timedelta (lines 145-163)                  
+                                                                               
+  - A `timedelta` is used as-is (line 146).                                    
+  - Otherwise the value is checked with `int(value)` (line 149) and converted  
+  with `timedelta(seconds=value)` (line 151).                                  
+  - A `ValueError` or `TypeError` returns `str(value)` unchanged (lines        
+  152-153). Non-finite floats (`inf`, `nan`) take the same path, either        
+  through `OverflowError` (lines 154-162) or the `int()` check.                
+  - A finite value too large for `timedelta` re-raises `OverflowError` (line   
+  163).                                                                        
+                                                                               
+  ## Step 3: compute the split (lines 165-170)                                 
+                                                                               
+  - Line 165: `use_months = months`.                                           
+  - Line 167: `delta = abs(delta)`.                                            
+  - Line 168: `years = delta.days // 365`.                                     
+  - Line 169: `days = delta.days % 365`, the remainder after whole years.      
+  - Line 170: `num_months = round(days / 30.5)`. This is the month             
+  approximation, and it is only used inside the branches below.                
+                                                                               
+  ## Step 4: choose the unit by range                                          
+                                                                               
+  The first matching branch returns.                                           
+                                                                               
+  1. **Under one day** (`years == 0 and days < 1`, lines 172-214). Units are   
+  chosen from `delta.seconds`:                                                 
+     - If `seconds == 0` (lines 173-188), the sub-second units apply:          
+       - Lines 174-178: microseconds are shown only when `min_unit` is         
+  `MICROSECONDS` and the value is under 1000 µs.                               
+       - Lines 180-187: milliseconds are shown when `min_unit` is              
+  `MILLISECONDS`, or when `min_unit` is `MICROSECONDS` and the value is        
+  between 1000 µs and 1 s.                                                     
+       - Line 188: otherwise the result is `"a moment"`.                       
+     - Line 190-191: exactly 1 second gives `"a second"`.                      
+     - Lines 193-194: under 60 seconds gives seconds.                          
+     - Lines 196-204: 60 to 3599 seconds gives minutes, rounded (line 197).    
+  Line 201 maps 60 minutes to `"an hour"`.                                     
+     - Lines 206-214: 3600 seconds or more gives hours, rounded (line 207).    
+  Line 211 maps 24 hours to `"a day"`.                                         
+     - Sub-second parts are ignored whenever `seconds != 0`. `min_unit` only   
+  matters when the whole seconds count is zero.                                
+                                                                               
+  2. **One day to under one year** (`years == 0`, lines 216-232):              
+     - Line 217: exactly 1 day gives `"a day"`.                                
+     - Line 220: if `use_months` is false, the result is days (line 221).      
+     - Lines 223-224: if `num_months == 0`, the result is days.                
+     - Lines 226-227: `num_months == 1` gives `"a month"`.                     
+     - Lines 229-230: `num_months == 12` gives `"a year"`.                     
+     - Line 232: otherwise the result is `N months`.                           
+                                                                               
+  3. **One year** (`years == 1`, lines 234-254):                               
+     - Lines 235-236: exactly one year gives `"a year"`.                       
+     - Lines 238-239: `num_months == 0` gives `"1 year, N days"`.              
+     - Lines 241-252 apply when `use_months` is true:                          
+       - `num_months == 1` gives `"1 year, 1 month"` (line 243).               
+       - `num_months == 12` increments `years` to 2 and returns `"2 years"`    
+  (lines 245-247).                                                             
+       - Otherwise `"1 year, N months"` (lines 249-252).                       
+     - Line 254: when `use_months` is false, the result is `"1 year, N         
+  days"`.                                                                      
+                                                                               
+  4. **Two or more years** (lines 256-257): `years = round(delta.days / 365)`  
+  (note: this rounds, while line 168 floors). The result is `N years` with     
+  `intcomma` formatting. Neither `months` nor `minimum_unit` has any effect    
+  here.                                                                        
+                                                                               
+  ## Roles of `minimum_unit` and `months`                                      
+                                                                               
+  - `minimum_unit` is only checked in Step 1 (validation) and used in Step 4   
+  branch 1 (lines 174-187). It can only add microsecond or millisecond output  
+  for durations under one second with zero whole seconds. Otherwise it has no  
+  effect.                                                                      
+  - `months` (stored as `use_months`, line 165) only affects branch 2 (lines   
+  220-232) and branch 3 (lines 241-254). When it is `False`, the day count is  
+  shown instead of months. It has no effect below one day or from two years    
+  upward.                                                                      
+  - `naturaltime` (line 303) forwards both values positionally:                
+  `naturaldelta(delta, months, minimum_unit)`.                                 
+                                                                               
+  ## Worked examples                                                           
+                                                                               
+  - `timedelta(minutes=30)` → branch 1, `seconds=1800`, minutes rounded to 30  
+  → `"30 minutes"`.                                                            
+  - `timedelta(days=20)` with `months=True` → `days=20`,                       
+  `num_months=round(20/30.5)=1` → `"a month"`.                                 
+  - `timedelta(days=20)` with `months=False` → line 220 → `"20 days"`.         
+  - `timedelta(microseconds=500)` with `minimum_unit="microseconds"` → line    
+  174 → `"500 microseconds"`.                                                  
+  - `timedelta(microseconds=500)` with the default `minimum_unit="seconds"` →  
+  line 188 → `"a moment"`.                                                     
+  """                                                                          
+                                                                               
+  pathlib.Path("NOTES.md").write_text(notes, encoding="utf-8")                 
+  print("written:", pathlib.Path("NOTES.md").stat().st_size, "bytes")          
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+written: 5017 bytes
+
+Out: None
+[Step 4: Duration 15.98 seconds| Input tokens: 25,876 | Output tokens: 4,560]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 5 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  import subprocess                                                            
+                                                                               
+  result = subprocess.run(                                                     
+      [r"C:\Users\user\token-audit\.venv-task\Scripts\python.exe", "-m",      
+  "pytest", "-q"],                                                             
+      capture_output=True,                                                     
+      text=True,                                                               
+      cwd=".",                                                                 
+  )                                                                            
+  print("returncode:", result.returncode)                                      
+  print(result.stdout[-3000:])                                                 
+  print(result.stderr[-2000:])                                                 
+ ───────────────────────────────────────────────────────────────────────────── 
+Execution logs:
+returncode: 0
+........................................................................ [  8%]
+...................sssssssssssssssssssssssssssssssssssssssssssssssssssss [ 16%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssss......ssssssssss [ 24%]
+sssssssssssssssssssssssssss............................................. [ 32%]
+........................................................................ [ 40%]
+........................................................................ [ 48%]
+........................................................................ [ 56%]
+........................................................................ [ 64%]
+........................................................................ [ 72%]
+........................................................................ [ 80%]
+........................................................................ [ 88%]
+........................................................................ [ 96%]
+.............................                                            [100%]
+747 passed, 146 skipped in 1.74s
+
+
+
+Out: None
+[Step 5: Duration 6.81 seconds| Input tokens: 42,396 | Output tokens: 5,273]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 6 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Error in code parsing:
+Your code snippet is invalid, because the regex pattern <code>(.*?)</code> was 
+not found in it.
+            Here is your code snippet:
+            I wrote `NOTES.md` in the repository root. The source files are 
+unchanged, and the test suite passes: `747 passed, 146 skipped`, exit code 0.
+
+The notes cover:
+
+- **`minimum_unit`** (lines 139-143, 174-187): validated against `SECONDS`, 
+`MILLISECONDS`, and `MICROSECONDS` only. It affects output only for durations 
+under one second whose whole-seconds part is zero. Otherwise it has no effect.
+- **`months`** (lines 165, 220-232, 241-254): stored as `use_months`. When 
+true, day counts in the 1-day to 1-year range can become month counts, and the 
+one-year case can show "1 year, N months". When false, days are shown instead. 
+It has no effect below one day or from two years up.
+- **Unit selection** (lines 167-257): seconds, minutes, and hours come from 
+`delta.seconds` under one day. Days, months, and years are chosen by `years = 
+delta.days // 365`, `days = delta.days % 365`, and `num_months = round(days / 
+30.5)`. Two or more years are rounded with `round(delta.days / 365)`, which 
+differs from the floor used at line 168.
+- **Caller** (line 303): `naturaltime` passes `months` and `minimum_unit` 
+positionally to `naturaldelta`.
+
+The file includes worked examples for the main branches.
+
+Writing the file required `pathlib` because the interpreter blocks `open`. This
+did not change the content or the source.</code>
+            Make sure to include code with the correct pattern, for instance:
+            Thoughts: Your thoughts
+            <code>
+            # Your python code here
+            </code>
+Make sure to provide correct code blobs.
+[Step 6: Duration 5.94 seconds| Input tokens: 59,595 | Output tokens: 6,417]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 7 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ──────────────────────────────────────────────────── 
+  final_answer("""I wrote `NOTES.md` in the repository root. No source files   
+  were changed, and the test suite passes (`747 passed, 146 skipped`, exit     
+  code 0).                                                                     
+                                                                               
+  Line references are to `src/humanize/time.py`.                               
+                                                                               
+  - **`minimum_unit`** (lines 139-143, 174-187): validated against `SECONDS`,  
+  `MILLISECONDS`, and `MICROSECONDS` only. It affects output only for          
+  durations under one second whose whole-seconds part is zero. Otherwise it    
+  has no effect.                                                               
+  - **`months`** (lines 165, 220-232, 241-254): stored as `use_months`. When   
+  true, day counts from 1 day to 1 year can become month counts, and the       
+  one-year case can show "1 year, N months". When false, days are shown        
+  instead. It has no effect below one day or from two years up.                
+  - **Unit selection** (lines 167-257): under one day, seconds, minutes, and   
+  hours come from `delta.seconds`. Days, months, and years are chosen from     
+  `years = delta.days // 365`, `days = delta.days % 365`, and `num_months =    
+  round(days / 30.5)`. Two or more years use `round(delta.days / 365)` (line   
+  256), which differs from the floor at line 168.                              
+  - **Caller** (line 303): `naturaltime` passes `months` and `minimum_unit`    
+  positionally to `naturaldelta`.                                              
+                                                                               
+  The file includes worked examples for the main branches. I wrote it with     
+  `pathlib` because the interpreter blocks `open`.""")                         
+ ───────────────────────────────────────────────────────────────────────────── 
+Final answer: I wrote `NOTES.md` in the repository root. No source files were 
+changed, and the test suite passes (`747 passed, 146 skipped`, exit code 0).
+
+Line references are to `src/humanize/time.py`.
+
+- **`minimum_unit`** (lines 139-143, 174-187): validated against `SECONDS`, 
+`MILLISECONDS`, and `MICROSECONDS` only. It affects output only for durations 
+under one second whose whole-seconds part is zero. Otherwise it has no effect.
+- **`months`** (lines 165, 220-232, 241-254): stored as `use_months`. When 
+true, day counts from 1 day to 1 year can become month counts, and the one-year
+case can show "1 year, N months". When false, days are shown instead. It has no
+effect below one day or from two years up.
+- **Unit selection** (lines 167-257): under one day, seconds, minutes, and 
+hours come from `delta.seconds`. Days, months, and years are chosen from `years
+= delta.days // 365`, `days = delta.days % 365`, and `num_months = round(days /
+30.5)`. Two or more years use `round(delta.days / 365)` (line 256), which 
+differs from the floor at line 168.
+- **Caller** (line 303): `naturaltime` passes `months` and `minimum_unit` 
+positionally to `naturaldelta`.
+
+The file includes worked examples for the main branches. I wrote it with 
+`pathlib` because the interpreter blocks `open`.
+[Step 7: Duration 4.17 seconds| Input tokens: 77,931 | Output tokens: 7,292]

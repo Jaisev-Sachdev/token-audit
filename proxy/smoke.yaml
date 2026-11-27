@@ -1,0 +1,15 @@
+# Same as config.yaml but pointed at scripts/fake_anthropic.py, so tests cost nothing.
+model_list:
+  - model_name: claude-haiku-5-5
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_base: http://127.0.0.1:4010
+      api_key: fake-key-for-local-test
+
+litellm_settings:
+  callbacks: audit_logger.proxy_handler_instance
+  num_retries: 0
+  drop_params: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

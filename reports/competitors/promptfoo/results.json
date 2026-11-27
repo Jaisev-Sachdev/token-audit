@@ -1,0 +1,410 @@
+{
+  "evalId": "eval-ZUP-2026-11-27T07:39:31",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-11-27T07:39:31.238Z",
+    "prompts": [
+      {
+        "id": "eb158de437cc6b573c3bc3973f14f98afbfd29c50be6ddd7316ac5392e27b3df",
+        "raw": "Reply with the single word OK. {{pad}}",
+        "label": "Reply with the single word OK. {{pad}}",
+        "provider": "anthropic:messages:claude-haiku-5-5",
+        "metrics": {
+          "score": 2,
+          "testPassCount": 2,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 2,
+          "assertFailCount": 0,
+          "totalLatencyMs": 8725,
+          "tokenUsage": {
+            "prompt": 36,
+            "completion": 8,
+            "cached": 0,
+            "total": 44,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0.0000076
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.0000038,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "cost",
+                "threshold": 0.00001
+              }
+            }
+          ]
+        },
+        "id": "5d7a7f48-2819-4f53-a3c8-eed3278893c2",
+        "latencyMs": 4353,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Reply with the single word OK. ",
+          "label": "Reply with the single word OK. {{pad}}",
+          "config": {}
+        },
+        "promptId": "eb158de437cc6b573c3bc3973f14f98afbfd29c50be6ddd7316ac5392e27b3df",
+        "promptIdx": 0,
+        "provider": {
+          "id": "anthropic:messages:claude-haiku-5-5",
+          "label": ""
+        },
+        "response": {
+          "output": "OK",
+          "tokenUsage": {
+            "prompt": 18,
+            "completion": 4,
+            "cached": 0,
+            "total": 22,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "finishReason": "stop",
+          "cost": 0.0000038
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "cost must stay under a threshold",
+          "vars": {
+            "pad": ""
+          },
+          "assert": [
+            {
+              "type": "cost",
+              "threshold": 0.00001
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 18,
+          "completion": 4,
+          "cached": 0,
+          "total": 22,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "pad": ""
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0000038,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "cost",
+                "threshold": 0.01
+              }
+            }
+          ]
+        },
+        "id": "a842d4f4-9245-4b45-91f6-a3ed09a454c5",
+        "latencyMs": 4372,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Reply with the single word OK. ",
+          "label": "Reply with the single word OK. {{pad}}",
+          "config": {}
+        },
+        "promptId": "eb158de437cc6b573c3bc3973f14f98afbfd29c50be6ddd7316ac5392e27b3df",
+        "promptIdx": 0,
+        "provider": {
+          "id": "anthropic:messages:claude-haiku-5-5",
+          "label": ""
+        },
+        "response": {
+          "output": "OK",
+          "tokenUsage": {
+            "prompt": 18,
+            "completion": 4,
+            "cached": 0,
+            "total": 22,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "finishReason": "stop",
+          "cost": 0.0000038
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "same check with a loose threshold",
+          "vars": {
+            "pad": ""
+          },
+          "assert": [
+            {
+              "type": "cost",
+              "threshold": 0.01
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 18,
+          "completion": 4,
+          "cached": 0,
+          "total": 22,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "pad": ""
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 2,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 36,
+        "completion": 8,
+        "cached": 0,
+        "total": 44,
+        "numRequests": 2,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 4398,
+      "evaluationDurationMs": 4398
+    }
+  },
+  "config": {
+    "description": "cost assertion check",
+    "prompts": [
+      "Reply with the single word OK. {{pad}}"
+    ],
+    "providers": [
+      {
+        "id": "anthropic:messages:claude-haiku-5-5",
+        "config": {
+          "max_tokens": 50
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "cost must stay under a threshold",
+        "vars": {
+          "pad": ""
+        },
+        "assert": [
+          {
+            "type": "cost",
+            "threshold": 0.00001
+          }
+        ]
+      },
+      {
+        "description": "same check with a loose threshold",
+        "vars": {
+          "pad": ""
+        },
+        "assert": [
+          {
+            "type": "cost",
+            "threshold": 0.01
+          }
+        ]
+      }
+    ],
+    "outputPath": [
+      "results.json"
+    ],
+    "extensions": [],
+    "basePath": "C:\\Users\\user\\token-audit\\reports\\competitors\\promptfoo"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.126.0",
+    "nodeVersion": "v24.11.1",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-11-27T07:39:35.709Z",
+    "evaluationCreatedAt": "2026-11-27T07:39:31.238Z"
+  },
+  "vars": [
+    "pad"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": false,
+    "repeat": 1,
+    "maxConcurrency": 4,
+    "cache": false
+  }
+}

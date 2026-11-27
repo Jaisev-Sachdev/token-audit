@@ -1,0 +1,1 @@
+{"model": "claude-haiku-5-5", "system": [{"type": "text", "text": "sys", "cache_control": {"type": "ephemeral"}}], "messages": [{"role": "user", "content": "hi"}], "tools": [{"name": "t", "description": "d", "input_schema": {"type": "object", "properties": {}}}], "max_tokens": 50}

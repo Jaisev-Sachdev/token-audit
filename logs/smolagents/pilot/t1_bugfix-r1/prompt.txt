@@ -1,0 +1,3 @@
+Some tests in this repository are failing. Find the cause, fix the library code (do not edit the tests), and confirm the whole test suite passes.
+
+Run the tests with: "C:\Users\user\token-audit\.venv-task\Scripts\python.exe" -m pytest -q

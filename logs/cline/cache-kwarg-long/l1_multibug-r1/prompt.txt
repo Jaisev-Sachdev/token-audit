@@ -1,0 +1,3 @@
+Many tests in this repository are failing, and there is more than one cause. Find every cause, fix the library code under src/ (do not edit the tests), and confirm the whole test suite passes.
+
+The repository is your current working directory; stay inside it. Run the tests from there with: "C:\Users\user\token-audit\.venv-task\Scripts\python.exe" -m pytest -q

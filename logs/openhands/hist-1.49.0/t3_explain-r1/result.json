@@ -1,0 +1,10 @@
+{
+  "run": "openhands/hist-1.49.0/t3_explain-r1",
+  "model": "claude-haiku-4-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 279.9,
+  "agent_version": "1.49.0",
+  "agent_commit": "1ab436f8a417e2d3ffd921a8c82134286b83b7ea"
+}

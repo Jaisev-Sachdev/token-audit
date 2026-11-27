@@ -1,0 +1,10 @@
+agent,task,repeat,passed,timed_out,calls,failed_calls,uncached_input,cache_write,cache_read,prompt_tokens,output,cache_hit_rate,cost_usd,seconds,log
+smolagents,t1_bugfix,1,True,False,5,0,20,8532,22914,31466,1070,0.7282,0.034361,30.0,logs/smolagents/cache-kwarg-sonnet/t1_bugfix-r1/calls.jsonl
+smolagents,t1_bugfix,2,True,False,5,0,20,5573,26016,31609,1329,0.8231,0.029864,26.6,logs/smolagents/cache-kwarg-sonnet/t1_bugfix-r2/calls.jsonl
+smolagents,t1_bugfix,3,True,False,5,0,20,7462,31572,39054,1336,0.8084,0.035212,27.6,logs/smolagents/cache-kwarg-sonnet/t1_bugfix-r3/calls.jsonl
+smolagents,t2_feature,1,True,False,7,0,28,11818,47953,59799,4077,0.8019,0.075166,51.9,logs/smolagents/cache-kwarg-sonnet/t2_feature-r1/calls.jsonl
+smolagents,t2_feature,2,True,False,6,0,24,7657,33411,41092,2350,0.8131,0.046032,36.8,logs/smolagents/cache-kwarg-sonnet/t2_feature-r2/calls.jsonl
+smolagents,t2_feature,3,True,False,7,0,28,8442,43227,51697,2873,0.8362,0.054214,46.6,logs/smolagents/cache-kwarg-sonnet/t2_feature-r3/calls.jsonl
+smolagents,t3_explain,1,True,False,7,0,28,17736,66289,84053,5551,0.7887,0.106535,52.8,logs/smolagents/cache-kwarg-sonnet/t3_explain-r1/calls.jsonl
+smolagents,t3_explain,2,True,False,8,0,32,11815,51163,63010,5482,0.812,0.089538,53.9,logs/smolagents/cache-kwarg-sonnet/t3_explain-r2/calls.jsonl
+smolagents,t3_explain,3,True,False,7,0,28,11489,40917,52434,5529,0.7804,0.08816,55.3,logs/smolagents/cache-kwarg-sonnet/t3_explain-r3/calls.jsonl

@@ -1,0 +1,9 @@
+{
+  "run": "cline/baseline-sonnet/t2_feature-r1",
+  "model": "claude-sonnet-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 30.2,
+  "agent_commit": "cbc7d1419a74464c622117a740fdfe87a5e0a7b2"
+}

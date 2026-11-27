@@ -1,0 +1,10 @@
+{
+  "run": "cline/hist-3.0.76/t3_explain-r2",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 39.3,
+  "agent_version": "3.0.76",
+  "agent_commit": "cbc7d1419a74464c622117a740fdfe87a5e0a7b2"
+}

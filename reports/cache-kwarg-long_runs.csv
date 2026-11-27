@@ -1,0 +1,10 @@
+agent,task,repeat,passed,timed_out,calls,failed_calls,uncached_input,cache_write,cache_read,prompt_tokens,output,cache_hit_rate,cost_usd,seconds,log
+cline,l1_multibug,1,True,False,15,1,32,47950,443322,491304,9050,0.9023,0.014955,139.3,logs/cline/cache-kwarg-long/l1_multibug-r1/calls.jsonl
+cline,l2_tests,1,True,False,9,1,20,43685,222014,265719,15590,0.8355,0.015478,128.6,logs/cline/cache-kwarg-long/l2_tests-r1/calls.jsonl
+cline,l3_trace,1,True,False,14,0,30,55662,432757,488449,23164,0.886,0.02287,119.9,logs/cline/cache-kwarg-long/l3_trace-r1/calls.jsonl
+openhands,l1_multibug,1,True,True,26,4,54,67813,1148849,1216716,13205,0.9442,0.026573,1206.8,logs/openhands/cache-kwarg-long/l1_multibug-r1/calls.jsonl
+openhands,l2_tests,1,True,False,14,2,30,67411,498323,565764,31097,0.8808,0.028961,256.5,logs/openhands/cache-kwarg-long/l2_tests-r1/calls.jsonl
+openhands,l3_trace,1,True,False,23,0,48,84981,992236,1077265,30954,0.9211,0.036027,176.6,logs/openhands/cache-kwarg-long/l3_trace-r1/calls.jsonl
+smolagents,l1_multibug,1,False,False,21,0,84,93304,432904,526292,16260,0.8226,0.02413,127.9,logs/smolagents/cache-kwarg-long/l1_multibug-r1/calls.jsonl
+smolagents,l2_tests,1,True,False,14,0,56,37185,243768,281009,23363,0.8675,0.018773,132.3,logs/smolagents/cache-kwarg-long/l2_tests-r1/calls.jsonl
+smolagents,l3_trace,1,True,False,10,0,40,36477,157154,193671,13856,0.8114,0.013063,83.0,logs/smolagents/cache-kwarg-long/l3_trace-r1/calls.jsonl
