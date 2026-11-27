@@ -5,7 +5,7 @@ logging proxy, measured where the API cost went, applied fixes and reran. Every 
 from a logged run in this repository.
 
 **On Claude Sonnet 5.5, fixing prompt caching cut API cost by 63% for smolagents and 41% for Cline
-on the same 9 runs. OpenHands had nothing to fix.** Full write-up: [reports/SUMMARY.md](reports/SUMMARY.md).
+on the same 9 runs. OpenHands had nothing to fix.** Article: [ARTICLE.md](ARTICLE.md). Full write-up: [reports/SUMMARY.md](reports/SUMMARY.md).
 
 ## Findings
 
