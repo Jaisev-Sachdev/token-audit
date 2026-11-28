@@ -1,4 +1,4 @@
-# Two coding agents were paying full price for tokens they could have cached, and the cache diagnostics didn't notice
+# Two coding agents were paying full price for tokens they could have cached, and cache diagnostics are not built to catch it
 
 I ran three open-source coding agents on the same tasks through a logging proxy and looked at
 what each one actually paid per token. Two of them were overpaying by a wide margin, for one
@@ -8,7 +8,7 @@ smolagents and 41% for Cline on Claude Sonnet 5.5. OpenHands had nothing to fix.
 Neither bug is my discovery. Both were already reported upstream. What I can add is measurement,
 and two things I did not expect:
 
-1. Anthropic's cache diagnostics returned nothing for either problem.
+1. Anthropic's cache diagnostics returned nothing for either problem, which turns out to be by design.
 2. Cline's cache hit rate has been under 41% in every release I tested going back to June.
 
 All logs, scripts and numbers are public: https://github.com/Jaisev-Sachdev/token-audit
@@ -75,7 +75,7 @@ applied an open upstream pull request (cline/cline#15340, not my code) unchanged
 
 All 18 runs passed their checks.
 
-## The diagnostics did not flag either one
+## The diagnostics did not flag either one, by design
 
 Anthropic has a cache diagnostics feature: you pass the previous message ID and the API tells you
 why a request missed the cache. I replayed my logged requests through it.
