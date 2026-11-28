@@ -1,0 +1,7 @@
+The six failing `test_naturalsize` cases now pass, and the full suite is green: 747 passed, 146 skipped. No tests were edited.
+
+**Cause:** In `src/humanize/filesize.py`, `naturalsize` rounds the mantissa and then checks whether it needs to step up to the next suffix. That check used `> base`, so a value that rounded to exactly `base` stayed on the smaller suffix. For example, 999999 gave `1000.0 kB` instead of `1.0 MB`. The same happened for `1000.0 MB` and `1000.0 GB`, and for `1024.0 KiB`, `1024.0 MiB` and `1024.0K` in the binary and GNU modes.
+
+**Fix:** I changed the comparison to `>= base`. It's a one-character change in that one line.
+
+The skipped tests were skipped before my change, and I didn't look into why.

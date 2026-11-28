@@ -1,0 +1,13 @@
+I wrote `NOTES.md` in the repository root and changed no code. The tests pass (747 passed, 146 skipped). The line numbers all refer to `src/humanize/time.py`.
+
+- **How the unit is chosen:** one `if/elif` chain (lines 172–257) decides, based on three values computed at lines 167–170. Those are whole years (`days // 365`), leftover days (`days % 365`), and leftover days in 30.5-day months. The order is:
+  - under one day (172–214),
+  - 1 to 364 days (216–232),
+  - between 1 and 2 years (234–254),
+  - 2 or more years (256–257).
+- **`minimum_unit`:** it only matters for deltas under one second (174–188), where it picks between "a moment", milliseconds and microseconds. Only `seconds`, `milliseconds` and `microseconds` are accepted (139–143). Other valid unit names such as `minutes` raise `ValueError`, and names that aren't units at all raise `KeyError`. The docstring says "lowest unit that can be used", which overstates what the code does.
+- **`months`:** it only matters from 1 day up to just under 2 years. With `months=False`, leftover days stay as days (220–221 and 254). With `months=True`, they become months. It has no effect under one day or at 2 years and above.
+
+I also checked the edge values quoted in the notes. 15 days or fewer count as 0 months, and 351 days or more count as 12 months.
+
+The shell is Windows `cmd`, so I wrote the file with a one-line Python command.

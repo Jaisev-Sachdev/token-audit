@@ -1,0 +1,7 @@
+The full suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** the six failures were all in `test_naturalsize`, in `naturalsize()` in `src/humanize/filesize.py`. The function rounds the number with `format` before it picks a suffix. For example, 999999 is 999.999 kB, and `"%.1f"` rounds that to `1000.0`. The check that should step up to the next suffix used `> base`, so a rounded value of exactly 1000 (or 1024 for binary and GNU) was not caught. The result was strings like `1000.0 kB` instead of `1.0 MB`.
+
+**Fix:** I changed `>` to `>=` in that comparison, which is a one-character change. 999999 now gives `1.0 MB`, and 1048575 with `binary=True` gives `1.0 MiB`.
+
+I didn't edit any tests.

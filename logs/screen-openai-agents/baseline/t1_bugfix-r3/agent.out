@@ -1,0 +1,7 @@
+The whole suite now passes: 747 passed, 146 skipped, no failures.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks the unit from the unrounded byte count, then rounds the mantissa with the format string. When rounding lands exactly on the base (for example 999999 → 999.999 kB → `"1000.0"`), it should move up to the next unit and show `1.0 MB`. The carry check used `> base`, so an exact `1000.0` (or `1024.0` in binary mode) never triggered it, and the output was `1000.0 kB`.
+
+**Fix:** I changed that comparison from `> base` to `>= base` in `src/humanize/filesize.py`. That's the only library change. The tests are untouched.
+
+The skipped tests were already skipped before my change, and I didn't investigate why.

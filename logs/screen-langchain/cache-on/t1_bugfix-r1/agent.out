@@ -1,0 +1,7 @@
+The six failing tests now pass, and the full suite is green: 747 passed, 146 skipped, 0 failures.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks a larger unit when the rounded mantissa reaches the base, so 999999 bytes (999.999 kB) becomes "1.0 MB" rather than "1000.0 kB". The check used `> base`, so it missed the exact-equal case: when `"%.1f"` rounded 999.999 up to `"1000.0"`, the value equalled 1000 and the carry never happened. The same problem hit the binary cases (1024²−1 → "1024.0 KiB") and the `"%.0f"` GNU case (`"1024"` → "1024K" instead of "1.0M").
+
+**Fix:** I changed the comparison to `>= base` on that one line, which matches what the existing comment describes. I didn't touch any tests.
+
+The first attempt at the edit, a PowerShell regex replace, silently did nothing, so I re-applied the same change with an exact string replacement and checked the file afterwards.

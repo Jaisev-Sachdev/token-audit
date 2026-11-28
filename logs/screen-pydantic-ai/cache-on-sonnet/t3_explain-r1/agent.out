@@ -1,0 +1,29 @@
+                 pydantic-ai v2.77.0 • Python 3.13.13
+      / \
+     /   \       model: anthropic:claude-sonnet-5-5 • tools: 1 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: https://pydantic.dev/ai-setup.md
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+I wrote `NOTES.md` in the repo root and didn't change any code. The tests pass (747 passed, 146 skipped). I read the line numbers from `src/humanize/time.py`, but I didn't run `naturaldelta` to check the output cases the notes describe.
+
+The notes cover:
+
+- **Setup:** how the input is parsed and the delta is split into years, leftover days and `round(days / 30.5)` months (lines 139-170).
+- **Unit selection:** the if/elif chain on those values (lines 172-257):
+  - under a day: seconds, minutes or hours;
+  - 1-364 days: days or months;
+  - exactly one year: "1 year" plus days or months;
+  - two or more years: years only.
+- **`minimum_unit`:** it only changes the result for deltas under one second.
+  - It accepts only `seconds`, `milliseconds` and `microseconds`; other `Unit` names raise `ValueError`, and anything that isn't a `Unit` name raises `KeyError`.
+  - The default `"seconds"` gives "a moment".
+  - `"milliseconds"` and `"microseconds"` give "N milliseconds" and "N microseconds" (lines 172-188).
+- **`months`:** it matters only for deltas of at least 2 days and under 2 years, and has no effect from 2 years up.
+  - With `months=True`, 1-364 days becomes days or months (about 351 days or more reads as "a year").
+  - With `months=True`, the 1-2 year range becomes "1 year, N months", or "2 years" once the months round up to 12.
+  - With `months=False`, it stays as days (lines 216-254).
+
+The shell in this environment doesn't support heredocs or `;`, so I wrote the file with a single `python -c` call.

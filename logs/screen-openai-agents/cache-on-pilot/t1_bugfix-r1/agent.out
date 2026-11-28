@@ -1,0 +1,7 @@
+The cause was an off-by-one in the rounding carry check in `src/humanize/filesize.py`, and I fixed it. The full suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**The cause:** `naturalsize` picks a suffix from the unrounded byte count, then checks whether the formatted mantissa has reached the base so it can move up one suffix. That check used `> base`. A value whose mantissa rounds to exactly the base, like 999999 → "1000.0" or 1024²−1 → "1024.0", slipped through and rendered as "1000.0 kB" or "1024.0K" instead of "1.0 MB" or "1.0 MiB".
+
+**The fix:** I changed `>` to `>=` on that one line (line 107). I didn't touch the tests.
+
+I rewrote the file with a PowerShell regex replace. I checked afterward that it is still pure ASCII, has no BOM, and keeps consistent line endings. Git couldn't show a diff in this environment, so I didn't confirm the change line by line beyond that.

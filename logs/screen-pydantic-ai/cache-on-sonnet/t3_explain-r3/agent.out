@@ -1,0 +1,22 @@
+                 pydantic-ai v2.77.0 • Python 3.13.13
+      / \
+     /   \       model: anthropic:claude-sonnet-5-5 • tools: 1 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: https://pydantic.dev/ai-setup.md
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+I wrote `NOTES.md` in the repo root and changed no code. The test suite still passes (747 passed, 146 skipped). `git status` shows only the new file.
+
+It covers the logic in `src/humanize/time.py`, lines 94–257, with line citations throughout:
+
+- **Unit selection:** `naturaldelta` checks the smallest span first (lines 172–257).
+  - **Under one day (172–214):** it uses seconds, then minutes, then hours. Seconds are truncated, but minutes and hours are rounded.
+  - **One day up to one year (216–232):** it shows days or months.
+  - **One to two years (234–254):** it shows "1 year, N months" or "1 year, N days".
+  - **Two or more years (256–257):** it shows rounded years.
+- **`minimum_unit`:** it accepts only `seconds`, `milliseconds` or `microseconds` (lines 139–143). It changes the output only for sub-second deltas (lines 173–188). It has no effect on anything of one second or more.
+- **`months`:** it is read into `use_months` at line 165. It only matters from one day up to two years (lines 220–254). Under one day it does nothing, and from two years up the result is plain rounded years.
+
+I wrote the file with `echo` lines because the shell here is `cmd` and heredocs don't work. The Markdown has no tables. One heading line may have a stray trailing space.

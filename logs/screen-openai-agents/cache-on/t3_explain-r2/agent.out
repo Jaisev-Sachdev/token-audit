@@ -1,0 +1,11 @@
+I wrote `NOTES.md` in the repo root. No source code was changed.
+
+The file documents `naturaldelta` in `src/humanize/time.py`, line 94. The key points:
+
+- **`minimum_unit`** (line 97) is validated at lines 139–143. Only `seconds`, `milliseconds` and `microseconds` are accepted. It only affects output for durations under one second, in the branch at lines 172–214. It never changes the largest unit shown.
+- **`months`** (line 96) is stored as `use_months` (line 165). It only matters for day counts from 30 days up, at lines 220, 241 and 254. With `months=False`, 340 days gives `340 days` instead of `11 months`.
+- The unit is chosen by splitting the duration into `years = days // 365`, `days = days % 365` and `num_months = round(days / 30.5)` (lines 168–170), then picking a branch: sub-day (172–214), days or months (216–232), one year (234–254), or two or more years (256–257).
+
+The notes cite specific lines and tests. I also ran spot checks: 500 µs with `minimum_unit="microseconds"` gives `500 microseconds`, 340 days gives `11 months`, 364 days gives `a year`, and 20 days gives `a month`. The `KeyError` for an unknown unit name is inferred from line 139 and I did not run it, which the notes say.
+
+The test suite passed: 747 passed, 146 skipped. Running pytest created a `.pytest_cache` directory in the repo.

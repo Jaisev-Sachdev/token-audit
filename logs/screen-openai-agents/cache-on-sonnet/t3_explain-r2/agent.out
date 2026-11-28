@@ -1,0 +1,17 @@
+I wrote `NOTES.md` in the repository root and didn't change any code. The test suite still passes (747 passed, 146 skipped).
+
+All line references are to `src/humanize/time.py`, where `naturaldelta` spans lines 94–257. The file covers four things:
+
+- **Input handling (137–170):** the function takes the absolute delta, then derives `years = days // 365`, `days = days % 365` and `num_months = round(days / 30.5)`.
+- **Unit choice (172–257):** the unit comes from a cascade on those values. The branches are:
+  - under one day (seconds, minutes, hours)
+  - under a year (days or months)
+  - one year (a year plus days or months)
+  - two years or more (a rounded year count)
+- **`minimum_unit` (139–143, 172–188):**
+  - It only matters for deltas under one second.
+  - Only `seconds`, `milliseconds` and `microseconds` are accepted. Another valid unit name such as `minutes` raises `ValueError`, and a name that isn't a unit at all raises `KeyError`.
+  - At one second or more it has no effect.
+- **`months` (165, 220, 241):** it is checked in only two places. With `months=False`, deltas between one day and two years are shown in days instead of months. For example, 45 days stays "45 days" and 400 days gives "1 year, 35 days".
+
+I also ran a few examples to confirm the behaviour. 20 days gives "a month", because of the 30.5-day rounding.

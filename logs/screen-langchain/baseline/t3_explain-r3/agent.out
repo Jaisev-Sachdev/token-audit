@@ -1,0 +1,23 @@
+I wrote `NOTES.md` in the repository root without changing any code. The test suite still passes (747 passed, 146 skipped).
+
+The notes describe `naturaldelta` in `src/humanize/time.py`, lines 94–257:
+
+- **Parameters:** `minimum_unit` (default `"seconds"`) is validated at lines 139–143 and only accepts seconds, milliseconds or microseconds. `months` (default `True`) is stored as `use_months` at line 165.
+- **Normalisation:** years are `days // 365` and months are `round(days / 30.5)` (lines 167–170).
+- **Unit selection:** the unit comes from fixed thresholds on the size of the value, checked in order:
+  - Under one day (lines 172–214): sub-second values use `minimum_unit`, otherwise seconds, minutes or hours.
+  - One to 364 days (lines 216–232): days, then months.
+  - One year (lines 234–254): years combined with months or days.
+  - Two years or more (lines 256–257): rounded years.
+- **`months`:** when `False`, all month output is replaced by day counts (lines 220–221 and 254).
+- **`minimum_unit`:** it only changes sub-second output (lines 173–188). It never changes whether seconds, minutes, hours or days are shown.
+
+The notes also point out two quirks:
+- An unknown unit name such as `"fortnight"` raises `KeyError` (line 139), not `ValueError`.
+- For two years or more, the count is rounded rather than floored, so 930 days gives `3 years`.
+
+The notes also contrast this with `precisedelta`, which does use `minimum_unit` to pick units.
+
+Two things I noticed but did not touch:
+- The repository root contains a 26 KB file named `90` with a recent timestamp. I didn't inspect it.
+- My shell is a Windows environment with unusual quoting, so I wrote the file through Python. I then verified the line citations against the source.

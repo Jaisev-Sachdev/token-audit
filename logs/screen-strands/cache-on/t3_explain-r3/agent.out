@@ -1,0 +1,42 @@
+I'll start by locating the `naturaldelta` source and reading it.
+Tool #1: run_shell
+
+Tool #2: run_shell
+The shell is mangling the pipeline, so I'll run simpler commands.
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+I have the implementation. Next I need exact line numbers for the citations, and the relevant tests.
+Tool #6: run_shell
+
+Tool #7: run_shell
+Before writing, I want to confirm what the tests actually assert about `months` and `minimum_unit`.
+Tool #8: run_shell
+I have what I need. The code is clear and the tests confirm the behaviour. I'll write `NOTES.md` as a new file only, without touching any existing code.
+Tool #9: run_shell
+The command failed to parse because of an extra closing parenthesis, so nothing was written. I'll resend it with the fix.
+Tool #10: run_shell
+`NOTES.md` is written (47 lines). Next I'll run the test suite with the command you specified.
+Tool #11: run_shell
+I wrote `NOTES.md` in the repository root. I did not change any existing code. The test suite passes: 747 passed, 146 skipped.
+
+The note explains how `naturaldelta` works, with line citations to `src/humanize/time.py`:
+
+- **`minimum_unit`** is validated at lines 139–143. Only `seconds`, `milliseconds` and `microseconds` are accepted, and anything else raises `ValueError`. It only changes the output for durations under one second, where the sub-second branch at lines 172–188 decides between `a moment`, milliseconds and microseconds. Once a duration is at least one second, it has no effect.
+- **`months`** is stored at line 165 and used only for durations of at least one day. The approximation is `round(days / 30.5)` (line 170). With `months=False`, durations under one year are shown in days (lines 220–221, 254). With `months=True`, they are shown as months (lines 223–232) or as `1 year, N months` (lines 242–251). Two years or more ignore `months` entirely (lines 256–257).
+
+The note also includes a summary of the decision order and a list of the tests that pin this behaviour.
+
+A first attempt to write the file failed on a stray parenthesis, so nothing was written. The second attempt succeeded.I wrote `NOTES.md` in the repository root. I did not change any existing code. The test suite passes: 747 passed, 146 skipped.
+
+The note explains how `naturaldelta` works, with line citations to `src/humanize/time.py`:
+
+- **`minimum_unit`** is validated at lines 139–143. Only `seconds`, `milliseconds` and `microseconds` are accepted, and anything else raises `ValueError`. It only changes the output for durations under one second, where the sub-second branch at lines 172–188 decides between `a moment`, milliseconds and microseconds. Once a duration is at least one second, it has no effect.
+- **`months`** is stored at line 165 and used only for durations of at least one day. The approximation is `round(days / 30.5)` (line 170). With `months=False`, durations under one year are shown in days (lines 220–221, 254). With `months=True`, they are shown as months (lines 223–232) or as `1 year, N months` (lines 242–251). Two years or more ignore `months` entirely (lines 256–257).
+
+The note also includes a summary of the decision order and a list of the tests that pin this behaviour.
+
+A first attempt to write the file failed on a stray parenthesis, so nothing was written. The second attempt succeeded.
+

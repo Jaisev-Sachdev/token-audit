@@ -1,0 +1,16 @@
+I wrote `NOTES.md` in the repo root. No source or test files changed; `git status` shows only `?? NOTES.md`.
+
+The notes walk through how `naturaldelta` picks a unit in `src/humanize/time.py`:
+
+- **`minimum_unit`** is validated at lines 139-143 and only accepts seconds, milliseconds, or microseconds. It is read only in the sub-second checks at lines 173-188. For anything a second or longer, it has no effect.
+- **`months`** is stored as `use_months` at line 165. It only matters from one day up to two years. With `months=False`, days are shown instead of months (lines 220 and 254).
+- The branch order runs from under a day (lines 172-214), to under a year (216-232), to exactly one year (235-254), to two or more years (256-257).
+
+The file also notes a few things I found while reading:
+
+- Line 256 recomputes the year count with `round()`, while line 168 uses floor division. So 930 days shows as "3 years" even though the floor is 2. I checked this arithmetic with Python.
+- An unknown `minimum_unit` name such as `"weeks"` fails with a `KeyError` at line 139, before the `ValueError` check at line 140. I did not run this, so the notes flag it as unverified.
+
+The test command `"C:\Users\user\token-audit\.venv-task\Scripts\python.exe" -m pytest -q` reported 747 passed and 146 skipped. I ran it before writing the notes, and no code has changed since.
+
+PowerShell quoting broke several times while I was writing the file, so I wrote it with Python instead. The final content is what I checked afterward.

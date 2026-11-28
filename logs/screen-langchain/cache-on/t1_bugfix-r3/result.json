@@ -1,0 +1,10 @@
+{
+  "run": "screen-langchain/cache-on/t1_bugfix-r3",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 26.0,
+  "agent_version": "source",
+  "agent_commit": ""
+}

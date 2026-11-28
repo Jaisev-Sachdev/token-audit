@@ -1,0 +1,56 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+
+Tool #8: run_shell
+
+Tool #9: run_shell
+Works. Next chunk (using `@` for double quotes).
+Tool #10: run_shell
+
+Tool #11: run_shell
+
+Tool #12: run_shell
+
+Tool #13: run_shell
+I wrote `NOTES.md` at the repo root and didn't change any code. The test suite still passes (747 passed, 146 skipped). `git status` shows only `NOTES.md` as new. I also ran `naturaldelta` on a few sample inputs to check the examples in the notes.
+
+The notes cite `src/humanize/time.py` and cover these points:
+
+- **Input handling (139–163):** `minimum_unit` is validated first and must be `seconds`, `milliseconds` or `microseconds`. Any other valid unit name raises `ValueError`. A name that isn't a unit at all raises `KeyError`.
+- **Decomposition (165–170):** a year is a fixed 365 days and a month is 30.5 days. The month count is `round(days / 30.5)` on the days left after removing whole years.
+- **Unit selection (172–257):** the function checks, in order:
+  - under 1 day, which becomes seconds, minutes or hours;
+  - 1 to 364 days, which becomes days or months;
+  - exactly 1 year, which gives the "1 year, …" forms;
+  - 2 or more years, which gives years.
+- **`minimum_unit`:** it only matters for deltas under 1 second (lines 173–188). The default `seconds` gives "a moment", `milliseconds` gives "N milliseconds", and `microseconds` gives microseconds below 1 ms and milliseconds above it. For anything larger it has no effect.
+- **`months`:** it is used in two places, lines 220–221 and line 241. When True, leftover days become months, so 16 days gives "a month". When False they stay as days, so 16 days stays "16 days". It has no effect under 1 day or at 2 or more years.
+
+The notes also record some quirks I observed. For example, 1.5 s gives "a second" because seconds are truncated rather than rounded, and 351 days or more already reads "a year".I wrote `NOTES.md` at the repo root and didn't change any code. The test suite still passes (747 passed, 146 skipped). `git status` shows only `NOTES.md` as new. I also ran `naturaldelta` on a few sample inputs to check the examples in the notes.
+
+The notes cite `src/humanize/time.py` and cover these points:
+
+- **Input handling (139–163):** `minimum_unit` is validated first and must be `seconds`, `milliseconds` or `microseconds`. Any other valid unit name raises `ValueError`. A name that isn't a unit at all raises `KeyError`.
+- **Decomposition (165–170):** a year is a fixed 365 days and a month is 30.5 days. The month count is `round(days / 30.5)` on the days left after removing whole years.
+- **Unit selection (172–257):** the function checks, in order:
+  - under 1 day, which becomes seconds, minutes or hours;
+  - 1 to 364 days, which becomes days or months;
+  - exactly 1 year, which gives the "1 year, …" forms;
+  - 2 or more years, which gives years.
+- **`minimum_unit`:** it only matters for deltas under 1 second (lines 173–188). The default `seconds` gives "a moment", `milliseconds` gives "N milliseconds", and `microseconds` gives microseconds below 1 ms and milliseconds above it. For anything larger it has no effect.
+- **`months`:** it is used in two places, lines 220–221 and line 241. When True, leftover days become months, so 16 days gives "a month". When False they stay as days, so 16 days stays "16 days". It has no effect under 1 day or at 2 or more years.
+
+The notes also record some quirks I observed. For example, 1.5 s gives "a second" because seconds are truncated rather than rounded, and 351 days or more already reads "a year".
+

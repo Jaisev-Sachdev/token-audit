@@ -1,0 +1,48 @@
+I'll start by finding the `naturaldelta` source and reading it.
+Tool #1: run_shell
+
+Tool #2: run_shell
+The shell didn't parse those commands as expected, so I'll try simpler ones.
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+
+Tool #8: run_shell
+I have the core logic in `naturaldelta`. Next I'll run the test suite as requested and check a few behaviors I want to document.
+Tool #9: run_shell
+
+Tool #10: run_shell
+Tests pass (747 passed, 146 skipped), and the spot checks match what the code says. Now I'll write NOTES.md, which is the only file I'm creating.
+Tool #11: run_shell
+The here-string didn't parse in a single command. I'll write the same content as a PowerShell string array, avoiding apostrophes and double quotes in the text.
+Tool #12: run_shell
+Multi-line PowerShell still breaks through this shell. I'll write the file with one-line Python instead. The text has no double quotes or apostrophes, so it can sit inside a single `python -c` call.
+Tool #13: run_shell
+I wrote `NOTES.md` in the repository root. No existing code was changed. The test suite passes: 747 passed, 146 skipped.
+
+The note explains the selection logic in `naturaldelta` (`src/humanize/time.py`, lines 94–257):
+
+- **`minimum_unit`** is validated at lines 139–142 and accepts only `seconds`, `milliseconds`, or `microseconds`. It sets how fine the output gets below one second. It is not a cap on the largest unit.
+- **`months`** is a bool that is used only at lines 220–221 and 241. With `months=False`, spans of 1 to 364 days are shown as days. It does not affect the sub-day logic or the two-years-and-over logic.
+- **Unit choice** depends on whether the value is under a day (lines 172–214), from one day to under a year (lines 216–232), exactly one year to just over (lines 234–254), or two years or more (lines 256–257). Months are estimated as `round(days / 30.5)` (line 170).
+
+I also ran some calls to confirm the behavior. `timedelta(days=361)` gives `'a year'`, and with `months=False` it gives `'361 days'`. `timedelta(days=400)` gives `'1 year, 1 month'`, and `0.0015` with `minimum_unit='milliseconds'` gives `'1 millisecond'`. The note includes these checks in a table.
+
+Two behaviors in the note may surprise readers. One year plus 361 days reads as `'2 years'`, because the month count rounds up to 12 and the code bumps the year count (lines 245–247). Also, `minimum_unit` only matters below one second with the default `seconds` setting, so anything under a second reads as `'a moment'`.I wrote `NOTES.md` in the repository root. No existing code was changed. The test suite passes: 747 passed, 146 skipped.
+
+The note explains the selection logic in `naturaldelta` (`src/humanize/time.py`, lines 94–257):
+
+- **`minimum_unit`** is validated at lines 139–142 and accepts only `seconds`, `milliseconds`, or `microseconds`. It sets how fine the output gets below one second. It is not a cap on the largest unit.
+- **`months`** is a bool that is used only at lines 220–221 and 241. With `months=False`, spans of 1 to 364 days are shown as days. It does not affect the sub-day logic or the two-years-and-over logic.
+- **Unit choice** depends on whether the value is under a day (lines 172–214), from one day to under a year (lines 216–232), exactly one year to just over (lines 234–254), or two years or more (lines 256–257). Months are estimated as `round(days / 30.5)` (line 170).
+
+I also ran some calls to confirm the behavior. `timedelta(days=361)` gives `'a year'`, and with `months=False` it gives `'361 days'`. `timedelta(days=400)` gives `'1 year, 1 month'`, and `0.0015` with `minimum_unit='milliseconds'` gives `'1 millisecond'`. The note includes these checks in a table.
+
+Two behaviors in the note may surprise readers. One year plus 361 days reads as `'2 years'`, because the month count rounds up to 12 and the code bumps the year count (lines 245–247). Also, `minimum_unit` only matters below one second with the default `seconds` setting, so anything under a second reads as `'a moment'`.
+

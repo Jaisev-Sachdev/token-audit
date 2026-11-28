@@ -1,0 +1,173 @@
+                 pydantic-ai v2.77.0 • Python 3.13.13
+      / \
+     /   \       model: anthropic:claude-haiku-5-5 • tools: 1 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: https://pydantic.dev/ai-setup.md
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+Traceback (most recent call last):
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\anthropic\_errors.py", line 121, in map_api_errors
+    yield
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\anthropic\_streaming.py", line 139, in _get_event_iterator
+    async for event in MapStreamDecodeErrors(self._response, self._model_name):
+        for event_ in self._map_event(event):
+            yield event_
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\_decode_errors.py", line 70, in __anext__
+    return await anext(self._iterator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_utils.py", line 854, in __anext__
+    return await anext(self._source_iter)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\anthropic\_streaming.py", line 193, in __aiter__
+    async for item in self._iterator:
+    ...<2 lines>...
+        yield item
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\anthropic\_streaming.py", line 237, in __stream__
+    raise self._client._make_status_error(
+    ...<3 lines>...
+    )
+anthropic.APIStatusError: {'type': 'error', 'error': {'type': 'api_error', 'message': "Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>. ConnectionResetError(10054, 'Unknown error')"}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user\token-audit\agents\run_screen.py", line 38, in <module>
+    print(Agent(model, tools=[run_shell], model_settings=settings).run_sync(prompt).output)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\agent\abstract.py", line 903, in run_sync
+    return _utils.run_until_complete(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.run(
+        ^^^^^^^^^
+    ...<24 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_utils.py", line 117, in run_until_complete
+    return _graph_run_until_complete(coro)
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_graph\_utils.py", line 121, in run_until_complete
+    return loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\agent\abstract.py", line 739, in run
+    node = await agent_run.next(node)  # pyright: ignore[reportArgumentType]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\run.py", line 733, in next
+    return await self._run_node_with_hooks(node, self._stream_and_advance)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\run.py", line 640, in _run_node_with_hooks
+    result = await lifecycle(node)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\run.py", line 620, in lifecycle
+    result = await step_fn(lifecycle_node)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\run.py", line 783, in _stream_and_advance
+    return await self._advance_graph(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\run.py", line 523, in _advance_graph
+    task = await self._graph_run.next(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_graph\graph_builder.py", line 603, in next
+    return await anext(self)
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_graph\graph_builder.py", line 576, in __anext__
+    raise self._next.error
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_graph\graph_builder.py", line 873, in _run_tracked_task
+    result = await self._run_task(t_)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_graph\graph_builder.py", line 931, in _run_task
+    output = await node.call(step_context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_graph\step.py", line 253, in _call_node
+    return await node.run(GraphRunContext(state=ctx.state, deps=ctx.deps))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_agent_graph.py", line 3261, in run
+    return await self._make_request(ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_agent_graph.py", line 3725, in _make_request
+    model_response = await _outside_attempts(model_handler(request_context))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_agent_graph.py", line 3128, in _outside_attempts
+    return await awaitable
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_agent_graph.py", line 3711, in model_handler
+    return await self._request_attempts(ctx, run_context, req_ctx, state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_agent_graph.py", line 3803, in _request_attempts
+    response = await self._request_attempt(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ctx, run_context, request_context, state, failed, compaction, retry_overflow
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_agent_graph.py", line 3888, in _request_attempt
+    outcome, response = await self._recover_attempt_error(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ctx, run_context, request_context, state, failed, start, e
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_agent_graph.py", line 3954, in _recover_attempt_error
+    recovered = await self._recover_model_request_error(ctx, run_context, request_context, error, failed, start)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_agent_graph.py", line 5230, in _recover_model_request_error
+    raise error
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_agent_graph.py", line 3867, in _request_attempt
+    outcome = await self._send_attempt(ctx, run_context, request_context, state, on_progress, compaction)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_agent_graph.py", line 3920, in _send_attempt
+    outcome = await model_request(
+              ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\_agent_graph.py", line 2799, in model_request
+    new_response = await model.request(
+                   ^^^^^^^^^^^^^^^^^^^^
+        messages, request_context.model_settings, request_context.model_request_parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\__init__.py", line 277, in budgeted
+    return await method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\__init__.py", line 1245, in restoring_request
+    response = await request(self, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\anthropic\__init__.py", line 1240, in request
+    model_response = await self._finish_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        response, messages, model_settings, model_request_parameters, thread_record=thread_record
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\anthropic\__init__.py", line 1283, in _finish_response
+    async for _ in streamed_response:
+        pass
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\__init__.py", line 3278, in iterator_with_cancel_guard
+    async for event in iterator:
+    ...<3 lines>...
+        yield event
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\__init__.py", line 3253, in iterator_with_part_end
+    async for event in iterator:
+    ...<10 lines>...
+        yield event
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\__init__.py", line 3228, in iterator_with_final_event
+    async for event in iterator:
+        yield event
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\anthropic\_streaming.py", line 137, in _get_event_iterator
+    with map_api_errors(self._model_name, self._model_id_namespace):
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\pydantic_ai\models\anthropic\_errors.py", line 123, in map_api_errors
+    raise api_error(
+    ...<8 lines>...
+    ) from e
+pydantic_ai.exceptions.ModelServerError: status_code: 500, model_name: claude-haiku-5-5, body: {'type': 'error', 'error': {'type': 'api_error', 'message': "Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>. ConnectionResetError(10054, 'Unknown error')"}}

@@ -1,0 +1,43 @@
+diff --git a/libs/agno/agno/models/anthropic/claude.py b/libs/agno/agno/models/anthropic/claude.py
+index bc7cfb8..19b1d60 100644
+--- a/libs/agno/agno/models/anthropic/claude.py
++++ b/libs/agno/agno/models/anthropic/claude.py
+@@ -142,6 +142,9 @@ class Claude(Model):
+     cache_system_prompt: Optional[bool] = False
+     extended_cache_time: Optional[bool] = False
+     cache_tools: bool = False
++    # Cache the conversation: Anthropic places a cache breakpoint on the last cacheable
++    # block of every request, so each step of a tool loop reads the previous step's prefix.
++    cache_messages: bool = False
+     # Optional multi-block system prompt with per-block cache control.
+     # Appended after the agent-built system message in the Anthropic ``system``
+     # array. See SystemPromptBlock for cache/ttl semantics. May be a list, or a
+@@ -477,6 +480,7 @@ class Claude(Model):
+                 "cache_system_prompt": self.cache_system_prompt,
+                 "extended_cache_time": self.extended_cache_time,
+                 "cache_tools": self.cache_tools,
++                "cache_messages": self.cache_messages,
+                 "betas": self.betas,
+             }
+         )
+@@ -566,6 +570,8 @@ class Claude(Model):
+             _request_params["top_p"] = self.top_p
+         if self.top_k is not None:
+             _request_params["top_k"] = self.top_k
++        if self.cache_messages:
++            _request_params["cache_control"] = {"type": "ephemeral"}
+ 
+         # Build betas list - include existing betas and add new one if needed
+         betas_list = list(self.betas) if self.betas else []
+diff --git a/libs/agno/tests/unit/models/anthropic/test_request_kwargs_match_sdk.py b/libs/agno/tests/unit/models/anthropic/test_request_kwargs_match_sdk.py
+index 37df018..a6a9a7b 100644
+--- a/libs/agno/tests/unit/models/anthropic/test_request_kwargs_match_sdk.py
++++ b/libs/agno/tests/unit/models/anthropic/test_request_kwargs_match_sdk.py
+@@ -66,6 +66,7 @@ CONFIGURATIONS = {
+     "output_config": {"output_config": {"effort": "high"}},
+     "betas": {"betas": ["context-1m-2025-08-07"]},
+     "request_params": {"request_params": {"metadata": {"user_id": "u1"}}},
++    "cache_messages": {"cache_messages": True},
+     "everything": {
+         "temperature": 0.2,
+         "top_k": 5,

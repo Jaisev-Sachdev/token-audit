@@ -1,0 +1,10 @@
+I wrote `NOTES.md` at the repository root. I didn't change any code, and the test suite still passes (747 passed, 146 skipped). I worked from reading `src/humanize/time.py`, and I couldn't run any `naturaldelta` calls to confirm the behaviour.
+
+The notes cover:
+
+- **Input handling (`time.py` 139-167):** non-numeric, NaN and infinite input is returned as a string. The sign is dropped, so past and future deltas are treated the same.
+- **How the unit is chosen (165-257):** the delta is split into whole years (365 days each), leftover days, and months (30.5 days each). A cascade of branches then picks the unit: under a day gives seconds, minutes or hours, 1 to 364 days gives days or months, one year gives "1 year, N days/months", and two or more years gives whole years.
+- **`minimum_unit` (97, 139-143, 172-188):** it only accepts `seconds`, `milliseconds` or `microseconds`. Other valid unit names raise `ValueError`, and an unknown name raises `KeyError`. It only changes the result for deltas under one second, where it picks between "a moment", milliseconds and microseconds. It has no effect on anything longer.
+- **`months` (96, 165, 220-254):** with `months=False`, 2 to 364 days are always reported as days, and the one-year case becomes "1 year, N days". It has no effect under a day, at exactly one day, or at two or more years.
+
+I also noted that `naturaltime` (line 260) passes both arguments to `naturaldelta` (line 303).

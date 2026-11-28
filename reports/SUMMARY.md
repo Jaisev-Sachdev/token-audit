@@ -112,6 +112,22 @@ agno's own options cache the system prompt and tool definitions only (13.3% hit 
 the conversation history is never marked. I found no existing upstream issue about this.
 The headline figures at the top of this summary cover the original three agents only.
 
+## Four agent frameworks (28 Nov)
+
+The same minimal agent, with one shell tool, built in four frameworks and run on the same three
+tasks. Sonnet 5.5, 9 runs per cell. Full report including Haiku 5.5 and failed runs: `reports/screen.md`.
+
+| Framework | Cache hit rate, defaults | Cache hit rate, caching option on | Cost of 9 runs, defaults → option on |
+|---|---|---|---|
+| Pydantic AI 2.77.0 | 0.0% | 85.2% | $1.9710 → $0.7825 (−60.3%) |
+| LangChain 1.5.2 | 0.0% | 81.7% | $1.9449 → $0.7859 (−59.6%) |
+| OpenAI Agents SDK 0.26.0 (via LiteLLM) | 0.0% | 84.2% | $2.9433 → $0.9907 (−66.3%) |
+| Strands 1.68.0 | 0.0% | 80.9% | $2.0987 → $0.7801 (−62.8%) |
+
+All four had a 0.0% hit rate with defaults on both models. Each has a documented caching option,
+so this is a default rather than a fault. Logged spend: $13.46. Total logged spend for the whole
+project: $26.05 (`logs/spend.json`).
+
 ## Limits of these numbers
 
 - Three small tasks on one small Python repo, 3 repeats each. Ranges are in the per-agent reports.
@@ -127,7 +143,7 @@ The headline figures at the top of this summary cover the original three agents 
 |---|---|
 | Per-run numbers | `reports/*_runs.csv` (each row names its log file) |
 | Raw logs | `logs/<agent>/<label>/<task>-r<n>/calls.jsonl` and `requests/` |
-| Per-agent reports | `reports/smolagents.md`, `reports/cline.md`, `reports/openhands.md`, `reports/agno.md` |
+| Per-agent reports | `reports/smolagents.md`, `reports/cline.md`, `reports/openhands.md`, `reports/agno.md`, `reports/screen.md` |
 | Release history | `reports/history.csv`, `reports/history.png` |
 | Hands-on tests of other tools | `reports/competitors/` |
 | Comments posted upstream | `drafts/` |

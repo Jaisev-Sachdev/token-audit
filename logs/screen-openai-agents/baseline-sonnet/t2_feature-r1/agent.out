@@ -1,0 +1,10 @@
+`natural_list` now takes an optional `conjunction` argument that defaults to `"and"`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`, and the two-item form gives `'a or b'`. The full suite passes with 754 passed and 146 skipped, and the doctests in `lists.py` pass too.
+
+- **Code and docstring:** the change is in `src/humanize/lists.py`. The docstring has a new `conjunction` entry in Args, an `or` example, and a summary line that no longer hard-codes "and".
+- **Tests:** I added `test_natural_list_conjunction` and `test_natural_list_default_conjunction` to `tests/test_lists.py`. They cover three items, two items, one item, an empty list, the conjunction passed by keyword and by position, a multi-word conjunction (`and/or`) and a non-English one (`und`), plus the default.
+
+The 146 skipped tests were already skipped before my change, and I didn't look into why.
+
+My first attempts at the edit and the test append were cut short by Windows `cmd` quoting. The second docstring edit briefly left a stray `X` in the file. I re-read the diff, fixed it, and the final diff shows only the intended changes.
+
+Git warns that LF will become CRLF in the two edited files. That is only a line-ending note from the working copy.

@@ -1,0 +1,7 @@
+The six failing `naturalsize` tests now pass, and the full suite is green: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** In `src/humanize/filesize.py`, `naturalsize` picks a larger unit when the rounded mantissa overflows the base. The check was `> base`, but the rounded value lands exactly on the base. For example, 999999 bytes is 999.999 kB, which `"%.1f"` rounds to `"1000.0"`, and `1000.0 > 1000` is false. The result was `"1024.0K"`-style output (`'1000.0 kB'` in the decimal case) instead of `"1.0 MB"`. The same thing happened for `1024**2 - 1` in GNU mode, which should give `"1.0M"`.
+
+**Fix:** Changed the comparison to `>= base` in that carry check. No test files were modified.
+
+I ran the tests with the exact command you specified, from the repo root.

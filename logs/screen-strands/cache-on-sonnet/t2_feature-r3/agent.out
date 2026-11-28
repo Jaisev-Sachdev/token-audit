@@ -1,0 +1,46 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+
+Tool #8: run_shell
+
+Tool #9: run_shell
+
+Tool #10: run_shell
+Now the tests.
+Tool #11: run_shell
+
+Tool #12: run_shell
+
+Tool #13: run_shell
+
+Tool #14: run_shell
+
+Tool #15: run_shell
+`humanize.natural_list` now takes an optional `conjunction` argument, defaulting to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`.
+
+- **Code:** the conjunction is used for both the two-item case (`a or b`) and the three-or-more case. The change is in `src/humanize/lists.py`.
+- **Docstring:** it describes the new parameter and includes an `or` example. That example runs as a doctest, and I ran it.
+- **Tests:** I added `test_natural_list_conjunction` to `tests/test_lists.py`. It covers `or` with three, two, one and zero items, an explicit `and`, and a multi-word conjunction (`and/or`).
+- **Test run:** the full suite passed: 753 passed, 146 skipped. I then made a docstring-only line wrap and re-ran only `tests/test_lists.py` and the `lists.py` doctests, which passed. I didn't re-run the whole suite after that edit.
+
+Git warned that LF line endings in `lists.py` and `test_lists.py` will be converted to CRLF the next time it touches them. That is the repository's line-ending setting, not something I changed on purpose.`humanize.natural_list` now takes an optional `conjunction` argument, defaulting to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`.
+
+- **Code:** the conjunction is used for both the two-item case (`a or b`) and the three-or-more case. The change is in `src/humanize/lists.py`.
+- **Docstring:** it describes the new parameter and includes an `or` example. That example runs as a doctest, and I ran it.
+- **Tests:** I added `test_natural_list_conjunction` to `tests/test_lists.py`. It covers `or` with three, two, one and zero items, an explicit `and`, and a multi-word conjunction (`and/or`).
+- **Test run:** the full suite passed: 753 passed, 146 skipped. I then made a docstring-only line wrap and re-ran only `tests/test_lists.py` and the `lists.py` doctests, which passed. I didn't re-run the whole suite after that edit.
+
+Git warned that LF line endings in `lists.py` and `test_lists.py` will be converted to CRLF the next time it touches them. That is the repository's line-ending setting, not something I changed on purpose.
+

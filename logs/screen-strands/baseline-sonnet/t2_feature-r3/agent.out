@@ -1,0 +1,48 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+
+Tool #8: run_shell
+
+Tool #9: run_shell
+
+Tool #10: run_shell
+CRLF files. I'll redo the remaining edits with CRLF-aware replacements.
+Tool #11: run_shell
+
+Tool #12: run_shell
+Now the tests (appending with CRLF).
+Tool #13: run_shell
+
+Tool #14: run_shell
+
+Tool #15: run_shell
+
+Tool #16: run_shell
+`humanize.natural_list` now takes an optional `conjunction` argument, defaulting to `"and"`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`.
+
+- **Code:** the change is in `src/humanize/lists.py`. The two-item case gives `'a or b'`, and a single item or an empty list behaves as before.
+- **Docstring:** it now documents the new parameter and has an `or` example.
+- **Tests:** I added `test_natural_list_conjunction` to `tests/test_lists.py`. It covers `or` with three, two, one and zero items, an explicit `and`, a multi-character conjunction (`and/or`), and passing the conjunction positionally.
+- **Results:** the full suite passes (753 passed, 146 skipped). The doctests in `lists.py`, including the new example, also pass.
+
+The conjunction is inserted as given and isn't run through the i18n/gettext machinery. The old hardcoded `"and"` wasn't translated either, so this doesn't change existing behaviour.`humanize.natural_list` now takes an optional `conjunction` argument, defaulting to `"and"`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`.
+
+- **Code:** the change is in `src/humanize/lists.py`. The two-item case gives `'a or b'`, and a single item or an empty list behaves as before.
+- **Docstring:** it now documents the new parameter and has an `or` example.
+- **Tests:** I added `test_natural_list_conjunction` to `tests/test_lists.py`. It covers `or` with three, two, one and zero items, an explicit `and`, a multi-character conjunction (`and/or`), and passing the conjunction positionally.
+- **Results:** the full suite passes (753 passed, 146 skipped). The doctests in `lists.py`, including the new example, also pass.
+
+The conjunction is inserted as given and isn't run through the i18n/gettext machinery. The old hardcoded `"and"` wasn't translated either, so this doesn't change existing behaviour.
+

@@ -1,0 +1,16 @@
+                 pydantic-ai v2.77.0 • Python 3.13.13
+      / \
+     /   \       model: anthropic:claude-haiku-5-5 • tools: 1 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: https://pydantic.dev/ai-setup.md
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+The failures came from one comparison in `src/humanize/filesize.py`, and the suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** `naturalsize` picks the unit from the unrounded byte count, then formats the mantissa with `format` (default `"%.1f"`). When rounding pushes the mantissa to exactly the base, the code was supposed to step up to the next unit. The check was `> base`, so a value that rounds to exactly `1000.0` or `1024.0` never carried. That produced outputs like `"1000.0 kB"` for 999999 and `"1024.0K"` for 1024²−1 with the GNU flag.
+
+**Fix:** I changed the comparison to `>=` on that one line (line 107). The file's CRLF line endings are unchanged, and I didn't touch any tests.
+
+I didn't check what the 146 skipped tests cover or whether they were skipped before this change.

@@ -1,0 +1,5 @@
+The whole suite now passes: 747 passed, 146 skipped, 0 failed. The skips were already there before my change.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks the suffix from the unrounded byte count, then formats the mantissa with `%.1f`. When the rounded mantissa hits exactly the base (e.g. `999999` → `999.999 kB` → `"1000.0 kB"`), the code was supposed to step up to the next suffix. The check used `> base`, so a value that rounded to exactly `1000.0` never triggered the step-up. That produced outputs like `1000.0 kB` instead of `1.0 MB`, and the same for `1000.0 MB`, `1000.0 GB`, and `1024.0 KiB`.
+
+**Fix:** I changed the comparison from `> base` to `>= base` in that one line. Nothing else in the library or the tests was touched.

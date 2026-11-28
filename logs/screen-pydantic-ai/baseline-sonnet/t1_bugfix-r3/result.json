@@ -1,0 +1,10 @@
+{
+  "run": "screen-pydantic-ai/baseline-sonnet/t1_bugfix-r3",
+  "model": "claude-sonnet-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 51.1,
+  "agent_version": "source",
+  "agent_commit": ""
+}

@@ -1,0 +1,56 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+
+Tool #8: run_shell
+
+Tool #9: run_shell
+
+Tool #10: run_shell
+
+Tool #11: run_shell
+
+Tool #12: run_shell
+
+Tool #13: run_shell
+
+Tool #14: run_shell
+
+Tool #15: run_shell
+I wrote `NOTES.md` in the repo root. No source code was changed.
+
+The notes describe `naturaldelta` as a cascade of threshold checks. `minimum_unit` only matters for sub-second values, and `months` only affects results between one day and two years. The file cites line numbers in `src/humanize/time.py` throughout, and the examples in it were checked by running the function.
+
+The key points:
+
+- **`minimum_unit`** (default `"seconds"`) is validated at lines 139–142. Only `seconds`, `milliseconds` and `microseconds` are accepted, so `minimum_unit="years"` raises `ValueError`. It is used only in the sub-second branch (lines 174–187). Once there is at least one whole second, the output is seconds, minutes or hours regardless of this setting.
+- **`months`** (default `True`) is copied to `use_months` at line 165. It affects only the day-range branch (line 220) and the one-year branch (line 241). It has no effect under one day or at two years and above.
+- **Unit selection** happens through the branches at lines 172, 216, 234 and 256. Under one day the output is seconds, minutes or hours, each rounded at lines 197 and 207. From one day to under a year it is days or months, and from one year to under two years it is "1 year, N months" or "1 year, N days". At two years and above it is whole years.
+
+One behaviour worth knowing, which the notes flag: `naturaldelta(timedelta(0), minimum_unit="milliseconds")` returns `'0 milliseconds'`, not `'a moment'`, because the milliseconds check at line 180 runs first.
+
+Test run from the repo with the venv Python: 747 passed, 146 skipped.I wrote `NOTES.md` in the repo root. No source code was changed.
+
+The notes describe `naturaldelta` as a cascade of threshold checks. `minimum_unit` only matters for sub-second values, and `months` only affects results between one day and two years. The file cites line numbers in `src/humanize/time.py` throughout, and the examples in it were checked by running the function.
+
+The key points:
+
+- **`minimum_unit`** (default `"seconds"`) is validated at lines 139–142. Only `seconds`, `milliseconds` and `microseconds` are accepted, so `minimum_unit="years"` raises `ValueError`. It is used only in the sub-second branch (lines 174–187). Once there is at least one whole second, the output is seconds, minutes or hours regardless of this setting.
+- **`months`** (default `True`) is copied to `use_months` at line 165. It affects only the day-range branch (line 220) and the one-year branch (line 241). It has no effect under one day or at two years and above.
+- **Unit selection** happens through the branches at lines 172, 216, 234 and 256. Under one day the output is seconds, minutes or hours, each rounded at lines 197 and 207. From one day to under a year it is days or months, and from one year to under two years it is "1 year, N months" or "1 year, N days". At two years and above it is whole years.
+
+One behaviour worth knowing, which the notes flag: `naturaldelta(timedelta(0), minimum_unit="milliseconds")` returns `'0 milliseconds'`, not `'a moment'`, because the milliseconds check at line 180 runs first.
+
+Test run from the repo with the venv Python: 747 passed, 146 skipped.
+

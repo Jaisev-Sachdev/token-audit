@@ -1,0 +1,60 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+The heredoc failed because the shell is cmd, so NOTES.md was not written. I'll write it with Python instead.
+Tool #7: run_shell
+
+Tool #8: run_shell
+
+Tool #9: run_shell
+
+Tool #10: run_shell
+
+Tool #11: run_shell
+
+Tool #12: run_shell
+I wrote `NOTES.md` at the repo root and changed no code. I also spot-checked four of its claims by running `naturaldelta`: 200 days with `months=False`, 400 days with `months=False`, 355 days, and 1500 µs with `minimum_unit='microseconds'`. The outputs matched the notes. I did not re-run the test suite after writing the file; the earlier run, with no edits yet, gave 747 passed and 146 skipped.
+
+How `naturaldelta` picks a unit, all in `src/humanize/time.py`:
+
+- **Setup (lines 139–170):** it validates `minimum_unit`, turns the input into a `timedelta`, and takes the absolute value. It then splits that into `years = days // 365`, `days = days % 365` and `num_months = round(days / 30.5)`.
+- **Unit choice (lines 172–257):** there is no threshold lookup. The unit comes from a ladder of branches, and the first one that matches wins.
+  - Under a day, it uses seconds, minutes or hours.
+  - From 1 day to a year, it uses days or months.
+  - At exactly one year (365–729 days), it uses `1 year, N months` or `1 year, N days`.
+  - At two years or more, it shows rounded years only.
+- **`minimum_unit` (lines 139–143, 173–188):** only `seconds`, `milliseconds` and `microseconds` are accepted. It affects only sub-second deltas, which are otherwise reported as `a moment`. For anything of one second or more it does nothing.
+- **`months` (lines 220–254):** it only affects spans from 2 days up to under 2 years. With `months=False`, those are shown in days instead of months.
+  - Two things are not affected by `months`: exactly 1 day, which is `a day` at line 217, and spans of two years or more.
+  - Line 238 runs before `months` is checked, so a delta just over a year is always shown as `1 year, N days` when `num_months == 0`.
+
+The notes also cover a few quirks: 350 or more days rounds up to `a year` (line 229), and 23.5 hours or more shows as `a day` (line 211).
+
+My first attempt to write the file failed because the shell here doesn't support heredocs, so I wrote it with Python instead.I wrote `NOTES.md` at the repo root and changed no code. I also spot-checked four of its claims by running `naturaldelta`: 200 days with `months=False`, 400 days with `months=False`, 355 days, and 1500 µs with `minimum_unit='microseconds'`. The outputs matched the notes. I did not re-run the test suite after writing the file; the earlier run, with no edits yet, gave 747 passed and 146 skipped.
+
+How `naturaldelta` picks a unit, all in `src/humanize/time.py`:
+
+- **Setup (lines 139–170):** it validates `minimum_unit`, turns the input into a `timedelta`, and takes the absolute value. It then splits that into `years = days // 365`, `days = days % 365` and `num_months = round(days / 30.5)`.
+- **Unit choice (lines 172–257):** there is no threshold lookup. The unit comes from a ladder of branches, and the first one that matches wins.
+  - Under a day, it uses seconds, minutes or hours.
+  - From 1 day to a year, it uses days or months.
+  - At exactly one year (365–729 days), it uses `1 year, N months` or `1 year, N days`.
+  - At two years or more, it shows rounded years only.
+- **`minimum_unit` (lines 139–143, 173–188):** only `seconds`, `milliseconds` and `microseconds` are accepted. It affects only sub-second deltas, which are otherwise reported as `a moment`. For anything of one second or more it does nothing.
+- **`months` (lines 220–254):** it only affects spans from 2 days up to under 2 years. With `months=False`, those are shown in days instead of months.
+  - Two things are not affected by `months`: exactly 1 day, which is `a day` at line 217, and spans of two years or more.
+  - Line 238 runs before `months` is checked, so a delta just over a year is always shown as `1 year, N days` when `num_months == 0`.
+
+The notes also cover a few quirks: 350 or more days rounds up to `a year` (line 229), and 23.5 hours or more shows as `a day` (line 211).
+
+My first attempt to write the file failed because the shell here doesn't support heredocs, so I wrote it with Python instead.
+

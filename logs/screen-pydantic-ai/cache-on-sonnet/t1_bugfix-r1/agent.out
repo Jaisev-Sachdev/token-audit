@@ -1,0 +1,16 @@
+                 pydantic-ai v2.77.0 • Python 3.13.13
+      / \
+     /   \       model: anthropic:claude-sonnet-5-5 • tools: 1 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: https://pydantic.dev/ai-setup.md
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+The failures are fixed, and the full suite now passes (747 passed, 146 skipped).
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` is meant to move up to the next suffix when rounding pushes the number up to the base. For example, 999999 bytes is 999.999 kB, which `"%.1f"` rounds to 1000.0. The check for this used `> base`, so a rounded value of exactly 1000.0 (or 1024.0 for binary) was never caught. That gave `1000.0 kB` instead of `1.0 MB`.
+
+**Fix:** I changed the check from `> base` to `>= base`.
+
+The 146 skipped tests were skipped in the original run too. I didn't look into why.

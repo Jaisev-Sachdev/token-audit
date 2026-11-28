@@ -1,0 +1,15 @@
+I wrote `NOTES.md` at the repo root. No source code was changed. The test suite passes: 747 passed, 146 skipped.
+
+The notes walk through how `naturaldelta` (`src/humanize/time.py`, starting line 94) picks its output:
+
+- **`minimum_unit`** is validated at lines 139–143 and accepts only `seconds`, `milliseconds` or `microseconds`. It is only consulted for durations under one second with no whole seconds (lines 174, 180–181). Whole-second durations ignore it.
+- **`months`** (line 165) controls month output in the one-to-364-day branch (line 220) and the one-year branch (line 241). When it is `False`, day counts are shown instead. Two-or-more-year durations ignore it.
+- The **branch** is picked from whole years and remaining days (lines 168–169). The branches are under one day, one to 364 days, one year, and two or more years.
+
+I checked a few behaviours by calling the function directly:
+
+- `naturaldelta(timedelta(days=30))` returns `a month`. With `months=False` it returns `30 days`.
+- `naturaldelta(timedelta(days=400))` returns `1 year, 1 month`. With `months=False` it returns `1 year, 35 days`.
+- `naturaldelta(1, minimum_unit='fortnights')` raises `KeyError` from the enum lookup at line 139, not `ValueError`. The docstring does not mention this.
+
+The notes also say that `0 milliseconds` for sub-millisecond values under `minimum_unit='milliseconds'` is intentional. The tests expect it, but it may surprise callers.

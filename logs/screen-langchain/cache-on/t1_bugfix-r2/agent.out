@@ -1,0 +1,5 @@
+The six failing `naturalsize` tests now pass. The full suite gives 747 passed and 146 skipped, with no failures.
+
+**Cause:** In `src/humanize/filesize.py`, `naturalsize` has a rounding carry step. When the rounded mantissa reaches the base, it should move up to the next suffix. For example, 999999 bytes is 999.999 kB, which formats as `"1000.0"`. The check was `> base`, so `1000.0` was never treated as a carry. The output was `1000.0 kB` instead of `1.0 MB`. The same happened for binary and GNU modes (`1024.0K` instead of `1.0M`).
+
+**Fix:** I changed the comparison from `> base` to `>= base` on that one line. No test files were touched.

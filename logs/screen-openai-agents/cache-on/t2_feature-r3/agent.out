@@ -1,0 +1,9 @@
+`natural_list` now takes an optional `conjunction` argument that defaults to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 754 passed, 146 skipped, with no failures.
+
+**Changes:**
+- **`src/humanize/lists.py`**: added the parameter and used it in both the two-item and the three-or-more branches. The docstring now describes the parameter and has a doctest example for `'or'`.
+- **`tests/test_lists.py`**: added a parametrized test for `'or'`, `'and'`, and `'nor'` across 0, 1, 2 and 3 items, plus a test that passing the conjunction positionally works. The original test is unchanged.
+
+The doctest in `lists.py` passes, and I checked the default output (`'a, b and c'`) by hand.
+
+My first attempts at editing the files went wrong because of shell quoting. Those attempts left both files corrupted, so I restored them with `git checkout` and rewrote them. The final `git diff` shows only the intended changes.

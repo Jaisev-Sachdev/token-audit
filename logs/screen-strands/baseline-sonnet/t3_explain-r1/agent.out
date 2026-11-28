@@ -1,0 +1,42 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+I wrote `NOTES.md` at the repository root. I didn't change any code, and the test suite passes (747 passed, 146 skipped). I checked the line citations against the source as I wrote them, but I didn't re-read `NOTES.md` after writing it.
+
+It covers `naturaldelta` in `src/humanize/time.py` (lines 94–257):
+
+- **Setup (lines 139–170):**
+  - `minimum_unit` is validated first (139–143). Only `seconds`, `milliseconds` and `microseconds` are accepted. An unknown name raises `KeyError`. A valid but unsupported name like `minutes` raises `ValueError`.
+  - The sign is dropped, then the delta is split into `years = days // 365`, `days = days % 365` and `num_months = round(days / 30.5)`.
+- **Choosing the unit:**
+  - Under one day, `delta.seconds` picks seconds, minutes or hours (172–214).
+  - From one day up to a year, it uses days or months (216–232).
+  - At exactly one year component, it uses `1 year, N days` or `1 year, N months` (234–254).
+  - At two or more years, it uses rounded years (256–257).
+- **`minimum_unit`:** It only matters for values under one second (173–188). The default gives `a moment`. `milliseconds` and `microseconds` give a count in those units instead.
+- **`months`:** It only matters from one day up to under two years. With `True`, months of 30.5 days are used (223–232, 241–252). With `False`, the output stays in days (220–221, 254).I wrote `NOTES.md` at the repository root. I didn't change any code, and the test suite passes (747 passed, 146 skipped). I checked the line citations against the source as I wrote them, but I didn't re-read `NOTES.md` after writing it.
+
+It covers `naturaldelta` in `src/humanize/time.py` (lines 94–257):
+
+- **Setup (lines 139–170):**
+  - `minimum_unit` is validated first (139–143). Only `seconds`, `milliseconds` and `microseconds` are accepted. An unknown name raises `KeyError`. A valid but unsupported name like `minutes` raises `ValueError`.
+  - The sign is dropped, then the delta is split into `years = days // 365`, `days = days % 365` and `num_months = round(days / 30.5)`.
+- **Choosing the unit:**
+  - Under one day, `delta.seconds` picks seconds, minutes or hours (172–214).
+  - From one day up to a year, it uses days or months (216–232).
+  - At exactly one year component, it uses `1 year, N days` or `1 year, N months` (234–254).
+  - At two or more years, it uses rounded years (256–257).
+- **`minimum_unit`:** It only matters for values under one second (173–188). The default gives `a moment`. `milliseconds` and `microseconds` give a count in those units instead.
+- **`months`:** It only matters from one day up to under two years. With `True`, months of 30.5 days are used (223–232, 241–252). With `False`, the output stays in days (220–221, 254).
+

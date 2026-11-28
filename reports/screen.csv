@@ -1,0 +1,17 @@
+framework,model,setup,runs,passed,calls,prompt_tokens,cache_hit_rate,cost_usd,usd_per_mtok_prompt,logs
+langchain,claude-haiku-5-5,defaults,9,9,150,1570535,0.0,0.2011,0.1,logs/screen-langchain/baseline/
+langchain,claude-haiku-5-5,caching option on,9,9,148,1521495,0.8819,0.0837,0.0235,logs/screen-langchain/cache-on/
+langchain,claude-sonnet-5-5,defaults,9,9,90,764971,0.0,1.9449,2.0,logs/screen-langchain/baseline-sonnet/
+langchain,claude-sonnet-5-5,caching option on,9,9,89,723803,0.8168,0.7859,0.5374,logs/screen-langchain/cache-on-sonnet/
+openai-agents,claude-haiku-5-5,defaults,9,9,178,1724204,0.0,0.2398,0.1,logs/screen-openai-agents/baseline/
+openai-agents,claude-haiku-5-5,caching option on,9,8,173,1923883,0.9143,0.1041,0.0198,logs/screen-openai-agents/cache-on/
+openai-agents,claude-sonnet-5-5,defaults,9,9,113,1207127,0.0,2.9433,2.0,logs/screen-openai-agents/baseline-sonnet/
+openai-agents,claude-sonnet-5-5,caching option on,9,9,108,904946,0.8415,0.9907,0.4796,logs/screen-openai-agents/cache-on-sonnet/
+pydantic-ai,claude-haiku-5-5,defaults,9,9,126,1195012,0.0,0.157,0.1,logs/screen-pydantic-ai/baseline/
+pydantic-ai,claude-haiku-5-5,caching option on,9,8,124,1357527,0.8835,0.0707,0.0234,logs/screen-pydantic-ai/cache-on/
+pydantic-ai,claude-sonnet-5-5,defaults,9,9,96,793762,0.0,1.971,2.0,logs/screen-pydantic-ai/baseline-sonnet/
+pydantic-ai,claude-sonnet-5-5,caching option on,9,9,95,826078,0.8521,0.7825,0.454,logs/screen-pydantic-ai/cache-on-sonnet/
+strands,claude-haiku-5-5,defaults,9,9,124,1314582,0.0,0.1799,0.1,logs/screen-strands/baseline/
+strands,claude-haiku-5-5,caching option on,9,9,118,1065587,0.8483,0.0685,0.0274,logs/screen-strands/cache-on/
+strands,claude-sonnet-5-5,defaults,9,9,90,865390,0.0,2.0987,2.0,logs/screen-strands/baseline-sonnet/
+strands,claude-sonnet-5-5,caching option on,9,9,87,728891,0.8091,0.7801,0.557,logs/screen-strands/cache-on-sonnet/

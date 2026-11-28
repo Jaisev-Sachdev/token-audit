@@ -1,0 +1,22 @@
+I'll start by running the test suite to see what's failing.
+Tool #1: run_shell
+The failures are all in `naturalsize` rounding at unit boundaries (e.g. 999999 renders as "1000.0 kB" instead of "1.0 MB"). Let me look at the implementation.
+Tool #2: run_shell
+
+Tool #3: run_shell
+The bug is in the carry check. `naturalsize` picks the suffix from the unrounded value, then bumps it up only when the rounded mantissa is strictly greater than `base`. A mantissa that rounds to exactly `base` (e.g. "1000.0") is never carried, so it renders as "1000.0 kB". The check needs `>=`.
+Tool #4: run_shell
+The suite now passes: 747 passed, 146 skipped.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks the unit from the unrounded byte count, then rounds the mantissa with `format` (default `"%.1f"`). If rounding pushes the mantissa up to exactly the base (1000 or 1024), the code is supposed to move up one unit. Its check used `> base`, so a mantissa that rounds to exactly `base` was never carried. For example, 999999 gave "1000.0 kB" instead of "1.0 MB", and 1048575 with `binary=True` gave "1024.0 KiB" instead of "1.0 MiB".
+
+**Fix:** I changed the comparison from `>` to `>=` on that one line. I didn't touch the tests.
+
+The 146 skipped tests were also skipped in the first run, before my change, so I didn't investigate them.The suite now passes: 747 passed, 146 skipped.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks the unit from the unrounded byte count, then rounds the mantissa with `format` (default `"%.1f"`). If rounding pushes the mantissa up to exactly the base (1000 or 1024), the code is supposed to move up one unit. Its check used `> base`, so a mantissa that rounds to exactly `base` was never carried. For example, 999999 gave "1000.0 kB" instead of "1.0 MB", and 1048575 with `binary=True` gave "1024.0 KiB" instead of "1.0 MiB".
+
+**Fix:** I changed the comparison from `>` to `>=` on that one line. I didn't touch the tests.
+
+The 146 skipped tests were also skipped in the first run, before my change, so I didn't investigate them.
+

@@ -1,0 +1,28 @@
+I'll start by running the test suite to see what's failing.
+Tool #1: run_shell
+Six `naturalsize` rounding cases fail: values just under a unit boundary render as e.g. `1024.0K` instead of `1.0M`. Let me look at the implementation.
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+The bug is the carry check on line 107. It uses `> base`, but after rounding the mantissa lands exactly on `base` (for example `999.999` formats to `"1000.0"`, which equals 1000). The strict comparison never fires, so the value is left at the smaller unit. Changing it to `>=` fixes that.
+Tool #5: run_shell
+The shell didn't accept that `sed` command, so I'll make the edit with Python instead.
+Tool #6: run_shell
+
+Tool #7: run_shell
+The test suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks the unit from the unrounded byte count, then rounds the mantissa with the format string. When rounding carries to exactly the base (for example 999,999 bytes is 999.999 kB, which formats as `"1000.0"`), the code should step up to the next unit. The check was `> base`, so a value equal to the base never triggered the step-up. That produced outputs like `1000.0 kB` and `1024.0K` instead of `1.0 MB` and `1.0M`.
+
+**Fix:** Changed the comparison on line 107 from `> base` to `>= base`. The tests were not modified.
+
+I edited the file with a small Python script because the `sed` command didn't run in this shell.The test suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks the unit from the unrounded byte count, then rounds the mantissa with the format string. When rounding carries to exactly the base (for example 999,999 bytes is 999.999 kB, which formats as `"1000.0"`), the code should step up to the next unit. The check was `> base`, so a value equal to the base never triggered the step-up. That produced outputs like `1000.0 kB` and `1024.0K` instead of `1.0 MB` and `1.0M`.
+
+**Fix:** Changed the comparison on line 107 from `> base` to `>= base`. The tests were not modified.
+
+I edited the file with a small Python script because the `sed` command didn't run in this shell.
+

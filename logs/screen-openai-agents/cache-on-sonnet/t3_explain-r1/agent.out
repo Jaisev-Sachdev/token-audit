@@ -1,0 +1,12 @@
+I wrote `NOTES.md` in the repository root and changed no code. I spot-checked a few of its claims against the actual function, for example 1.5 seconds giving "a second" and 400 days giving "1 year, 1 month" (or "1 year, 35 days" with `months=False`). The test suite passes (747 passed, 146 skipped), and `git status` shows only the new file.
+
+Its main points, all from `naturaldelta` in `src/humanize/time.py` (line 94, logic at 137–257):
+
+- **Unit selection:** the code works out `years`, `days` and `num_months` (lines 168–170, using a 365-day year and a 30.5-day month). It then picks one of three branches:
+  - Under one day (172–214): the result is seconds, minutes or hours, rounded to the nearest unit.
+  - One day up to one year (216–232): the result is days or months.
+  - One year or more (234–257): the result is years, with an optional extra part in months or days.
+- **`minimum_unit`:** it is validated at lines 139–143, and only `seconds`, `milliseconds` and `microseconds` are accepted. It only matters for deltas under one second (lines 173–188). The default gives "a moment", while the other two give milliseconds or microseconds.
+- **`months`:** it is stored at line 165. It switches between "N months" and "N days" for durations under a year (220–232), and between "1 year, N months" and "1 year, N days" for 1–2 years (241–254). It has no effect under one day or from 2 years up.
+
+While writing the file, a stray `t.tmp` from a shell test ended up in the repo. I deleted it.

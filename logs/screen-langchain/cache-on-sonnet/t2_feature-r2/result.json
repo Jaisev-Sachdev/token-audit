@@ -1,0 +1,10 @@
+{
+  "run": "screen-langchain/cache-on-sonnet/t2_feature-r2",
+  "model": "claude-sonnet-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 33.5,
+  "agent_version": "source",
+  "agent_commit": ""
+}

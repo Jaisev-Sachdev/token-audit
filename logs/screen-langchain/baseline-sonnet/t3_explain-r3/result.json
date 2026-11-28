@@ -1,0 +1,10 @@
+{
+  "run": "screen-langchain/baseline-sonnet/t3_explain-r3",
+  "model": "claude-sonnet-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 109.6,
+  "agent_version": "source",
+  "agent_commit": ""
+}

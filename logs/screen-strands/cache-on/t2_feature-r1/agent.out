@@ -1,0 +1,52 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+
+Tool #8: run_shell
+I'll make the edit to `lists.py` now.
+Tool #9: run_shell
+The core logic applied, but the docstring example and Args entry didn't (multi-line replace quoting failed). I'll apply those separately.
+Tool #10: run_shell
+The replacements still didn't match, most likely because the file uses CRLF line endings. I'll check that and apply the edit with CRLF-aware matching.
+Tool #11: run_shell
+
+Tool #12: run_shell
+Source is updated. Now I'll add tests, keeping the file's CRLF line endings.
+Tool #13: run_shell
+The here-string broke under the nested quoting. I'll append the tests as a list of single-quoted lines instead.
+Tool #14: run_shell
+Tests are in. Running the full suite now.
+Tool #15: run_shell
+The suite passes: 757 passed, 146 skipped. I'll confirm the new tests ran and that the edited files kept consistent line endings.
+Tool #16: run_shell
+
+Tool #17: run_shell
+
+Tool #18: run_shell
+`natural_list` now takes an optional `conjunction` argument that defaults to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full test suite passes: 757 passed, 146 skipped.
+
+Changes:
+
+- **`src/humanize/lists.py`**: added `conjunction: str = "and"`, used in the two-item and three-or-more branches. The docstring has a new `or` example and a `conjunction` entry under Args.
+- **`tests/test_lists.py`**: added a parametrized test covering `or`, `and`, `nor`, empty, single, two-item, and non-string inputs, plus a keyword-argument test that checks the default is unchanged.
+
+The edited files keep their existing CRLF line endings.`natural_list` now takes an optional `conjunction` argument that defaults to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full test suite passes: 757 passed, 146 skipped.
+
+Changes:
+
+- **`src/humanize/lists.py`**: added `conjunction: str = "and"`, used in the two-item and three-or-more branches. The docstring has a new `or` example and a `conjunction` entry under Args.
+- **`tests/test_lists.py`**: added a parametrized test covering `or`, `and`, `nor`, empty, single, two-item, and non-string inputs, plus a keyword-argument test that checks the default is unchanged.
+
+The edited files keep their existing CRLF line endings.
+

@@ -1,0 +1,10 @@
+{
+  "run": "screen-openai-agents/cache-on-sonnet/t1_bugfix-r2",
+  "model": "claude-sonnet-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 31.3,
+  "agent_version": "source",
+  "agent_commit": ""
+}

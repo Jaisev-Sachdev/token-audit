@@ -1,0 +1,5 @@
+The full suite now passes: 747 passed, 146 skipped. I didn't look into why the 146 tests are skipped.
+
+**Cause:** the rounding carry-over check in `naturalsize` (`src/humanize/filesize.py`) used `> base` where it needed `>= base`. A value like 999999 bytes is 999.999 kB, which `"%.1f"` rounds to `1000.0`. That equals the base, not more than it, so the check never fired and the output was `1000.0 kB` instead of `1.0 MB`. The six failing tests were all this case (decimal, binary and GNU variants).
+
+**Fix:** I changed the comparison to `>= base`, so the output steps up to the next suffix whenever rounding reaches the base. I didn't touch the tests.

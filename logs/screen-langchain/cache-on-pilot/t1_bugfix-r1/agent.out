@@ -1,0 +1,11 @@
+The six failures came from one comparison in `naturalsize` in `src/humanize/filesize.py`. The full suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** `naturalsize` picks the unit from the raw byte count, then formats the mantissa, which can round up to exactly the base. For example, 999999 bytes is 999.999 kB, and `"%.1f"` renders it as `1000.0`. The carry check was `... > base`, so `1000.0` was not greater than 1000 and the output stayed at `"1000.0 kB"` instead of moving up to `"1.0 MB"`. The same happened for binary values such as 1024²−1 bytes (`"1024.0 KiB"`).
+
+**Fix:** I changed the comparison to `>=` so a mantissa that rounds to the base carries to the next unit:
+
+```python
+if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:
+```
+
+I didn't touch any tests. The `sed` command I first tried failed under the Windows shell, so I made the one-line edit with a Python script instead.

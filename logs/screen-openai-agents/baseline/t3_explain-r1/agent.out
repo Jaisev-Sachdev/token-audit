@@ -1,0 +1,23 @@
+I wrote `NOTES.md` in the repository root and did not change any source code. It took several attempts because the `cmd` shell mangled some of my inline writes, so I checked the final file by reading it back in full.
+
+**What the notes cover**
+
+- **`minimum_unit` (line 97):** validated at lines 139-143. Only seconds, milliseconds and microseconds are accepted. It only changes output for durations under one second (lines 172-188).
+- **`months` (line 96):** sets `use_months` (line 165). It only affects durations from one day to two years. With `months=False`, durations under one year show days, and exactly one year shows "1 year, N days" (lines 220-221, 254).
+- **Branch order:** under one day, then days under a year, then exactly one year, then two or more years (lines 172-257). The notes give the month approximation (30.5 days, line 170) and its edge case, where 351 to 364 days rounds to 12 months.
+
+**Things I found that the notes flag**
+
+- An unknown unit name such as `"foo"` raises `KeyError` at line 139, not the intended `ValueError` from lines 140-142. I confirmed this by running it. No test covers that case.
+- Under the default `minimum_unit="seconds"`, sub-second values return "a moment" (line 188) rather than a sub-second unit.
+
+**Verification**
+
+- The test command `"C:\Users\user\token-audit\.venv-task\Scripts\python.exe" -m pytest -q` gave 747 passed, 146 skipped.
+- Spot checks: `months=False` with 400 days gave "1 year, 35 days", and with 45 days gave "45 days". The default with 45 days gave "a month".
+
+**Caveats**
+
+- The file is complete but has minor formatting roughness. One line starts with a stray "Code:" fragment, and a couple of sections have uneven spacing. The content is accurate.
+- The shell is `cmd.exe`, which doesn't support heredocs. I wrote the file with Python, so it's plain text with straight quotes.
+- `git status` showed only `NOTES.md` as new, and I made no edits to tracked files.

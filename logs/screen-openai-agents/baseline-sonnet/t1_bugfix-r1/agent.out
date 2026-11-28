@@ -1,0 +1,7 @@
+The whole suite now passes (747 passed, 146 skipped).
+
+**Cause:** in `naturalsize()` in `src/humanize/filesize.py`, the check that bumps the value up to the next suffix used `> base`. A value like 999999 is 999.999 kB, which rounds to `1000.0`. That equals the base rather than exceeding it, so the check missed it and the output was `1000.0 kB` instead of `1.0 MB`.
+
+**Fix:** I changed the comparison on line 107 to `>= base`. That is the only change to the library.
+
+**Mistake along the way:** one of my earlier `sed` commands was mangled by the shell and emptied `filesize.py`. I restored the file with `git checkout` before making the fix. `git diff` now shows only the one-line change, and I didn't touch the tests.

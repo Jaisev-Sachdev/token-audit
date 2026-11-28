@@ -1,0 +1,44 @@
+
+Tool #1: run_shell
+Odd shell; run separately.
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+The shell is cmd, which doesn't support heredocs. I'll try PowerShell.
+Tool #6: run_shell
+
+Tool #7: run_shell
+
+Tool #8: run_shell
+
+Tool #9: run_shell
+
+Tool #10: run_shell
+
+Tool #11: run_shell
+
+Tool #12: run_shell
+
+Tool #13: run_shell
+
+Tool #14: run_shell
+
+Tool #15: run_shell
+
+Tool #16: run_shell
+
+Tool #17: run_shell
+`humanize.natural_list` now takes an optional `conjunction` argument that defaults to `"and"`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 752 passed, 146 skipped. I didn't check why those 146 tests are skipped.
+
+- **Code:** the change is in `src/humanize/lists.py`. The conjunction is used for both the two-item and the three-or-more-item cases.
+- **Docstring:** it now documents the new parameter and the "the conjunction" wording in the return description. It also has a new `conjunction="or"` example.
+- **Tests:** I added `test_natural_list_conjunction` to `tests/test_lists.py`. It covers three, two, one and zero items with `"or"`, plus a multi-character `"and/or"`. It passes the conjunction both as a keyword and positionally.`humanize.natural_list` now takes an optional `conjunction` argument that defaults to `"and"`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 752 passed, 146 skipped. I didn't check why those 146 tests are skipped.
+
+- **Code:** the change is in `src/humanize/lists.py`. The conjunction is used for both the two-item and the three-or-more-item cases.
+- **Docstring:** it now documents the new parameter and the "the conjunction" wording in the return description. It also has a new `conjunction="or"` example.
+- **Tests:** I added `test_natural_list_conjunction` to `tests/test_lists.py`. It covers three, two, one and zero items with `"or"`, plus a multi-character `"and/or"`. It passes the conjunction both as a keyword and positionally.
+

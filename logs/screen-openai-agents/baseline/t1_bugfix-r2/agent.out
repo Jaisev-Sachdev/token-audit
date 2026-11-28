@@ -1,0 +1,5 @@
+The six failing tests now pass, and the full suite is green: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** In `src/humanize/filesize.py`, `naturalsize()` picks a suffix from the unrounded byte count, then formats the mantissa with `format` (default `"%.1f"`). When rounding lands exactly on the base (1000 or 1024), the code should step up to the next suffix. The guard checked `> base`, so values like `999999` rendered as `"1000.0 kB"` instead of `"1.0 MB"`, and `1024**2 - 1` in binary mode rendered as `"1024.0 KiB"` instead of `"1.0 MiB"`.
+
+**Fix:** Changed the comparison from `> base` to `>= base`. The existing `exp < len(suffix)` check still stops it from going past the largest suffix. I didn't touch any tests.

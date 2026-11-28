@@ -1,0 +1,34 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+Six `naturalsize` rounding cases fail. Let me look at the implementation.
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+The cause is an off-by-one comparison in the rounding carry. For `999999`, the mantissa is `999.999`, and `format % ...` rounds it to `"1000.0"`, which equals `base` exactly. The check `> base` misses that, so the result stays at `kB` and prints `1000.0 kB` or `1024.0K`. The condition should be `>=`. I'll make that change.
+Tool #6: run_shell
+The `sed` line didn't run under this shell, so I'll make the edit with Python instead.
+Tool #7: run_shell
+
+Tool #8: run_shell
+
+Tool #9: run_shell
+
+Tool #10: run_shell
+The six failing tests now pass, and the full suite is green: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** In `src/humanize/filesize.py`, `naturalsize()` picks a unit from the unrounded byte count, then formats the mantissa with `format`. When rounding pushes the mantissa to exactly the base, the code should step up to the next unit. For example, 999999 bytes is 999.999 kB, which rounds to `1000.0`. The carry check used `> base`, so it never fired for an exact `1000.0`, or `1024.0` in GNU/binary mode. The output was therefore `1000.0 kB` instead of `1.0 MB`, and `1024.0K` instead of `1.0M`.
+
+**Fix:** I changed that one comparison from `> base` to `>= base` on line 107. I didn't touch the tests.
+
+The shell here mangled my first two edit attempts, so I applied the change with a short Python one-liner. The file contents are as intended, and the test run confirms it.The six failing tests now pass, and the full suite is green: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** In `src/humanize/filesize.py`, `naturalsize()` picks a unit from the unrounded byte count, then formats the mantissa with `format`. When rounding pushes the mantissa to exactly the base, the code should step up to the next unit. For example, 999999 bytes is 999.999 kB, which rounds to `1000.0`. The carry check used `> base`, so it never fired for an exact `1000.0`, or `1024.0` in GNU/binary mode. The output was therefore `1000.0 kB` instead of `1.0 MB`, and `1024.0K` instead of `1.0M`.
+
+**Fix:** I changed that one comparison from `> base` to `>= base` on line 107. I didn't touch the tests.
+
+The shell here mangled my first two edit attempts, so I applied the change with a short Python one-liner. The file contents are as intended, and the test run confirms it.
+

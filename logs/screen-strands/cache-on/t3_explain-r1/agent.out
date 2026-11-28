@@ -1,0 +1,52 @@
+I'll find the `naturaldelta` source first.
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+The shell doesn't seem to be bash, so I'll read the file with Python instead.
+Tool #4: run_shell
+The core logic is in view. Next I'll check the `Unit` enum and the `minimum_unit` tests, then run the test suite as you asked.
+Tool #5: run_shell
+That output got garbled by the shell's pipe handling. I'll run the steps separately.
+Tool #6: run_shell
+
+Tool #7: run_shell
+The test suite passes (747 passed, 146 skipped). Before writing the notes, I'll check the `minimum_unit` validation behavior directly, without modifying any code.
+Tool #8: run_shell
+The last loop printed nothing, so I'll rerun that check on its own.
+Tool #9: run_shell
+I have what I need. Writing `NOTES.md` now, without touching any source files.
+Tool #10: run_shell
+The quoting failed because the shell passed the single quotes through literally. I'll retry using double quotes as the outer shell quoting, with `~` standing in for inner double quotes and no apostrophes in the text.
+Tool #11: run_shell
+The command returned no output, so I'll check whether the file was actually written.
+Tool #12: run_shell
+The file was not written. The multi-line command probably got cut off by the shell. I'll test whether a multi-line `python -c` works at all.
+Tool #13: run_shell
+Multi-line commands are not passed through, so I'll write the file in a single line using `\n` escapes.
+Tool #14: run_shell
+The file is written. I'll read it back to confirm the content and quoting came through correctly.
+Tool #15: run_shell
+I wrote `NOTES.md` in the repository root. I didn't change any source or test files. The test suite passes: 747 passed, 146 skipped.
+
+The notes walk through `naturaldelta` in `src/humanize/time.py` (lines 94–257):
+
+- **`minimum_unit` (lines 139–143):** It is validated against `Unit` and only `seconds`, `milliseconds` and `microseconds` are accepted. It only affects output for durations under one second, in the zero-seconds branch (lines 174–188). Durations of one second or more are never affected by it. `minimum_unit="minutes"` raises `ValueError` at line 142, even though `precisedelta` accepts minutes.
+- **`months` (line 165, used at lines 220 and 241):** When true, durations from days up to a year are shown in months, approximated as 30.5 days (line 170). For example, 65 days gives "2 months". When false, the same range is shown in days ("65 days"). It has no effect under one day or at two or more years.
+- **Unit selection:** There is no table of candidate units. The function branches on total years, remaining days, and remaining seconds. Under one day it chooses among microseconds, milliseconds, seconds, minutes and hours. From one day to a year it chooses between days and months. At one year it adds a days or months remainder. From two years on it shows whole years.
+
+I also noticed a quirk and recorded it in the notes: `naturaldelta(0.0005, minimum_unit="milliseconds")` returns "0 milliseconds", because the millisecond value is truncated rather than rounded.
+
+Two of the shell-side steps were awkward. Multi-line commands were not passed through, so I wrote the file with a single-line Python command. I checked the result by reading the file back.I wrote `NOTES.md` in the repository root. I didn't change any source or test files. The test suite passes: 747 passed, 146 skipped.
+
+The notes walk through `naturaldelta` in `src/humanize/time.py` (lines 94–257):
+
+- **`minimum_unit` (lines 139–143):** It is validated against `Unit` and only `seconds`, `milliseconds` and `microseconds` are accepted. It only affects output for durations under one second, in the zero-seconds branch (lines 174–188). Durations of one second or more are never affected by it. `minimum_unit="minutes"` raises `ValueError` at line 142, even though `precisedelta` accepts minutes.
+- **`months` (line 165, used at lines 220 and 241):** When true, durations from days up to a year are shown in months, approximated as 30.5 days (line 170). For example, 65 days gives "2 months". When false, the same range is shown in days ("65 days"). It has no effect under one day or at two or more years.
+- **Unit selection:** There is no table of candidate units. The function branches on total years, remaining days, and remaining seconds. Under one day it chooses among microseconds, milliseconds, seconds, minutes and hours. From one day to a year it chooses between days and months. At one year it adds a days or months remainder. From two years on it shows whole years.
+
+I also noticed a quirk and recorded it in the notes: `naturaldelta(0.0005, minimum_unit="milliseconds")` returns "0 milliseconds", because the millisecond value is truncated rather than rounded.
+
+Two of the shell-side steps were awkward. Multi-line commands were not passed through, so I wrote the file with a single-line Python command. I checked the result by reading the file back.
+

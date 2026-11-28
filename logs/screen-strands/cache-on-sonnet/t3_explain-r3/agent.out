@@ -1,0 +1,40 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+I wrote `NOTES.md` in the repository root. No code was changed, and the test run passed (747 passed, 146 skipped). `git status` shows `NOTES.md` as the only new file. I checked the line numbers against `src/humanize/time.py` when I read it, but I did not run any inputs through `naturaldelta` to confirm the outputs the notes describe.
+
+How the notes say the unit is chosen:
+
+- **Splitting the delta** (`time.py:167-170`): the value is made absolute, then split into whole years (365 days each), leftover days, and a month count (`round(days / 30.5)`).
+- **Branches** (`time.py:172-256`): which unit you get depends on that split.
+  - Under one day: seconds, minutes or hours.
+  - 1–364 days: days, months, or "a year" once the month count reaches 12.
+  - Exactly one year: `1 year, N days` or `1 year, N months`.
+  - Two years or more: rounded years.
+- **`minimum_unit`** (`time.py:139-143`, `173-188`): only `seconds`, `milliseconds` and `microseconds` are accepted. It only changes how deltas under one second are shown, with `seconds` giving "a moment". It cannot force a larger unit.
+- **`months`** (`time.py:165`, `220-232`, `241-253`): it only matters for spans from one day up to two years. With `months=False` those spans stay in days, so 364 days reads as "364 days".
+
+The notes also record a few edge cases: `minutes` raises `ValueError`, an unknown unit name raises `KeyError`, and rounding can promote a result (59.5 minutes becomes "an hour").I wrote `NOTES.md` in the repository root. No code was changed, and the test run passed (747 passed, 146 skipped). `git status` shows `NOTES.md` as the only new file. I checked the line numbers against `src/humanize/time.py` when I read it, but I did not run any inputs through `naturaldelta` to confirm the outputs the notes describe.
+
+How the notes say the unit is chosen:
+
+- **Splitting the delta** (`time.py:167-170`): the value is made absolute, then split into whole years (365 days each), leftover days, and a month count (`round(days / 30.5)`).
+- **Branches** (`time.py:172-256`): which unit you get depends on that split.
+  - Under one day: seconds, minutes or hours.
+  - 1–364 days: days, months, or "a year" once the month count reaches 12.
+  - Exactly one year: `1 year, N days` or `1 year, N months`.
+  - Two years or more: rounded years.
+- **`minimum_unit`** (`time.py:139-143`, `173-188`): only `seconds`, `milliseconds` and `microseconds` are accepted. It only changes how deltas under one second are shown, with `seconds` giving "a moment". It cannot force a larger unit.
+- **`months`** (`time.py:165`, `220-232`, `241-253`): it only matters for spans from one day up to two years. With `months=False` those spans stay in days, so 364 days reads as "364 days".
+
+The notes also record a few edge cases: `minutes` raises `ValueError`, an unknown unit name raises `KeyError`, and rounding can promote a result (59.5 minutes becomes "an hour").
+

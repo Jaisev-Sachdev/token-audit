@@ -1,0 +1,9 @@
+The suite passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** In `src/humanize/filesize.py`, `naturalsize()` picks the suffix from the unrounded byte count, then formats the mantissa with `format` (default `"%.1f"`). When rounding pushes the mantissa to exactly the base, the result should move up one suffix. For example, 999999 bytes is 999.999 kB, which formats as `1000.0`. The carry check was `> base`, so `1000.0 > 1000` was false and the carry never happened. The output was `1024.0K` in one case and `1000.0 kB` in others, instead of `1.0M` / `1.0 MB`.
+
+**Fix:** I changed the comparison from `> base` to `>= base` on that line. The test file was not touched.
+
+I used a small Python script to make the edit, because the `sed` command failed under Windows quoting and the file was left unchanged by that attempt.
+
+The 146 skipped tests were skipped before my change and I did not look into why.

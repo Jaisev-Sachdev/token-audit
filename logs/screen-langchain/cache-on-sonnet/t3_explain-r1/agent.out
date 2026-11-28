@@ -1,0 +1,17 @@
+I wrote `NOTES.md` in the repo root, and the examples I spot-checked match the code. I didn't change any code, and I didn't run the test suite because the only change is a new Markdown file.
+
+All line numbers are from `src/humanize/time.py`, where `naturaldelta` runs from line 94 to 257.
+
+The file covers four things:
+- **Input handling (lines 139–170):** It validates `minimum_unit`, turns the value into a `timedelta`, takes its absolute value, and then derives `years`, `days` and `num_months` (a month is 30.5 days).
+- **Unit selection (lines 172–257):** It picks the unit from `years` and `days` in this order:
+  - **Under 1 day:** seconds, minutes or hours.
+  - **Under 1 year:** days or months.
+  - **Exactly 1 year:** "1 year, N months" or "1 year, N days".
+  - **2 or more years:** whole years.
+- **`minimum_unit`:** It only matters for deltas under one second. The default `seconds` gives "a moment". `milliseconds` and `microseconds` give finer output (lines 173–188). Any unit above seconds raises `ValueError` (lines 140–143).
+- **`months`:** `months=False` shows days instead of months, both under a year (lines 220–221) and in the 1-year band (line 254). It has no effect on deltas under a day or on spans of 2 or more years.
+
+I checked three cases by running them. A zero delta with `minimum_unit="microseconds"` gives "0 microseconds". 364 days with `months=False` gives "364 days". 400 days gives "1 year, 1 month".
+
+The shell here drops everything after the first line of a command. Because of that, I wrote the file with Python one-liners in two chunks.

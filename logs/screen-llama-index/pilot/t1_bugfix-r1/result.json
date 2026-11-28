@@ -1,0 +1,10 @@
+{
+  "run": "screen-llama-index/pilot/t1_bugfix-r1",
+  "model": "claude-haiku-5-5",
+  "passed": false,
+  "exit_code": 1,
+  "timed_out": false,
+  "seconds": 26.8,
+  "agent_version": "source",
+  "agent_commit": ""
+}

@@ -1,0 +1,7 @@
+The suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** the carry-over check in `naturalsize` (`src/humanize/filesize.py`) used `> base` instead of `>= base`. It is meant to step up to the next suffix when rounding pushes the mantissa up to the base. For example, 999999 is 999.999 kB, which `"%.1f"` rounds to `1000.0`. That value is equal to the base, not greater than it, so the check missed it and the output read `1000.0 kB` instead of `1.0 MB`. This affected the decimal, binary and GNU modes. The 6 failing tests were all `test_naturalsize` cases at those boundaries.
+
+**Fix:** I changed the comparison to `>= base`.
+
+The 146 skipped tests are in `tests/test_i18n.py`. They need `xgettext` or compiled `.mo` translation files, so they are unrelated to this fix and I didn't run them.

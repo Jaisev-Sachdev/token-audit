@@ -1,0 +1,7 @@
+`humanize.natural_list` now takes an optional `conjunction` argument, defaulting to `"and"`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 753 passed, 146 skipped. I didn't check why those 146 are skipped.
+
+- **Code (`src/humanize/lists.py`):** the conjunction is used for both the two-item case and the three-or-more case. Single-item and empty lists are unchanged.
+- **Docstring:** it now describes the parameter and has a doctest example using `conjunction="or"`. The doctest passes.
+- **Tests (`tests/test_lists.py`):** I added `test_natural_list_conjunction`. It covers `"or"` with 3, 2, 1 and 0 items, plus the explicit `"and"` default and a custom `"and/or"`. Each case is checked with the conjunction passed by keyword and by position.
+
+I ran the full suite twice after the edits, and it passed both times.

@@ -1,0 +1,18 @@
+I wrote `NOTES.md` in the repository root. I didn't change any code, and `git status` shows `NOTES.md` as the only new file. The test suite passes (747 passed, 146 skipped). I ran that before the final rewrite of the notes file, but the file isn't part of the tests.
+
+All the line numbers refer to `src/humanize/time.py`, where `naturaldelta` starts at line 94. I also ran the function on sample values to confirm the examples in the notes.
+
+- **How the unit is chosen:** the function takes the absolute value of the delta, then works out `years`, leftover `days` and `num_months` (lines 167–170). A branch chain then picks the unit:
+  - Under one day: seconds, minutes or hours (lines 172–214).
+  - 1 to 364 days: days or months (lines 216–232).
+  - Exactly one year: "1 year, …" forms (lines 234–254).
+  - Two or more years: rounded years (lines 256–257).
+- **`minimum_unit`:** it is validated on lines 139–143, and only `seconds`, `milliseconds` and `microseconds` are accepted. It only matters for deltas under one second (lines 173–188).
+  - The default gives "a moment".
+  - `milliseconds` gives a count of milliseconds.
+  - `microseconds` gives a count of microseconds.
+- **`months`:** it is stored as `use_months` on line 165 and checked only on lines 220 and 241. With `months=False`, those branches report days instead.
+  - 45 days gives "a month" with `months=True` and "45 days" with `months=False`.
+  - 400 days gives "1 year, 1 month" with `months=True` and "1 year, 35 days" with `months=False`.
+
+The shell is Windows `cmd`, so my first attempts to write the file failed or left it with only the title line. I wrote the full file with a single Python command instead.

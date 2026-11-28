@@ -1,0 +1,29 @@
+                 pydantic-ai v2.77.0 • Python 3.13.13
+      / \
+     /   \       model: anthropic:claude-sonnet-5-5 • tools: 1 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: https://pydantic.dev/ai-setup.md
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+I wrote `NOTES.md` in the repo root. It explains how `naturaldelta` (`src/humanize/time.py`, lines 94-257) chooses a unit, with line citations throughout. I changed no code and didn't run the tests, since nothing else changed. `git status` shows only the new untracked `NOTES.md`.
+
+What the notes say:
+
+- **How the unit is chosen:**
+  - The delta is split into whole years (365 days each), leftover days, and `num_months`, which is those days divided by 30.5 and rounded (lines 168-170).
+  - It then runs through a fixed set of branches:
+    - under a day: seconds, minutes or hours (172-214)
+    - 1 to 364 days: days, months or "a year" (216-232)
+    - exactly one year: "1 year, N months" or "1 year, N days" (234-254)
+    - two or more years: whole years (256-257)
+- **`months`:**
+  - It is only copied to `use_months` on line 165.
+  - It switches between months and days in the 1-day-to-1-year branch (line 220) and in the one-year branch (line 241).
+  - It does nothing for deltas under a day or for two or more years.
+- **`minimum_unit`:**
+  - It is validated on lines 139-143. Only `seconds`, `milliseconds` and `microseconds` are accepted; any other valid unit name raises `ValueError`.
+  - It only matters for deltas under one second (lines 173-188). In that case the result is "a moment" (the default), milliseconds, or microseconds.
+  - For a delta of one second or more it has no effect.
+- **`naturaltime`:** it forwards both parameters to `naturaldelta` (line 303).

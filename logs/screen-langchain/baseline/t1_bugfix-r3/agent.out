@@ -1,0 +1,7 @@
+The six failing tests are fixed, and the suite now runs clean: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** In `src/humanize/filesize.py`, `naturalsize()` picks a suffix from the unrounded byte count, then formats the mantissa with `format` (default `"%.1f"`). When rounding pushes the mantissa exactly to the base, the code should step up a suffix, but the check was `> base`, so it never fired. For example, `999999` becomes `999.999` kB, which formats as `"1000.0 kB"` instead of `"1.0 MB"`. The same thing happened for GB/TB and for the binary and GNU variants (`1048575` → `"1024.0 KiB"`).
+
+**Fix:** Changed the comparison from `> base` to `>= base` on that line. No tests were touched.
+
+The 146 skips are pre-existing in `tests/test_i18n.py`. They need `xgettext` or a `.mo` compile step (`tox -e compile-translations`), so they aren't failures. Let me know if you want those enabled too.

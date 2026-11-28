@@ -1,0 +1,7 @@
+The full suite now passes: 747 passed, 146 skipped, 0 failed. I didn't look into why the 146 tests are skipped.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks a unit from the unrounded byte count. It then formats the number, which rounds it. For a value like 999999, the number is 999.999 kB and rounds to `1000.0`. The code is meant to step up to the next unit when that happens, but the check used `> base` instead of `>= base`. A rounded value of exactly 1000 (or 1024 in binary mode) therefore never triggered it. The output was `1000.0 kB` instead of `1.0 MB`.
+
+**Fix:** I changed that comparison to `>= base`. It is a one-character change on one line.
+
+The six failing tests were the 999999-style rounding cases in `test_naturalsize`. I didn't edit any tests.

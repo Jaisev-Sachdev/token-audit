@@ -1,0 +1,10 @@
+{
+  "run": "screen-openai-agents/cache-on/t3_explain-r1",
+  "model": "claude-haiku-5-5",
+  "passed": false,
+  "exit_code": 1,
+  "timed_out": false,
+  "seconds": 170.7,
+  "agent_version": "source",
+  "agent_commit": ""
+}

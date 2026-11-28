@@ -1,0 +1,46 @@
+I'll start by finding `natural_list` and checking how the existing tests are laid out.
+Tool #1: run_shell
+
+Tool #2: run_shell
+The shell is behaving oddly with these flags, so I'll try simpler commands.
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+The function is small and the tests are parametrized, so the change is straightforward. I'll check the pytest config for doctests before editing, since the docstring examples may be run.
+Tool #6: run_shell
+Doctests run as part of the suite (`--doctest-modules`), so the new docstring examples will be checked too. Now I'll rewrite the module with the new parameter.
+Tool #7: run_shell
+
+Tool #8: run_shell
+The shell is cmd, so multi-line `python -c` strings break. I'll write the file as one line of Python with `\n` escapes, using placeholder characters for quotes so nothing in the command needs escaping.
+Tool #9: run_shell
+Nested quotes are breaking cmd's parsing. I'll make smaller single-purpose edits that avoid double quotes in the command, building them with `chr(34)`.
+Tool #10: run_shell
+
+Tool #11: run_shell
+The implementation reads correctly. Next I'll add tests: a parametrized test for the custom conjunction, plus a check that the default is unchanged and that the parameter is keyword-capable.
+Tool #12: run_shell
+That command had a typo in the quoting. I'll use a simpler scheme: write the test text with `` ` `` and `~` placeholders, then convert them to real quotes inside Python.
+Tool #13: run_shell
+Now I'll run the full suite using the command you specified.
+Tool #14: run_shell
+The suite passes: 754 passed, 146 skipped. To confirm the new tests and doctests actually ran, I'll run them directly.
+Tool #15: run_shell
+I added the `conjunction` parameter to `humanize.natural_list`, defaulting to `"and"`. `natural_list(['a', 'b', 'c'], conjunction='or')` now returns `'a, b or c'`. The full suite passes: 754 passed, 146 skipped.
+
+Changes:
+
+- **`src/humanize/lists.py`**: the signature is now `natural_list(items, conjunction: str = "and")`. The two-item and multi-item branches use the conjunction instead of the hardcoded `and`. The docstring describes the new parameter and includes doctest examples for `conjunction="or"`. Doctests run as part of the suite, and the new examples pass.
+- **`tests/test_lists.py`**: added a parametrized test for custom conjunctions (three items, two items, one item, empty, integers, and an explicit `"and"`). Added a test that the default is still `and`.
+
+The skipped tests were already skipped before my change; I didn't touch them.I added the `conjunction` parameter to `humanize.natural_list`, defaulting to `"and"`. `natural_list(['a', 'b', 'c'], conjunction='or')` now returns `'a, b or c'`. The full suite passes: 754 passed, 146 skipped.
+
+Changes:
+
+- **`src/humanize/lists.py`**: the signature is now `natural_list(items, conjunction: str = "and")`. The two-item and multi-item branches use the conjunction instead of the hardcoded `and`. The docstring describes the new parameter and includes doctest examples for `conjunction="or"`. Doctests run as part of the suite, and the new examples pass.
+- **`tests/test_lists.py`**: added a parametrized test for custom conjunctions (three items, two items, one item, empty, integers, and an explicit `"and"`). Added a test that the default is still `and`.
+
+The skipped tests were already skipped before my change; I didn't touch them.
+

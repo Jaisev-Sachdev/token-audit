@@ -1,0 +1,16 @@
+I wrote `NOTES.md` at the repository root and changed no code. The test suite still passes (747 passed, 146 skipped), and `NOTES.md` is the only new file in `git status`.
+
+The file explains how `naturaldelta` (`src/humanize/time.py`, lines 94–257) picks a unit, with line citations throughout:
+
+- **Setup:** `delta.days` is split into whole years (`// 365`) and remaining days. Months are `round(days / 30.5)` (lines 168–170).
+- **Under one day:** the unit is seconds, minutes or hours (lines 172–214).
+- **`minimum_unit`:**
+  - It is validated at lines 139–143 and accepts only `seconds`, `milliseconds` or `microseconds`.
+  - It matters only for deltas under one second (lines 173–188). The default gives "a moment", and the other two give milliseconds or microseconds.
+  - For anything of one second or more it has no effect.
+- **`months`:**
+  - It switches between day counts and month counts in two places only: under one year (lines 220–232) and between one and two years (lines 241–254).
+  - It has no effect under one day or from two years up.
+- **Two years or more:** the result is whole years, formatted with `intcomma` (lines 256–257).
+
+My first attempt to write the file failed because the shell is Windows `cmd`, which rejected the heredoc. I wrote the file with Python instead.

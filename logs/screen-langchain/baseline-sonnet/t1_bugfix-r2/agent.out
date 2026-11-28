@@ -1,0 +1,7 @@
+The whole suite now passes: 747 passed, 146 skipped. The skips were already there, and I didn't look into them.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` checks whether rounding pushes the mantissa up to the base, so it can step up to the next suffix. That check used `> base` instead of `>= base`. For 999999 the mantissa rounds to exactly 1000.0, which is not greater than 1000. The function therefore returned `1000.0 kB` instead of `1.0 MB`. The same thing happened for GB, TB and the binary and GNU cases, such as `1024.0 KiB`.
+
+**Fix:** I changed that comparison to `>= base`, a one-character change in `src/humanize/filesize.py`. I didn't edit the tests.
+
+My first edit left a stray double space in the line. I cleaned it up and re-ran the suite to confirm.

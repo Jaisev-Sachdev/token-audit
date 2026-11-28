@@ -1,0 +1,42 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+
+Tool #8: run_shell
+
+Tool #9: run_shell
+
+Tool #10: run_shell
+I wrote `NOTES.md` in the repository root. I didn't change any code, and the test suite still passes (747 passed, 146 skipped). The notes cite `src/humanize/time.py` line numbers throughout.
+
+- **Choosing the unit:** `naturaldelta` takes the absolute delta and splits it into `years = days // 365`, `days = days % 365`, and `num_months = round(days / 30.5)` (lines 167–170). A chain of `if/elif` branches then picks the unit:
+  - **Under one day (line 172):** seconds, minutes or hours, with rounding.
+  - **Under one year (line 216):** days or months.
+  - **One year plus a remainder (line 234):** "1 year, N days" or "1 year, N months".
+  - **Two or more years (lines 256–257):** years only, rounded.
+- **`minimum_unit`:** it accepts only `seconds`, `milliseconds` or `microseconds`. Any other valid unit raises `ValueError`, and an unknown name raises `KeyError` (lines 139–143). It only changes the result for deltas under one second, where it replaces "a moment" with a millisecond or microsecond count (lines 173–188). It never affects minutes or anything larger.
+- **`months`:** it only matters from one day up to just under two years. When `True`, a 30.5-day month turns day counts into months (lines 223–232 and 241–252). When `False`, the same spans stay in days (lines 220–221 and 254). It has no effect under one day or for two or more years.
+
+The shell here was inconsistent (`cmd`, then bash), so I wrote the file with PowerShell. It was saved with a UTF-8 byte-order mark.I wrote `NOTES.md` in the repository root. I didn't change any code, and the test suite still passes (747 passed, 146 skipped). The notes cite `src/humanize/time.py` line numbers throughout.
+
+- **Choosing the unit:** `naturaldelta` takes the absolute delta and splits it into `years = days // 365`, `days = days % 365`, and `num_months = round(days / 30.5)` (lines 167–170). A chain of `if/elif` branches then picks the unit:
+  - **Under one day (line 172):** seconds, minutes or hours, with rounding.
+  - **Under one year (line 216):** days or months.
+  - **One year plus a remainder (line 234):** "1 year, N days" or "1 year, N months".
+  - **Two or more years (lines 256–257):** years only, rounded.
+- **`minimum_unit`:** it accepts only `seconds`, `milliseconds` or `microseconds`. Any other valid unit raises `ValueError`, and an unknown name raises `KeyError` (lines 139–143). It only changes the result for deltas under one second, where it replaces "a moment" with a millisecond or microsecond count (lines 173–188). It never affects minutes or anything larger.
+- **`months`:** it only matters from one day up to just under two years. When `True`, a 30.5-day month turns day counts into months (lines 223–232 and 241–252). When `False`, the same spans stay in days (lines 220–221 and 254). It has no effect under one day or for two or more years.
+
+The shell here was inconsistent (`cmd`, then bash), so I wrote the file with PowerShell. It was saved with a UTF-8 byte-order mark.
+

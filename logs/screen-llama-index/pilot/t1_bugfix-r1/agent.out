@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "C:\Users\user\token-audit\agents\run_screen.py", line 68, in <module>
+    print(asyncio.run(agent.run(prompt, max_iterations=MAX_STEPS)))
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\llama_index\core\agent\workflow\base_agent.py", line 820, in run
+    return super().run(
+           ~~~~~~~~~~~^
+        start_event=start_event,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+        ctx=ctx,
+        ^^^^^^^^
+        run_id=run_id,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\workflow.py", line 441, in run
+    return ctx._workflow_run(
+           ~~~~~~~~~~~~~~~~~^
+        workflow=self, start_event=start_event_instance, run_id=run_id
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\context\context.py", line 311, in _workflow_run
+    external_adapter = workflow._runtime.run_workflow(
+        run_id=run_id,
+    ...<4 lines>...
+        serializer=pre.serializer,
+    )
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\plugins\basic.py", line 365, in run_workflow
+    task = asyncio.create_task(run_with_concurrency_limit())
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\tasks.py", line 407, in create_task
+    loop = events.get_running_loop()
+RuntimeError: no running event loop
+<sys>:0: RuntimeWarning: coroutine 'BasicRuntime.run_workflow.<locals>.run_with_concurrency_limit' was never awaited

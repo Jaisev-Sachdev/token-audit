@@ -1,0 +1,11 @@
+The full suite now passes: 747 passed, 146 skipped. I didn't check why those 146 tests are skipped.
+
+The bug was in `naturalsize` in `src/humanize/filesize.py`. The code is meant to move up to the next suffix when rounding pushes the mantissa to the base. For example, 999999 is 999.999 kB, which `"%.1f"` rounds to 1000.0 and should display as "1.0 MB". The check used `> base`, so a rounded value of exactly 1000.0 (or 1024.0 in binary mode) never triggered the step up. The output was "1000.0 kB" instead of "1.0 MB".
+
+I changed `>` to `>=`:
+
+```python
+if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:
+```
+
+This fixed the six failing `test_naturalsize` cases. I didn't edit any tests.

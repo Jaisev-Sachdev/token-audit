@@ -1,0 +1,26 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+The six failing tests are fixed. The full suite now gives 747 passed and 146 skipped, with no failures.
+
+**Cause:** the bug was in `naturalsize` in `src/humanize/filesize.py`. It picks the unit from the raw byte count and only afterwards rounds the number with the format string. A value like 999999 is 999.999 kB, which rounds to `1000.0`. The check meant to bump it up to the next unit used `> base`, so a rounded value of exactly 1000 (or 1024 in binary mode) was not caught. That produced output like `1000.0 kB` instead of `1.0 MB`.
+
+**Fix:** I changed that comparison to `>= base`. The tests were not edited.
+
+The 146 skipped tests are all in `tests/test_i18n.py`. They are skipped because they need `xgettext` or compiled `.mo` translation files, which this environment doesn't have. They are unrelated to this change, and I didn't try to run them.The six failing tests are fixed. The full suite now gives 747 passed and 146 skipped, with no failures.
+
+**Cause:** the bug was in `naturalsize` in `src/humanize/filesize.py`. It picks the unit from the raw byte count and only afterwards rounds the number with the format string. A value like 999999 is 999.999 kB, which rounds to `1000.0`. The check meant to bump it up to the next unit used `> base`, so a rounded value of exactly 1000 (or 1024 in binary mode) was not caught. That produced output like `1000.0 kB` instead of `1.0 MB`.
+
+**Fix:** I changed that comparison to `>= base`. The tests were not edited.
+
+The 146 skipped tests are all in `tests/test_i18n.py`. They are skipped because they need `xgettext` or compiled `.mo` translation files, which this environment doesn't have. They are unrelated to this change, and I didn't try to run them.
+

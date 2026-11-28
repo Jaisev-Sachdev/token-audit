@@ -1,0 +1,12 @@
+The suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** In `src/humanize/filesize.py`, `naturalsize` picks a larger suffix when rounding would overflow the mantissa. The check was `> base`, but `999999` formats as `"1000.0"`, which equals `base` (1000) exactly. So the carry never happened and the output was `1000.0 kB` instead of `1.0 MB`. The same happened for `999999999` → `1000.0 MB`, `999999999999` → `1000.0 GB`, and `1048575` with binary → `1024.0 KiB`.
+
+**Fix:** Changed the comparison from `> base` to `>= base` on that one line:
+
+```python
+if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:
+    exp += 1
+```
+
+I didn't touch any tests. The 146 skipped tests were already skipped before my change and I didn't investigate them.

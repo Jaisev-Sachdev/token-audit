@@ -49,6 +49,10 @@ env.pop("ANTHROPIC_API_KEY", None)  # agents must only ever see the local proxy 
 
 if agent == "smolagents":
     cmd = [str(ROOT / ".venv-smol" / "Scripts" / "python.exe"), str(ROOT / "agents" / "run_smolagents.py"), str(prompt_file)]
+elif agent.startswith("screen-"):
+    # Several frameworks share one runner and one environment; see agents/run_screen.py.
+    env["AUDIT_AGENT"] = agent
+    cmd = [str(ROOT / ".venv-screen" / "Scripts" / "python.exe"), str(ROOT / "agents" / "run_screen.py"), str(prompt_file)]
 elif agent == "agno":
     cmd = [str(ROOT / ".venv-agno" / "Scripts" / "python.exe"), str(ROOT / "agents" / "run_agno.py"), str(prompt_file)]
 elif agent == "openhands":

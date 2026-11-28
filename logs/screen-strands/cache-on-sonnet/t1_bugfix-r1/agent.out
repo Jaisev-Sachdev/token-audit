@@ -1,0 +1,44 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+Odd shell; avoid pipes.
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+The replacement didn't apply. I'll make the edit with Python.
+Tool #8: run_shell
+
+Tool #9: run_shell
+
+Tool #10: run_shell
+The full suite now passes: 747 passed, 146 skipped, 0 failures. I didn't look into why those 146 tests are skipped, and the skips were there before the fix.
+
+**Cause:** the bug was in `naturalsize` in `src/humanize/filesize.py`. Before formatting, the code checks whether rounding pushes the mantissa up to the base (1000 or 1024), so it can step up to the next suffix. That check used `> base` instead of `>= base`. So a value like 999999 rounds to exactly `1000.0` and was not carried over. It printed `1000.0 kB` instead of `1.0 MB`. The binary cases (`1024.0 KiB` instead of `1.0 MiB`) and the GNU-style case failed the same way.
+
+**Fix:** I changed the comparison to `>= base` on line 107:
+
+```python
+if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:
+    exp += 1
+```
+
+I didn't touch the tests. `git diff` printed nothing after the edit, so I confirmed the change by reading line 107 of the file directly.The full suite now passes: 747 passed, 146 skipped, 0 failures. I didn't look into why those 146 tests are skipped, and the skips were there before the fix.
+
+**Cause:** the bug was in `naturalsize` in `src/humanize/filesize.py`. Before formatting, the code checks whether rounding pushes the mantissa up to the base (1000 or 1024), so it can step up to the next suffix. That check used `> base` instead of `>= base`. So a value like 999999 rounds to exactly `1000.0` and was not carried over. It printed `1000.0 kB` instead of `1.0 MB`. The binary cases (`1024.0 KiB` instead of `1.0 MiB`) and the GNU-style case failed the same way.
+
+**Fix:** I changed the comparison to `>= base` on line 107:
+
+```python
+if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:
+    exp += 1
+```
+
+I didn't touch the tests. `git diff` printed nothing after the edit, so I confirmed the change by reading line 107 of the file directly.
+

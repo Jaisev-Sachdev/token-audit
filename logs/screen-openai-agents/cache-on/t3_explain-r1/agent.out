@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "C:\Users\user\token-audit\agents\run_screen.py", line 66, in <module>
+    print(Runner.run_sync(agent, prompt, max_turns=MAX_STEPS).final_output)
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\agents\run.py", line 456, in run_sync
+    return runner.run_sync(
+           ~~~~~~~~~~~~~~~^
+        starting_agent,
+        ^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        auto_previous_response_id=auto_previous_response_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\agents\run.py", line 2524, in run_sync
+    return self._run_sync_impl(starting_agent, input, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\agents\run.py", line 2618, in _run_sync_impl
+    return default_loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\agents\run.py", line 616, in run
+    return await self._run_impl(starting_agent, input, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\agents\run.py", line 1615, in _run_impl
+    raise max_turns_error
+agents.exceptions.MaxTurnsExceeded: Max turns (40) exceeded

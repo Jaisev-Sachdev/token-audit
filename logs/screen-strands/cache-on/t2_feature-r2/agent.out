@@ -1,0 +1,50 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+The function is small and the tests are parametrized, so I'll make the change directly.
+Tool #8: run_shell
+
+Tool #9: run_shell
+The shell is cmd.exe, so the heredoc didn't run and nothing changed. I'll write the files through PowerShell instead.
+Tool #10: run_shell
+The quoting in cmd/PowerShell is getting in the way. I'll write the file with `python -c`, using backticks as stand-ins for double quotes so the command line contains no `"`.
+Tool #11: run_shell
+
+Tool #12: run_shell
+That write went wrong: the docstring delimiters came out as `""""` and the doctest expected outputs now have double quotes. I'll restore the file and rewrite it with the correct content. I'm also adding the test cases in the same step.
+Tool #13: run_shell
+The source change is clean. Now the tests.
+Tool #14: run_shell
+The suite passes. I'll confirm the new tests ran and that the skips are unrelated to this change.
+Tool #15: run_shell
+
+Tool #16: run_shell
+`natural_list` now takes an optional `conjunction` parameter that defaults to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 755 passed, 146 skipped.
+
+Changes, all in `src/humanize/lists.py` and `tests/test_lists.py`:
+
+- **Function:** the signature is `natural_list(items, conjunction="and")`. The two-item and multi-item branches use `conjunction` in place of the hard-coded `and`. Single-item and empty inputs are unchanged.
+- **Docstring:** the summary, a new doctest example with `conjunction="or"`, and the `Args`/`Returns` entries are updated.
+- **Tests:** a new parametrized test covers `or`, `nor`, a single item, an empty list and an explicit `and`. A separate test checks the keyword form and confirms the default is still `and`.
+
+The skipped tests are outside the list tests. The list tests and the doctest for `lists.py` all pass. I did not compare the skip count against a clean checkout.`natural_list` now takes an optional `conjunction` parameter that defaults to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 755 passed, 146 skipped.
+
+Changes, all in `src/humanize/lists.py` and `tests/test_lists.py`:
+
+- **Function:** the signature is `natural_list(items, conjunction="and")`. The two-item and multi-item branches use `conjunction` in place of the hard-coded `and`. Single-item and empty inputs are unchanged.
+- **Docstring:** the summary, a new doctest example with `conjunction="or"`, and the `Args`/`Returns` entries are updated.
+- **Tests:** a new parametrized test covers `or`, `nor`, a single item, an empty list and an explicit `and`. A separate test checks the keyword form and confirms the default is still `and`.
+
+The skipped tests are outside the list tests. The list tests and the doctest for `lists.py` all pass. I did not compare the skip count against a clean checkout.
+

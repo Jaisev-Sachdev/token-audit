@@ -1,0 +1,10 @@
+{
+  "run": "screen-pydantic-ai/baseline/t3_explain-r3",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 1,
+  "timed_out": false,
+  "seconds": 233.6,
+  "agent_version": "source",
+  "agent_commit": ""
+}

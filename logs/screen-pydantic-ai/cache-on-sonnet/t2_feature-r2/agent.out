@@ -1,0 +1,16 @@
+                 pydantic-ai v2.77.0 • Python 3.13.13
+      / \
+     /   \       model: anthropic:claude-sonnet-5-5 • tools: 1 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: https://pydantic.dev/ai-setup.md
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+`humanize.natural_list` now takes an optional `conjunction` argument that defaults to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 753 passed and 146 skipped. I didn't check why those 146 are skipped.
+
+- **Code (`src/humanize/lists.py`):** the conjunction is used for both the two-item case (`'a or b'`) and the three-or-more case. Calls that don't pass it behave as before.
+- **Docstring:** it describes the new parameter, and I added a doctest example using `conjunction="or"`.
+- **Tests (`tests/test_lists.py`):** I added `test_natural_list_conjunction`, which checks `'or'` with three, two, one and zero items, a multi-word conjunction (`'and/or'`) and an explicit `'and'`. Each case is called with the conjunction as a keyword and as a positional argument.
+
+The shell here kept mangling multi-line commands. One of my edit attempts briefly put a garbled line into the docstring example. I caught it and fixed it before running the tests, and the final `git diff` shows the intended changes only.

@@ -1,0 +1,107 @@
+Traceback (most recent call last):
+  File "C:\Users\user\token-audit\agents\run_screen.py", line 90, in <module>
+    print(asyncio.run(main()))
+          ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\user\token-audit\agents\run_screen.py", line 88, in main
+    return await agent.run(prompt, max_iterations=MAX_STEPS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\handler.py", line 34, in _await_result
+    stop_event = await self.stop_event_result()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\handler.py", line 95, in stop_event_result
+    return await self._result_task
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\handler.py", line 66, in _wait_for_result
+    result = await self._external_adapter.get_result()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\plugins\basic.py", line 228, in get_result
+    return await self._queues.complete
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\plugins\basic.py", line 359, in run_with_concurrency_limit
+    return await registered.workflow_run_fn(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        init_state, start_event, captured_tags
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\runtime\types\step_function.py", line 455, in run_workflow
+    result = await control_loop_fn(
+             ^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\runtime\control_loop\runner.py", line 680, in control_loop
+    return await runner.run(start_event=start_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\runtime\control_loop\runner.py", line 511, in run
+    result = await self._process_tick(tick)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\runtime\control_loop\runner.py", line 652, in _process_tick
+    result = await self.process_command(command)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\runtime\control_loop\runner.py", line 383, in process_command
+    raise command.exception
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\runtime\types\step_function.py", line 300, in wrapper
+    result = await partial_func()
+             ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\llama_index_instrumentation\dispatcher.py", line 464, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\workflows\runtime\types\step_function.py", line 233, in span_safe_call
+    step_result = await call_func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\llama_index\core\agent\workflow\base_agent.py", line 482, in run_agent_step
+    agent_output = await self.take_step(
+                   ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\llama_index\core\agent\workflow\function_agent.py", line 122, in take_step
+    last_chat_response = await self._get_streaming_response(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ctx, current_llm_input, tools
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\llama_index\core\agent\workflow\function_agent.py", line 71, in _get_streaming_response
+    response = await self.llm.astream_chat_with_tools(  # type: ignore
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **chat_kwargs
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\llama_index\core\llms\function_calling.py", line 135, in astream_chat_with_tools
+    return await self.astream_chat(**chat_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\llama_index_instrumentation\dispatcher.py", line 464, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\llama_index\core\llms\callbacks.py", line 78, in wrapped_async_llm_chat
+    f_return_val = await f(_self, messages, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\llama_index\llms\anthropic\base.py", line 741, in astream_chat
+    anthropic_messages, system_prompt = messages_to_anthropic_messages(
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        messages, self.cache_idx, self.model
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\token-audit\.venv-screen\Lib\site-packages\llama_index\llms\anthropic\utils.py", line 406, in messages_to_anthropic_messages
+    anth_message = MessageParam(
+        role=message.role.value,
+        content=content,
+    )
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\typing.py", line 1332, in __call__
+    result = self.__origin__(*args, **kwargs)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\typing.py", line 560, in __call__
+    raise TypeError(f"Cannot instantiate {self!r}")
+TypeError: Cannot instantiate typing.Union

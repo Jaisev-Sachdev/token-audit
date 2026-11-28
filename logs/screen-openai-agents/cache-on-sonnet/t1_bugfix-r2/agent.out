@@ -1,0 +1,5 @@
+The six failures are fixed. The full suite now gives 747 passed and 146 skipped, with no failures. The skips were already there, and I didn't look into why they're skipped.
+
+**Cause:** the rounding carry in `naturalsize` (`src/humanize/filesize.py`) used a strict `> base` comparison. For 999999 bytes, `"%.1f"` rounds the mantissa to exactly `1000.0`. That equals the base, so it never triggered the step up to the next suffix. The result was `1000.0 kB` instead of `1.0 MB`. The binary and GNU cases had the same problem.
+
+**Fix:** I changed the comparison to `>= base`, so a mantissa that rounds up to the base now carries into the next suffix. This is a one-character change and I didn't touch the tests.

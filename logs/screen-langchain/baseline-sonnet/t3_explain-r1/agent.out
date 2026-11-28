@@ -1,0 +1,18 @@
+I wrote `NOTES.md` in the repository root and changed no source code. The tests pass (747 passed, 146 skipped), and `git status` shows `NOTES.md` as the only change.
+
+All line numbers refer to `src/humanize/time.py`. `naturaldelta` starts at line 94.
+
+- **Setup (lines 139–170):**
+  - **Validation:** `minimum_unit` is checked first. Non-numeric input and NaN/inf are returned unchanged.
+  - **Calculation:** The delta is made absolute. Then `years`, leftover `days` and `num_months` are worked out, using a 365-day year and a 30.5-day month.
+- **Choosing the unit (lines 172–257):** The choice runs through a chain of cases:
+  - **Under a day:** the unit comes from `delta.seconds`. It reports seconds, minutes or hours, with special cases when rounding reaches "an hour" or "a day".
+  - **One day up to a year:** it reports days or months.
+  - **Exactly one whole year:** it reports "1 year" plus days or months, and rolls over to "2 years" at 12 months.
+  - **Two or more years:** it reports years, with the number formatted by `intcomma`.
+- **`minimum_unit` (lines 139–143, 173–188):** It accepts only `seconds`, `milliseconds` or `microseconds`. It only matters when the delta is under one second, where it chooses between "a moment", milliseconds and microseconds. It has no effect on larger deltas.
+- **`months` (lines 165, 220–254):** It controls whether the part between 1 day and 2 years is shown in months or days. For example, 45 days gives "a month" with `months=True` and "45 days" with `months=False`. It has no effect under a day or at two years and above.
+
+I ran the function to check the examples in the file, such as 500 microseconds with `minimum_unit="microseconds"` giving "500 microseconds".
+
+The shell here is Windows `cmd`, so heredocs failed. I wrote the file with Python instead, which doesn't affect its contents.

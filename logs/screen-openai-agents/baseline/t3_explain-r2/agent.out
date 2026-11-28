@@ -1,0 +1,15 @@
+I wrote `NOTES.md` in the repo root. No source files were changed, and the test suite passed before and after: 747 passed, 146 skipped.
+
+The notes walk through `naturaldelta` (`src/humanize/time.py`, starting at line 94):
+
+- **`minimum_unit`** is validated at lines 139–143. Only `seconds`, `milliseconds` and `microseconds` are accepted. It only affects output for deltas under one second. Larger deltas always use whole seconds, minutes, hours or days.
+- **`months`** is stored at line 165. It only matters for spans of about 15 days to under a year, where it chooses between months and raw days. It also picks between "1 year, N months" and "1 year, N days" at line 241 and line 254.
+- The rest of the decision is a branch on `years` and `days`: under one day (line 172), 1 day to under a year (line 216), exactly one year (line 234), and two or more years (line 256).
+
+The notes also list the tests that pin this behaviour, with line numbers.
+
+Some things to know:
+
+- I made several attempts to write the file with PowerShell and a heredoc, and both failed because of quoting in the shell. I ended up writing it with the venv's Python. The content is the same, and the only side effect was a temporary `_probe.txt`, which I deleted.
+- I checked the cited line numbers against the source. I did not re-check line 305 (the `if delta == _("a moment")` check in `naturaltime`), but it's the line directly before the verified line 306.
+- The earliest draft had a wrong line number for `precisedelta`, which I corrected to 476 before writing.

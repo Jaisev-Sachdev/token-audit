@@ -106,6 +106,23 @@ I then ran the same tasks against 11 published Cline releases and 10 OpenHands r
 - **OpenHands on a newer model:** with Haiku 5.5 the hit rate was 0.0% in two releases from June and July and 75.7% from the 30 July release onwards. An agent that caches well can silently stop caching when you switch model. Current OpenHands code handles this: an unrecognised Claude model name still gets cache markers when I tested it.
 - **A side finding:** Cline's cost per run on these tasks fell from $0.0137 to $0.0052 in release 3.0.75, with the hit rate unchanged. In the logged requests, that release sends 5 tool definitions where the previous one sent 27, and its first prompt drops from 10,845 to 5,021 tokens.
 
+## Update, 28 November: five more, all at 0% by default
+
+After publishing I measured agno, and then built the same minimal agent in Pydantic AI, LangChain, the OpenAI Agents SDK and Strands. With default settings, every one of the five had a cache hit rate of 0.0% on Claude.
+
+| Framework | Cache hit rate, defaults | Cache hit rate, caching option on | Cost of 9 runs, defaults → option on |
+|---|---|---|---|
+| Pydantic AI 2.77.0 | 0.0% | 85.2% | $1.9710 → $0.7825 (−60.3%) |
+| LangChain 1.5.2 | 0.0% | 81.7% | $1.9449 → $0.7859 (−59.6%) |
+| OpenAI Agents SDK 0.26.0 (via LiteLLM) | 0.0% | 84.2% | $2.9433 → $0.9907 (−66.3%) |
+| Strands 1.68.0 | 0.0% | 80.9% | $2.0987 → $0.7801 (−62.8%) |
+
+These are Sonnet 5.5 figures and all 72 runs passed. agno went from 0.0% to 89.4% and from $1.7617 to $0.7402 (−58.0%), but only with an extra request option, because its own caching settings do not cover the conversation.
+
+This is different from the Cline case. Nothing is broken: each framework documents how to turn caching on. But the default is off, so a team that builds an agent from the quick-start pays full price for every repeated token until someone notices. Of the eight agents and frameworks I measured, OpenHands was the only one that cached well without being told to.
+
+The four framework agents are minimal ones I wrote with a single tool, so the absolute costs will differ in a real application. Details: [reports/screen.md](https://github.com/Jaisev-Sachdev/token-audit/blob/main/reports/screen.md) and [reports/agno.md](https://github.com/Jaisev-Sachdev/token-audit/blob/main/reports/agno.md).
+
 ## How to check your own agent
 
 You do not need my setup. Every Anthropic response reports three input counts in `usage`:

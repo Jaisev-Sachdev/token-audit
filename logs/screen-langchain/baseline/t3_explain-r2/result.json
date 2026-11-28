@@ -1,0 +1,10 @@
+{
+  "run": "screen-langchain/baseline/t3_explain-r2",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 78.3,
+  "agent_version": "source",
+  "agent_commit": ""
+}

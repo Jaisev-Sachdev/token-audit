@@ -1,0 +1,12 @@
+I wrote `NOTES.md` in the repo root and changed no code. The test suite still passes (747 passed, 146 skipped). I didn't run any new tests for the notes themselves. I checked the day thresholds by hand but did not run `naturaldelta` to confirm them.
+
+The notes cover `naturaldelta` in `src/humanize/time.py` (line 94) and cite line numbers throughout. The main points:
+
+- **Setup (lines 139–170):** the delta is made absolute, then split into `years = days // 365`, leftover `days`, and `num_months = round(days / 30.5)`.
+- **Unit choice (lines 172–257):** an `if`/`elif` chain, first match wins.
+  - Under 1 day, the unit comes from `delta.seconds`: seconds, minutes or hours.
+  - 1 day to under a year gives days or months.
+  - Exactly 1 year gives "1 year, …" forms.
+  - 2 or more years gives years, formatted with `intcomma`.
+- **`minimum_unit` (lines 139–143, 173–188):** only `seconds`, `milliseconds` and `microseconds` are accepted, and anything else raises `ValueError`. It only matters for sub-second deltas, where it picks "a moment", milliseconds or microseconds. It has no effect on larger deltas.
+- **`months` (lines 165, 220–254):** it switches the 1-day to 2-year range between day counts and month counts. With `months=True`, 15 days or fewer still shows days, and 351 days or more shows "a year". With `months=False` you get "N days" or "1 year, N days". It has no effect at 2 or more years.

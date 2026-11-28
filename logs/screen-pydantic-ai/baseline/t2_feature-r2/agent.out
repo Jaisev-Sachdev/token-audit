@@ -1,0 +1,17 @@
+                 pydantic-ai v2.77.0 • Python 3.13.13
+      / \
+     /   \       model: anthropic:claude-haiku-5-5 • tools: 1 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: https://pydantic.dev/ai-setup.md
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+`natural_list` now takes an optional `conjunction` parameter (default `'and'`), so `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes with your command: 754 passed, 146 skipped.
+
+Changes:
+
+- **`src/humanize/lists.py`**: added the parameter and used it in both the two-item and the three-or-more-item branches. The default output is unchanged. I also updated the docstring: summary, a new `conjunction` entry under Args, the Returns text, and an `or` example that doctest verifies.
+- **`tests/test_lists.py`**: added a parametrized test covering `or`, `and`, `nor`, and one-, two-, three- and zero-item inputs. I also added a test that the default is `'and'` and that the conjunction can be passed positionally.
+
+The parameter is positional-or-keyword, so `natural_list(items, 'or')` also works. Line endings (CRLF) match the originals.

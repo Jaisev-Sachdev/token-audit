@@ -1,0 +1,10 @@
+`natural_list` now takes an optional `conjunction` argument that defaults to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 755 passed, 146 skipped.
+
+Changes, all in the working tree (nothing committed):
+
+- **`src/humanize/lists.py`**: added the parameter, used it in both the two-item and multi-item branches, and updated the docstring with a new example and an `Args` entry.
+- **`tests/test_lists.py`**: added a parametrized test covering `or`, `and`, `nor`, `&`, one item, and an empty list, plus a test that passes the conjunction positionally.
+
+The new tests run and pass. The doctests in `lists.py` also pass.
+
+The shell here is cmd, which made multi-line file edits awkward, so I wrote both files through PowerShell. The diffs contain only the intended lines. Git warns that LF will be converted to CRLF on commit; that warning existed before this change and is about line-ending config, not the edit.

@@ -1,0 +1,10 @@
+{
+  "run": "screen-langchain/cache-on/t2_feature-r2",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 70.5,
+  "agent_version": "source",
+  "agent_commit": ""
+}

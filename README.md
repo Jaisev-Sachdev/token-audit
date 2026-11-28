@@ -22,6 +22,21 @@ The smolagents and Cline problems were already reported upstream. I added measur
 [huggingface/smolagents#1419](https://github.com/huggingface/smolagents/issues/1419#issuecomment-7212344700) and
 [cline/cline#15167](https://github.com/cline/cline/issues/15167#issuecomment-7212345089).
 
+### Four agent frameworks all ship with caching off
+
+I then built the same minimal agent in four frameworks and ran the same tasks on Sonnet 5.5:
+
+| Framework | Cache hit rate, defaults | Cache hit rate, caching option on | Cost of 9 runs, defaults → option on |
+|---|---|---|---|
+| Pydantic AI 2.77.0 | 0.0% | 85.2% | $1.9710 → $0.7825 (−60.3%) |
+| LangChain 1.5.2 | 0.0% | 81.7% | $1.9449 → $0.7859 (−59.6%) |
+| OpenAI Agents SDK 0.26.0 (via LiteLLM) | 0.0% | 84.2% | $2.9433 → $0.9907 (−66.3%) |
+| Strands 1.68.0 | 0.0% | 80.9% | $2.0987 → $0.7801 (−62.8%) |
+
+All 72 Sonnet runs passed. Nothing is broken here: each framework documents the option, but none
+turns it on by default. Of the eight agents and frameworks measured, only OpenHands cached well
+without being told to. Details and limits: [reports/screen.md](reports/screen.md).
+
 ### The problem is long-standing in Cline
 
 The same tasks run against 11 published Cline releases and 10 OpenHands releases:

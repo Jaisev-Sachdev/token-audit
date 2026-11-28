@@ -1,0 +1,9 @@
+The full suite now passes: 747 passed, 146 skipped, no failures.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` has a check that steps up to the next suffix when rounding pushes the mantissa up to the base. That check used `> base`, so a mantissa that rounded to exactly the base (1000.0 or 1024.0) stayed on the smaller suffix. `999999` came out as `1000.0 kB` instead of `1.0 MB`, and `1048575` with `binary=True` as `1024.0 KiB` instead of `1.0 MiB`. Five test cases failed this way.
+
+**Fix:** I changed the comparison to `>= base`. It is a one-character change, and I didn't touch the tests.
+
+I can't tell which of the 146 skipped tests were skipped on purpose. I didn't look into why they're skipped, and they were skipped before my change too.
+
+Git warned that it will convert line endings in `filesize.py` to CRLF the next time it touches the file. That is a line-ending setting, not something I changed in the code.

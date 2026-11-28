@@ -1,0 +1,5 @@
+The six failing tests were all in `naturalsize` rounding, and the fix is a one-character change in `src/humanize/filesize.py`: `>` became `>=`.
+
+**Cause:** When the scaled value rounds up to exactly the base (e.g. 999999 → "1000.0 kB"), the code is supposed to step up to the next suffix ("1.0 MB"). The check was `> base`, so a mantissa that formats to exactly `1000.0` never carried over. The fix is `>= base`.
+
+**Result:** The full suite now passes: 747 passed, 146 skipped, 0 failed. I didn't touch any tests. The git diff is one line in `src/humanize/filesize.py`.

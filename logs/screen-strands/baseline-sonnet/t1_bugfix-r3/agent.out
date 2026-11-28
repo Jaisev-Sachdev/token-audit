@@ -1,0 +1,28 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+Odd shell; avoid pipes.
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+The test suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks its unit before rounding. For `999999` it picked kB, and `"%.1f"` then rounded the value to `1000.0`. The code is meant to step up to the next unit when that happens, but its check was `> base`. `1000.0` is equal to the base, not greater, so the check never fired and the result was `1000.0 kB` instead of `1.0 MB`. The same happened for GB, TB and the binary cases such as `1024**2 - 1`.
+
+**Fix:** I changed that comparison from `> base` to `>= base`, a one-character change.
+
+The skipped tests are all in `tests/test_i18n.py`. They need `xgettext` or compiled `.mo` translation files, so they were skipped before and after my change.The test suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks its unit before rounding. For `999999` it picked kB, and `"%.1f"` then rounded the value to `1000.0`. The code is meant to step up to the next unit when that happens, but its check was `> base`. `1000.0` is equal to the base, not greater, so the check never fired and the result was `1000.0 kB` instead of `1.0 MB`. The same happened for GB, TB and the binary cases such as `1024**2 - 1`.
+
+**Fix:** I changed that comparison from `> base` to `>= base`, a one-character change.
+
+The skipped tests are all in `tests/test_i18n.py`. They need `xgettext` or compiled `.mo` translation files, so they were skipped before and after my change.
+

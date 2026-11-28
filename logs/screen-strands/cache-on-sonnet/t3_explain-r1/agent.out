@@ -1,0 +1,38 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+
+Tool #8: run_shell
+I wrote `NOTES.md` in the repository root and changed no code. The tests pass (747 passed, 146 skipped). The line citations in the notes come from `src/humanize/time.py`, where `naturaldelta` is at lines 94–257. I didn't re-read the written file.
+
+- **Decomposition:** The delta is made absolute, then split into `years = days // 365` and leftover `days`. It also gets `num_months = round(days / 30.5)` (lines 165–170).
+- **Branch order:** The function checks under one day (172–214), then under one year (216–232), then exactly one year (234–254), then two or more years (256–257).
+- **`minimum_unit`:** It is validated at lines 139–143 and only accepts `seconds`, `milliseconds` or `microseconds`. It matters only for deltas under one second (173–188). Otherwise the result is "a moment". It cannot force minutes, hours or days.
+- **`months`:** It does nothing below one day. For 1–364 days it switches between a day count and a month count (220–232). In the one-to-two-year branch it switches "1 year, N days" and "1 year, N months" (241–254). It is ignored for two or more years.
+
+The notes also mention a few quirks:
+- Rounding produces "an hour" at 60 minutes and "a day" at 24 hours.
+- 12 months in the one-to-two-year branch rolls over to "2 years".
+- The `num_months == 0` check at line 238 runs before `use_months` is consulted.I wrote `NOTES.md` in the repository root and changed no code. The tests pass (747 passed, 146 skipped). The line citations in the notes come from `src/humanize/time.py`, where `naturaldelta` is at lines 94–257. I didn't re-read the written file.
+
+- **Decomposition:** The delta is made absolute, then split into `years = days // 365` and leftover `days`. It also gets `num_months = round(days / 30.5)` (lines 165–170).
+- **Branch order:** The function checks under one day (172–214), then under one year (216–232), then exactly one year (234–254), then two or more years (256–257).
+- **`minimum_unit`:** It is validated at lines 139–143 and only accepts `seconds`, `milliseconds` or `microseconds`. It matters only for deltas under one second (173–188). Otherwise the result is "a moment". It cannot force minutes, hours or days.
+- **`months`:** It does nothing below one day. For 1–364 days it switches between a day count and a month count (220–232). In the one-to-two-year branch it switches "1 year, N days" and "1 year, N months" (241–254). It is ignored for two or more years.
+
+The notes also mention a few quirks:
+- Rounding produces "an hour" at 60 minutes and "a day" at 24 hours.
+- 12 months in the one-to-two-year branch rolls over to "2 years".
+- The `num_months == 0` check at line 238 runs before `use_months` is consulted.
+

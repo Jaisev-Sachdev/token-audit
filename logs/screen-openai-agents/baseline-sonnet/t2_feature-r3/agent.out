@@ -1,0 +1,7 @@
+`natural_list` now takes an optional `conjunction` argument that defaults to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 755 passed, 146 skipped. The skips were already there, and I didn't look into why.
+
+- **`src/humanize/lists.py`:** the new argument is used for both the two-item case (`a or b`) and the three-or-more case. The docstring documents it and has two new `or` doctest examples. I also changed the summary line and the `Returns` text, which had hard-coded "and".
+- **`tests/test_lists.py`:** I added a parametrized test covering two, three and one item, an empty list, `and`/`or`/`nor`/`and/or`, and non-string items. It passes the conjunction both by keyword and by position. A separate test checks the default.
+- **Doctests:** I ran the doctests in `lists.py` separately, and they pass. The default `pytest -q` run doesn't include them.
+
+While editing, two earlier attempts went wrong. One heredoc briefly left `lists.py` empty, and I restored it from git. A stray `tests/test_lists.py'` file also appeared, and I deleted it. `git status` now shows only the two intended files as modified.

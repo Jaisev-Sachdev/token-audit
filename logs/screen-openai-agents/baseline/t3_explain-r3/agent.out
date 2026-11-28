@@ -1,0 +1,13 @@
+I wrote `NOTES.md` at the repo root. No source files were changed, and `git status` shows `?? NOTES.md` as the only change.
+
+The notes cover the decision logic in `src/humanize/time.py`, function `naturaldelta` (line 94):
+
+- **`minimum_unit`** (lines 139-143) is validated first. Only `seconds`, `milliseconds`, and `microseconds` are accepted. Other unit names such as `minutes` raise `ValueError` (line 142). An unknown name such as `foo` raises `KeyError` from the enum lookup (line 139). The setting only affects spans under one second (lines 173-188).
+- **`months`** (line 96) affects only the 1-year-or-less range. With `months=False`, days replace months (lines 220-221 and 254). Years are never affected.
+- **Unit selection** (lines 165-257) splits the span into whole years and remaining days. It then picks seconds, minutes, or hours for spans under a day, days or months for spans under a year, and years otherwise. Years are rounded, not floored (line 257).
+
+Test run: `747 passed, 146 skipped`.
+
+Some behaviour was verified by running the function, and some was derived from the code. The notes mark which is which. One example was derived but not run: a 360-day span should give "a year" through the `num_months == 12` branch (line 229).
+
+The shell is PowerShell, which broke my first two attempts to write the file. The final version was written through Python.

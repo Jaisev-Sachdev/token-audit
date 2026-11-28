@@ -1,0 +1,7 @@
+The test suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** the bug was in `naturalsize` in `src/humanize/filesize.py`. After picking a suffix, the code checks whether rounding pushes the mantissa up to the base. For example, 999999 is 999.999 kB, which `%.1f` rounds to `1000.0`. If so, it should move up to the next suffix. That check used `> base` instead of `>= base`, so a rounded value of exactly 1000 (or 1024 in binary mode) was never carried over. The result was output like `1000.0 kB` instead of `1.0 MB`. This caused the 6 failing `test_naturalsize` cases.
+
+**Fix:** I changed `>` to `>=` in that one condition. I didn't edit any tests.
+
+**Skipped tests:** the 146 skipped tests are all in `tests/test_i18n.py`. They need `xgettext` or compiled `.mo` translation files, and they were skipped before my change too.

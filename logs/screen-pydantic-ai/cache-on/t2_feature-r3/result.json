@@ -1,0 +1,10 @@
+{
+  "run": "screen-pydantic-ai/cache-on/t2_feature-r3",
+  "model": "claude-haiku-5-5",
+  "passed": false,
+  "exit_code": null,
+  "timed_out": true,
+  "seconds": 1200.1,
+  "agent_version": "source",
+  "agent_commit": ""
+}

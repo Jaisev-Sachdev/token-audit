@@ -1,0 +1,11 @@
+I wrote `NOTES.md` in the repository root. I didn't change any code. The test suite still passes: 747 passed, 146 skipped.
+
+The notes explain the logic of `naturaldelta` in `src/humanize/time.py`, lines 94–257:
+
+- **`minimum_unit`** (lines 139–143) must be `seconds`, `milliseconds` or `microseconds`. It only affects sub-second values, when the whole-seconds part is zero (lines 173–188). It doesn't change how larger values are rounded. Other names fail: `"days"` raises `ValueError` (line 142), and an unknown name such as `"foo"` raises `KeyError` from the enum lookup (line 139).
+- **`months`** is stored as `use_months` (line 165). It only matters for durations of one day or more but under two years. It switches between month output and day counts in the branches at lines 220 and 241. Months are approximated as 30.5 days (line 170).
+- **Unit choice** depends on magnitude: seconds under a minute, minutes under an hour, hours under a day, days under a year, then "N years, N months" or days, and plain years from two years up (lines 172–257).
+
+The notes also list a few examples I ran against this tree. For instance, `timedelta(days=65)` gives `'2 months'`, and with `months=False` it gives `'65 days'`.
+
+While writing the file I made some mistakes and corrected them. The file was not created at first, and the shell's quoting caused silent failures. I also corrected one range in the notes: the "12 months rounds to a year" case starts at about 351 days, not 358. I checked the final file: it has 98 lines and the corrected range.

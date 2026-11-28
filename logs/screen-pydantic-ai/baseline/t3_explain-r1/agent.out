@@ -1,0 +1,24 @@
+                 pydantic-ai v2.77.0 • Python 3.13.13
+      / \
+     /   \       model: anthropic:claude-haiku-5-5 • tools: 1 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: https://pydantic.dev/ai-setup.md
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+I wrote `NOTES.md` in the repo root. No existing code was changed; the only new file is `NOTES.md`.
+
+**How `naturaldelta` picks a unit** (`src/humanize/time.py`):
+
+- **`minimum_unit`** (default `"seconds"`, line 97) is validated at lines 139–143. Only `seconds`, `milliseconds` and `microseconds` are accepted. It affects only spans under one day (lines 172–214). With the default, sub-second spans read "a moment". With `milliseconds` or `microseconds`, they show in ms or µs (lines 174–187).
+- **`months`** (default `True`, line 96) sets `use_months` (line 165). It affects only spans from 1 to 364 days, where `num_months = round(days / 30.5)` (line 170) is used (lines 216–232). In the one-to-two-year range it is used at lines 241–252. Two years or more ignore it (lines 256–257). For example, 45 days gives "a month" by default and "45 days" with `months=False`.
+- The span is split into `years = days // 365` and `days = days % 365` (lines 168–169). The branch then depends on `years` and `days`: under one day (172), 1–364 days (216), one year (234), two or more years (256).
+
+**Issues I found but did not fix** (they're recorded in the notes):
+1. `minimum_unit="milliseconds"` with a sub-millisecond value gives `"0 milliseconds"`. The plural is chosen from `int(...)` (line 185), but the value is formatted with `%d` on the float (line 186), which truncates it.
+2. An unknown unit name such as `"bogus"` raises `KeyError` at line 139, before the `ValueError` check at line 141 can run.
+
+**Tests:** `python -m pytest -q` from the repo root gives 747 passed, 146 skipped.
+
+Note that I ran the probes with `src` on `sys.path`, so they used the repo's code rather than an installed copy. The shell is cmd.exe, so I wrote the file with a Python one-liner rather than a heredoc.

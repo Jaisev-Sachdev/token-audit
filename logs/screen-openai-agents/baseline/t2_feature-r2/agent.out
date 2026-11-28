@@ -1,0 +1,9 @@
+I added the `conjunction` parameter to `natural_list`, with docstring updates and tests. The full suite passes: 754 passed, 146 skipped.
+
+- **Code** (`src/humanize/lists.py`): the signature is now `natural_list(items, conjunction="and")`. The two-item and three-or-more branches both use `conjunction`, so `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. Calls without the argument behave as before.
+- **Docstring**: the summary, the examples (including the `'or'` case, checked as a doctest), the `Args` entry, and the `Returns` text all mention the conjunction.
+- **Tests** (`tests/test_lists.py`): a parametrized test covers `or`, `and`, `nor`, one item, and an empty list, plus a test that checks the keyword form and the default.
+
+The 146 skips were not investigated. I assume they are existing optional-dependency or platform skips, but I didn't confirm that against the original tree.
+
+While making the edit, my shell commands repeatedly failed on quoting. One write briefly emptied `lists.py`, and a bad test-file write left a syntax error that I then fixed. I restored the file from git, and the final `git diff` shows only the intended changes to the two files. No other files were touched.

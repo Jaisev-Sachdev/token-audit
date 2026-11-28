@@ -1,0 +1,26 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+The cause is in the rounding carry check on line 107. It uses `> base`, but a mantissa that rounds to exactly `base` (for example `999999` → `"1000.0"` → `1000.0`) should also carry. I'll change it to `>=` and rerun.
+Tool #5: run_shell
+The `sed` command didn't run under this shell, so I'll make the same edit with Python.
+Tool #6: run_shell
+The failures came from an off-by-one in the rounding carry in `src/humanize/filesize.py`, and the full suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** `naturalsize` picks the suffix from the unrounded byte count, then formats the mantissa. When the rounded mantissa lands exactly on the base, it should step up to the next suffix. The check was `> base`, so a value like 999999 formatted as `"1000.0 kB"` instead of `"1.0 MB"`. The same happened for `1024**2 - 1` in binary and GNU modes, which gave `"1024.0K"` instead of `"1.0M"`.
+
+**Fix:** I changed the comparison on line 107 from `> base` to `>= base`. I didn't touch the tests.
+
+I made the edit with a small Python script because `sed` failed in this shell.The failures came from an off-by-one in the rounding carry in `src/humanize/filesize.py`, and the full suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** `naturalsize` picks the suffix from the unrounded byte count, then formats the mantissa. When the rounded mantissa lands exactly on the base, it should step up to the next suffix. The check was `> base`, so a value like 999999 formatted as `"1000.0 kB"` instead of `"1.0 MB"`. The same happened for `1024**2 - 1` in binary and GNU modes, which gave `"1024.0K"` instead of `"1.0M"`.
+
+**Fix:** I changed the comparison on line 107 from `> base` to `>= base`. I didn't touch the tests.
+
+I made the edit with a small Python script because `sed` failed in this shell.
+

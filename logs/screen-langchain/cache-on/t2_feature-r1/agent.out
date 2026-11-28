@@ -1,0 +1,10 @@
+`natural_list` now takes an optional `conjunction` argument that defaults to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 755 passed, 146 skipped.
+
+Changes:
+
+- **`src/humanize/lists.py`**: added `conjunction: str = "and"`. It's used for the two-item case and before the last item of longer lists. The docstring now describes the parameter, and it has a new doctest example for `conjunction="or"`.
+- **`tests/test_lists.py`**: added a parametrized test covering `or`, `nor`, `and`, one and two items, and an empty list. I also added a test that the argument works positionally and one that the default equals `'and'`.
+
+The new tests and the doctest ran and passed. I did not run ruff or any other linter, since I couldn't confirm they're installed in the task venv.
+
+Editing was harder than it should have been: the shell mangled multi-line Python commands, so I rewrote the file with single-line edits. A few intermediate mistakes were introduced and then fixed. The final `lists.py` and `test_lists.py` contents are what I checked. I kept the original CRLF line endings.

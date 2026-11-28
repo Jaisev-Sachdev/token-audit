@@ -1,0 +1,48 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+The bug is in the rounding carry check in `naturalsize`. It uses `> base`, but a mantissa that rounds to exactly `base` (e.g. `999.999` → `"1000.0"`) also needs to carry to the next suffix. Changing it to `>=`:
+Tool #8: run_shell
+The shell is cmd.exe, so the heredoc didn't work. I'll make the edit with a one-line Python command instead.
+Tool #9: run_shell
+
+Tool #10: run_shell
+
+Tool #11: run_shell
+
+Tool #12: run_shell
+The test suite passes. The diff is a one-line change, but git warned about line endings, so I'll check that I didn't alter the file's line endings.
+Tool #13: run_shell
+The full suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks a suffix from the unrounded byte count, then formats the mantissa with `%.1f`. Rounding can push the mantissa to exactly the base (for example 999999 → 999.999 kB → `"1000.0"`). The carry check was `> base`, so a value that rounded to exactly `1000.0` or `1024.0` never moved up to the next suffix. That produced outputs like `1024.0K` instead of `1.0M`, and `1000.0 kB` instead of `1.0 MB`.
+
+**Fix:** changed the comparison to `>=` on that one line:
+
+```python
+if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:
+```
+
+The tests were not modified. The file's line endings are unchanged (LF, as in HEAD), so the diff is just that line.The full suite now passes: 747 passed, 146 skipped, 0 failed.
+
+**Cause:** `naturalsize` in `src/humanize/filesize.py` picks a suffix from the unrounded byte count, then formats the mantissa with `%.1f`. Rounding can push the mantissa to exactly the base (for example 999999 → 999.999 kB → `"1000.0"`). The carry check was `> base`, so a value that rounded to exactly `1000.0` or `1024.0` never moved up to the next suffix. That produced outputs like `1024.0K` instead of `1.0M`, and `1000.0 kB` instead of `1.0 MB`.
+
+**Fix:** changed the comparison to `>=` on that one line:
+
+```python
+if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:
+```
+
+The tests were not modified. The file's line endings are unchanged (LF, as in HEAD), so the diff is just that line.
+

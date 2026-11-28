@@ -1,0 +1,24 @@
+                 pydantic-ai v2.77.0 • Python 3.13.13
+      / \
+     /   \       model: anthropic:claude-sonnet-5-5 • tools: 1 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: https://pydantic.dev/ai-setup.md
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+I wrote `NOTES.md` in the repository root and changed no code. The tests pass (747 passed, 146 skipped).
+
+The notes cover `naturaldelta` in `src/humanize/time.py` (defined at line 94), with line numbers throughout:
+- **Input handling (lines 145-163):** a `timedelta` is used as is. Other values are converted to a timedelta, or returned unchanged as a string if they can't be. The sign is dropped.
+- **Unit choice (lines 167-257):** the function works out whole years, leftover days and a rounded month count (30.5-day months). It then takes the first matching branch:
+  - **Under one day:** seconds, minutes or hours.
+  - **1-364 days:** days or months.
+  - **Exactly one year:** "a year" or "1 year, N days/months".
+  - **Two or more years:** whole years.
+- **`minimum_unit` (lines 139-143, 173-188):** only `seconds`, `milliseconds` and `microseconds` are accepted. It only matters for a sub-second delta, which gives "a moment", milliseconds or microseconds. It has no effect on anything of one second or more.
+- **`months` (lines 165, 220, 241):** it only matters from 1 day up to 2 years. With `months=False` the result stays in days, for example "200 days" instead of "7 months".
+
+I ran a few examples to check the claims in the notes, including `naturaldelta(0, minimum_unit='milliseconds')` giving "0 milliseconds". A 405-day delta gives "1 year, 1 month" with `months=True` and "1 year, 40 days" with `months=False`.
+
+The shell here is `cmd`, which can't take a multi-line heredoc. I wrote the file in three Python one-liners instead.

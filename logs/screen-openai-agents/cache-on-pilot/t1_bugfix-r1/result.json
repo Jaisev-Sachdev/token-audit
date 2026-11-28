@@ -1,0 +1,10 @@
+{
+  "run": "screen-openai-agents/cache-on-pilot/t1_bugfix-r1",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 47.0,
+  "agent_version": "source",
+  "agent_commit": ""
+}

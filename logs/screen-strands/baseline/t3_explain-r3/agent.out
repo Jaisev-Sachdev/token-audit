@@ -1,0 +1,68 @@
+I'll start by locating the `naturaldelta` source in the repo.
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+The function is in `src/humanize/time.py`, lines 94–257. Before writing the notes, I'll run the test suite as requested and probe a few inputs to check my reading of the branches.
+Tool #6: run_shell
+
+Tool #7: run_shell
+The test suite passes (747 passed, 146 skipped). The probe printed nothing, probably because of shell quoting, so I'll retry it as a single line.
+Tool #8: run_shell
+
+Tool #9: run_shell
+
+Tool #10: run_shell
+
+Tool #11: run_shell
+
+Tool #12: run_shell
+I've confirmed the branch behaviour I need. Now I'll write NOTES.md at the repository root, without touching any code.
+Tool #13: run_shell
+
+Tool #14: run_shell
+The inline Python string broke on quoting. I'll try writing the file with a shell heredoc instead.
+Tool #15: run_shell
+The shell doesn't accept heredocs. I'll check which shell this is so I can pick a syntax it supports.
+Tool #16: run_shell
+The shell is `cmd.exe`, which cuts multi-line commands at the first newline and limits command length. I'll write the file in four appended single-line chunks, using `~` for double quotes and avoiding `%`, apostrophes and non-ASCII characters.
+Tool #17: run_shell
+
+Tool #18: run_shell
+
+Tool #19: run_shell
+All four chunks are written. I'll read the file back to check the content, the `%` line and the backslashes.
+Tool #20: run_shell
+The file is readable, but I used `~` for both code spans and quotation marks, so every code span came out as plain double quotes. I'll rewrite it in four chunks, using backticks for code and `~` only for real double quotes.
+Tool #21: run_shell
+
+Tool #22: run_shell
+
+Tool #23: run_shell
+Now I'll check the final file and confirm that NOTES.md is the only change in the repository.
+Tool #24: run_shell
+
+Tool #25: run_shell
+I wrote `NOTES.md` at the repository root. No code was changed, and `git status` shows `NOTES.md` as the only new file.
+
+The main finding is that `minimum_unit` has much less effect than its docstring suggests. It only matters for sub-second output (`src/humanize/time.py` lines 173–188, when `delta.seconds == 0`). Anything of a second or more is reported in whole seconds, minutes, hours, days, months or years regardless of its value. The unit choice itself is driven by the day and year thresholds at lines 172–257.
+
+`months` (default `True`) is read at only two places: line 220, which picks plain days over "N months" for 2+ days, and line 241, which controls the "1 year, N months" wording. It has no effect under one day or for two years or more.
+
+I also found a small discrepancy. Line 139 looks up the name in the `Unit` enum before the check at line 140, so an unknown name such as `"foo"` raises `KeyError`, not the `ValueError` that line 142 produces for unsupported units. The notes record this.
+
+The tests passed when run with the command you specified: 747 passed, 146 skipped. I also called the function with a range of inputs to confirm the branch behaviour in the notes.I wrote `NOTES.md` at the repository root. No code was changed, and `git status` shows `NOTES.md` as the only new file.
+
+The main finding is that `minimum_unit` has much less effect than its docstring suggests. It only matters for sub-second output (`src/humanize/time.py` lines 173–188, when `delta.seconds == 0`). Anything of a second or more is reported in whole seconds, minutes, hours, days, months or years regardless of its value. The unit choice itself is driven by the day and year thresholds at lines 172–257.
+
+`months` (default `True`) is read at only two places: line 220, which picks plain days over "N months" for 2+ days, and line 241, which controls the "1 year, N months" wording. It has no effect under one day or for two years or more.
+
+I also found a small discrepancy. Line 139 looks up the name in the `Unit` enum before the check at line 140, so an unknown name such as `"foo"` raises `KeyError`, not the `ValueError` that line 142 produces for unsupported units. The notes record this.
+
+The tests passed when run with the command you specified: 747 passed, 146 skipped. I also called the function with a range of inputs to confirm the branch behaviour in the notes.
+

@@ -1,0 +1,62 @@
+
+Tool #1: run_shell
+
+Tool #2: run_shell
+
+Tool #3: run_shell
+
+Tool #4: run_shell
+
+Tool #5: run_shell
+
+Tool #6: run_shell
+
+Tool #7: run_shell
+
+Tool #8: run_shell
+
+Tool #9: run_shell
+
+Tool #10: run_shell
+
+Tool #11: run_shell
+
+Tool #12: run_shell
+
+Tool #13: run_shell
+
+Tool #14: run_shell
+
+Tool #15: run_shell
+Now append the real test, using a Python script to avoid quoting trouble.
+Tool #16: run_shell
+
+Tool #17: run_shell
+
+Tool #18: run_shell
+
+Tool #19: run_shell
+`humanize.natural_list` now takes an optional `conjunction` argument that defaults to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 754 passed, 146 skipped. I didn't check why those 146 are skipped, and I didn't run the doctests or the linters.
+
+- **Code (`src/humanize/lists.py`):** the conjunction is used for both the two-item case and the three-or-more case. Calls without the argument behave as before.
+- **Docstring:** it describes the new argument and includes the `'a, b or c'` example.
+- **Tests (`tests/test_lists.py`):**
+  - Parametrised cases cover 3, 2, 1 and 0 items with `'or'`.
+  - Another case checks an explicit `'and'`.
+  - Another checks a custom `'and/or'`.
+  - Each case is called with the conjunction both as a keyword and positionally.
+  - A separate test confirms the default is still `'and'`.
+
+The conjunction is not translated. The existing `'and'` wasn't either, so I left that alone.`humanize.natural_list` now takes an optional `conjunction` argument that defaults to `'and'`. `natural_list(['a', 'b', 'c'], conjunction='or')` returns `'a, b or c'`. The full suite passes: 754 passed, 146 skipped. I didn't check why those 146 are skipped, and I didn't run the doctests or the linters.
+
+- **Code (`src/humanize/lists.py`):** the conjunction is used for both the two-item case and the three-or-more case. Calls without the argument behave as before.
+- **Docstring:** it describes the new argument and includes the `'a, b or c'` example.
+- **Tests (`tests/test_lists.py`):**
+  - Parametrised cases cover 3, 2, 1 and 0 items with `'or'`.
+  - Another case checks an explicit `'and'`.
+  - Another checks a custom `'and/or'`.
+  - Each case is called with the conjunction both as a keyword and positionally.
+  - A separate test confirms the default is still `'and'`.
+
+The conjunction is not translated. The existing `'and'` wasn't either, so I left that alone.
+

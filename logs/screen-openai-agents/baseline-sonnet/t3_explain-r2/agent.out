@@ -1,0 +1,18 @@
+I wrote `NOTES.md` at the repo root and changed no code. The test suite passes (747 passed, 146 skipped).
+
+The notes cover the `naturaldelta` logic in `src/humanize/time.py`, with line numbers throughout:
+
+- **Preparation (lines 139–170):**
+  - Only `seconds`, `milliseconds` and `microseconds` are accepted as `minimum_unit` (139–143).
+  - The delta is made absolute, then split into `years = days // 365`, leftover `days`, and `num_months = round(days / 30.5)`.
+- **Unit selection:** a branch ladder picks the unit.
+  - Under a day, it uses seconds, minutes or hours (172–214).
+  - From a day up to a year, it uses days, months or "a year" (216–232).
+  - At exactly one year, it gives a "1 year, N …" form (234–254).
+  - At two or more years, it gives a rounded year count (256–257).
+- **`minimum_unit`:** it only matters for deltas under one second, inside the `delta.seconds == 0` branch (173–188). It chooses between "a moment", milliseconds and microseconds. It never forces a larger unit.
+- **`months`:** it only affects spans from one day up to under two years (read through `use_months`, set at 165).
+  - With `months=False`, spans of 2 to 364 days stay in days (220–221).
+  - With `months=False`, the one-year range reports leftover days instead of months (254).
+
+The first shell call failed on the heredoc, so I wrote the file again through Python.

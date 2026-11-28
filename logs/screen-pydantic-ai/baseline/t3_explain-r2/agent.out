@@ -1,0 +1,22 @@
+                 pydantic-ai v2.77.0 • Python 3.13.13
+      / \
+     /   \       model: anthropic:claude-haiku-5-5 • tools: 1 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: https://pydantic.dev/ai-setup.md
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+I wrote `NOTES.md` in the repository root. No existing code was changed; the only new file is `NOTES.md`. The test suite passes: 747 passed, 146 skipped.
+
+The main findings, all from `src/humanize/time.py` (`naturaldelta`, lines 94–257):
+
+- **Unit selection:** the function first converts the input to a timedelta, takes its absolute value, and splits it into whole 365-day years plus remaining days (lines 165–169). It then picks a branch by size: under a day (lines 172–214), days within the first year (216–232), exactly one year (234–254), or two years or more (256–257).
+- **`months`** (line 96, default `True`): it only changes output in the day-to-year branches, at lines 220 and 241. Months are approximated as 30.5 days (line 170). For example, 230 days gives "8 months" by default and "230 days" with `months=False`.
+- **`minimum_unit`** (line 97, default `"seconds"`): it is checked at lines 139–143. Only `seconds`, `milliseconds` and `microseconds` are accepted; anything else raises `ValueError`. It only changes output for values under one second, at lines 174 and 180–181. With the default, every sub-second value becomes "a moment". It cannot make output coarser than seconds.
+
+Two things I noticed that you may want to know about:
+- An unknown unit name such as `"fortnights"` raises `KeyError` from the enum lookup at line 139, not the `ValueError` used for valid but unsupported names.
+- Line 257 rounds `delta.days / 365` directly rather than using the floored `years` variable, so a span of 2 years and 360 days rounds up to 3 years.
+
+The notes include a table of examples, each checked by running the code.

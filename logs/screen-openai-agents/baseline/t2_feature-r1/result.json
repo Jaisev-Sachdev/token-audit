@@ -1,0 +1,10 @@
+{
+  "run": "screen-openai-agents/baseline/t2_feature-r1",
+  "model": "claude-haiku-5-5",
+  "passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 88.7,
+  "agent_version": "source",
+  "agent_commit": ""
+}
