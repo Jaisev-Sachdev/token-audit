@@ -137,5 +137,5 @@ adapt paths. In outline:
 
 ## Credits
 
-AI tools (Claude) helped run the measurements and write the code and reports. Code in this
+AI tools (Claude) helped run the measurements. Code in this
 repository is under the MIT licence; see [LICENSE](LICENSE).
