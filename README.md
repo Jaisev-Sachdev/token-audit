@@ -14,7 +14,7 @@ cached well without being told to.**
 
 [Article](ARTICLE.md) · [Full summary](reports/SUMMARY.md) · [Per-run data](reports/) · [Raw logs](logs/)
 
-![Cache hit rate with default settings and with caching fixed, for eight agents and frameworks](reports/hit_rate.png)
+![API cost saved by fixing or switching on prompt caching, per agent and framework](reports/savings.png)
 
 ## Results
 
@@ -32,8 +32,6 @@ All rows are Claude Sonnet 5.5, three tasks × 3 repeats, the same 9 runs before
 | OpenHands (`1ab436f`) | 80.7% on Haiku 5.5 | – | Nothing found | – |
 
 All 126 Sonnet runs behind this table passed their task check.
-
-![API cost of the same 9 runs with default settings and with caching fixed](reports/cost.png)
 
 ### Three different kinds of finding
 
