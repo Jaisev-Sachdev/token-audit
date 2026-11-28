@@ -85,7 +85,7 @@ within each series. Numbers: `reports/history.csv`, chart: `reports/history.png`
 
 - **Cline's low hit rate is long-standing.** It was 20.0% in the earliest release tested and between 31.1% and 40.1% in the ten since.
 - **OpenHands caches well in every release** on a model it recognises.
-- **OpenHands sent no cache markers for Haiku 5.5 until late July.** The hit rate was 0.0% in 1.29.3 and 1.36.1 and 75.7% in 1.39.1 (30 Jul). This is one run per release.
+- **OpenHands sent no cache markers for Haiku 5.5 until late July.** The hit rate was 0.0% in 1.29.3 and 1.36.1 and 75.7% in 1.39.1 (30 Jul). This is one run per release. It does not reproduce on current code: at commit `cf8158b`, an `LLM` built with an unrecognised Claude model name reports prompt caching as active.
 - **Cline's cost per run halved at 3.0.75** ($0.0137 in 3.0.74, $0.0052 in 3.0.75) with the hit rate unchanged. In the logged requests, 3.0.74 sends 27 tool definitions and a first prompt of 10,845 tokens; 3.0.75 sends 5 tools and 5,021 tokens (`logs/cline/hist-3.0.74/t1_bugfix-r1`, `logs/cline/hist-3.0.75/t1_bugfix-r1`).
 
 Caveats for this section:

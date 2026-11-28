@@ -84,9 +84,12 @@ why a request missed the cache. I replayed my logged requests through it.
 - **Cline:** it returned `null` on all three calls I replayed, while uncached input went from 4 to 8,430 to 10,702 tokens.
 - **smolagents:** it reported zero missed tokens.
 
-This makes sense once you see what it checks. The diagnostics explain why a prefix you marked
-failed to match. They do not tell you that you marked nothing, or that you marked too early. From
-the API's point of view, both agents got exactly the caching they asked for.
+This is the documented behaviour, not a bug. Anthropic's documentation says the comparison is about
+the structure of the request and stops at the last cache marker. The diagnostics explain why a
+prefix you marked failed to match. They do not tell you that you marked nothing, or that you marked
+too early. From the API's point of view, both agents got exactly the caching they asked for. The
+gap is that the troubleshooting table on that page does not list "no marker, or a marker placed
+too early" as a cause, and those were the two expensive ones here. I sent that as feedback.
 
 I also ran two sessions under Arize Phoenix. It recorded cache-read and cache-write tokens on
 every call, but showed no hit rate and no warning for the agent that had zero cache reads. The
@@ -100,7 +103,7 @@ I then ran the same tasks against 11 published Cline releases and 10 OpenHands r
 
 - **Cline:** the cache hit rate was between 20.0% and 40.1% in every release from 4 June to 26 November.
 - **OpenHands:** between 91.5% and 94.0% in every release, on a model it recognises.
-- **OpenHands on a newer model:** with Haiku 5.5 the hit rate was 0.0% in two releases from June and July and 75.7% from the 30 July release onwards. An agent that caches well can silently stop caching when you switch model.
+- **OpenHands on a newer model:** with Haiku 5.5 the hit rate was 0.0% in two releases from June and July and 75.7% from the 30 July release onwards. An agent that caches well can silently stop caching when you switch model. Current OpenHands code handles this: an unrecognised Claude model name still gets cache markers when I tested it.
 - **A side finding:** Cline's cost per run on these tasks fell from $0.0137 to $0.0052 in release 3.0.75, with the hit rate unchanged. In the logged requests, that release sends 5 tool definitions where the previous one sent 27, and its first prompt drops from 10,845 to 5,021 tokens.
 
 ## How to check your own agent
