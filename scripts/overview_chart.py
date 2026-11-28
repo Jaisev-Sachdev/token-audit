@@ -54,8 +54,10 @@ def chart(rows, column, title, xlabel, xmax, fmt, file_name, note):
             if values is None:
                 continue
             value = values[column]
-            ax.barh(i + offset, value, height=0.34, color=colour)
-            ax.text(value + xmax * 0.012, i + offset, fmt(value), va="center", fontsize=9, color=INK)
+            # A zero-length bar is invisible, so a zero gets a thin stub and says what it means.
+            ax.barh(i + offset, max(value, xmax * 0.004), height=0.34, color=colour)
+            label = fmt(value) if value else fmt(value) + " (nothing read from cache)"
+            ax.text(value + xmax * 0.012, i + offset, label, va="center", fontsize=9, color=INK)
         if after is not None and column == 1:
             ax.text(xmax, i, f"−{100 * (1 - after[1] / before[1]):.0f}%", va="center", ha="right", fontsize=11, fontweight="bold", color=INK)
     ax.set_yticks(range(len(rows)), [r[0] for r in rows])
